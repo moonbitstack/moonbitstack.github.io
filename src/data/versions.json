@@ -63,7 +63,7 @@
   "moonrpc": "0.22.3",
   "moonschema": "0.3.1",
   "moonsd": "0.2.1",
-  "moonseal": "0.2.1",
+  "moonseal": "0.2.2",
   "moonseed": "0.2.2",
   "moonskill": "0.2.1",
   "moonsqlite": "0.4.2",
