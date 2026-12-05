@@ -12,7 +12,7 @@
   "moonconf": "0.2.1",
   "moonconsul": "0.2.1",
   "mooncred": "0.8.1",
-  "mooncrypt": "0.5.2",
+  "mooncrypt": "0.5.3",
   "moonctl": "0.13.2",
   "moondate": "0.2.2",
   "moondb": "0.3.2",
