@@ -772,6 +772,7 @@ export const packages = [
   {
     name: 'moonpane',
     group: 'ui',
+    repo: 'moonegui',
     blurb: 'The browser host for moonegui: canvas and DOM.',
     unlisted: true,
   },

@@ -90,12 +90,12 @@ test('a module with no repository of its own is found through the registry', asy
 
 test('a homepage a repository names becomes its link, and one taken off goes', async () => {
   const before = JSON.parse(sites.toString())
-  const bent = { ...before, moonvite: 'https://example.invalid/' }
+  const bent = { ...before, moonghost: 'https://example.invalid/' }
   delete bent.moonjson
   const { code, out, linked } = await against({ linked: JSON.stringify(bent, null, 2) + '\n' })
   assert.equal(code, 0)
   assert.match(out, /moonjson site \(none\) → https:\/\/moonbitstack\.github\.io\/moonjson\//)
-  assert.match(out, /moonvite site https:\/\/example\.invalid\/ → \(none\)/)
+  assert.match(out, /moonghost site https:\/\/example\.invalid\/ → \(none\)/)
   assert.deepEqual(linked, before)
 })
 
