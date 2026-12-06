@@ -769,8 +769,13 @@ export const packages = [
   {
     name: 'moonpane',
     group: 'ui',
-    repo: 'moonegui',
     blurb: 'The browser host for moonsurf and moonegui: canvas and DOM.',
+  },
+  {
+    name: 'moonsurf',
+    group: 'ui',
+    blurb: 'Unified input events, three-tier display frames, and zero-I/O backend contracts.',
+    unlisted: true,
   },
   {
     name: 'moondash',
