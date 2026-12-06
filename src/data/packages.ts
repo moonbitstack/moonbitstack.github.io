@@ -995,7 +995,10 @@ export const entries: readonly Entry[] = packages.map((pkg: Pkg): Entry => {
     repoUrl: `https://github.com/moonbitstack/${repoOf(pkg)}`,
     docsUrl: pkg.docs
       ? `https://moonbitstack.github.io/${pkg.docs}${pkg.docs.endsWith('.html') ? '' : '/'}`
-      : (sites as Record<string, string>)[repoOf(pkg)],
+      : (() => {
+          const u = (sites as Record<string, string>)[repoOf(pkg)]
+          return u && u !== 'https://moonbitstack.github.io/' ? u : undefined
+        })(),
     modUrl: version && `https://mooncakes.io/docs/moonbitstack/${pkg.name}`,
     planned: !version && !pkg.unpublished,
     haystack: `${pkg.name} ${pkg.blurb} ${pkg.after ?? ''}`.toLowerCase(),

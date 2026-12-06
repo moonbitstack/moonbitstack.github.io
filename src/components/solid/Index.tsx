@@ -25,9 +25,11 @@ function Item(props: { readonly entry: Entry }) {
       </h3>
       <p>{entry.blurb}</p>
       <Show when={entry.after}>{after => <p class="after">after {after()}</p>}</Show>
-      <Show when={entry.docsUrl || entry.modUrl}>
+      <Show when={entry.docsUrl || entry.modUrl || entry.name === 'moonkit'}>
         <p class="more">
-          <Show when={entry.docsUrl}>{url => <a href={url()}>documentation</a>}</Show>
+          <Show when={entry.name === 'moonkit'} fallback={<Show when={entry.docsUrl}>{url => <a href={url()}>documentation</a>}</Show>}>
+            <a href={entry.repoUrl}>github</a>
+          </Show>
           <Show when={entry.modUrl}>{url => <a href={url()}>mooncakes</a>}</Show>
         </p>
       </Show>
