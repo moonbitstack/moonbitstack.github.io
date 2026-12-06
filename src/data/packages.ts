@@ -660,7 +660,7 @@ export const packages = [
   {
     name: 'moonnum',
     group: 'base',
-    blurb: 'Python’s numbers: arbitrary-precision integers, floats, complex numbers and fractions, read, written and formatted the way Python does.',
+    blurb: 'Numeric foundations: arbitrary-precision integers, floats, complex and fractions, IEEE/AI floats (F16, Bf16, F8, F128), fixed-width wide integers, decimal, intervals and algebraic structures.',
     lts: true,
   },
   {
@@ -754,27 +754,23 @@ export const packages = [
     name: 'moonfont',
     group: 'ui',
     blurb: 'Font parsing and glyph rasterisation, shared by moonegui and moongame.',
-    unlisted: true,
   },
   {
     name: 'moongfx',
     group: 'ui',
-    blurb: 'Two-dimensional drawing on the GPU: paths, rounded corners and strokes triangulated, glyphs packed into an atlas.',
+    blurb: 'Two-dimensional drawing: soft rasteriser, polygon clipping and boolean ops, CDT meshing, blur and shadow effects, text layout, glyph atlas, and GPU draw commands.',
     after: 'Skia’s Ganesh, lyon, fontdue and etagere',
-    unlisted: true,
   },
   {
     name: 'moonapp',
     group: 'ui',
     blurb: 'A native shell: windows and the event loop, with no third-party windowing library.',
-    unlisted: true,
   },
   {
     name: 'moonpane',
     group: 'ui',
     repo: 'moonegui',
-    blurb: 'The browser host for moonegui: canvas and DOM.',
-    unlisted: true,
+    blurb: 'The browser host for moonsurf and moonegui: canvas and DOM.',
   },
   {
     name: 'moondash',
@@ -850,7 +846,6 @@ export const packages = [
     group: 'sci',
     blurb: 'N-dimensional arrays: broadcasting, universal functions, linear algebra, FFT, sparse arrays, interpolation and integration, with SIMD.',
     after: 'NumPy and SciPy',
-    unlisted: true,
   },
   {
     name: 'moondask',
@@ -965,7 +960,6 @@ export const packages = [
     group: 'base',
     blurb: 'Parser combinators: error positions and expected sets, backtracking control, operator precedence tables, streaming input.',
     after: 'parsec, megaparsec and FParsec',
-    unlisted: true,
   },
   {
     name: 'moontest',
