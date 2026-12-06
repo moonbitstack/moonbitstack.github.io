@@ -25,6 +25,14 @@ html {
   scrollbar-color: color-mix(in oklab, var(--soft) 42%, transparent) transparent;
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
+  font-variant-ligatures: no-contextual;
+}
+
+button,
+input,
+textarea,
+select {
+  font-variant-ligatures: no-contextual;
 }
 
 body {
@@ -317,6 +325,8 @@ section[id] {
     border: 0;
     background: transparent;
     color: var(--soft);
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: color 140ms ease;
 

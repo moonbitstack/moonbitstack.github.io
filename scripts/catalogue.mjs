@@ -25,7 +25,7 @@ const SITES = new URL('../src/data/sites.json', import.meta.url)
 const ORG = 'moonbitstack'
 // One catalogue entry, brace to brace, read only for its name and for whether
 // it is one of the two that are in the catalogue and not in the registry.
-const ENTRY = /\{\r?\n\s*name: '([a-z0-9]+)',\r?\n(?:[^{}]*\r?\n)*?\s*\}/g
+const ENTRY = /\{\r?\n\s*name: '([a-z0-9-]+)',\r?\n(?:[^{}]*\r?\n)*?\s*\}/g
 const CLOSE = '] as const satisfies readonly Pkg[]'
 // Thirty-one at once comes back throttled; four at a time does not.
 const AT_ONCE = 4
@@ -73,7 +73,7 @@ async function modules() {
   return body.modules
     .filter(one => !one.yanked)
     .map(one => one.name.slice(ORG.length + 1))
-    .filter(name => /^moon[a-z0-9]+$/.test(name))
+    .filter(name => /^moon[a-z0-9-]+$/.test(name))
 }
 
 /** Every module repository the organisation has, or null when GitHub will not say. */
@@ -91,7 +91,7 @@ async function repositories() {
     if (body.length < 100) break
   }
   // `.github` and the site itself are not modules; everything else here is.
-  return out.filter(repo => /^moon[a-z0-9]+$/.test(repo.name))
+  return out.filter(repo => /^moon[a-z0-9-]+$/.test(repo.name))
 }
 
 /** A file this script owns, or an empty map before its first run. */
@@ -114,7 +114,7 @@ const linked = await owned(SITES)
 const entries = [...catalogue.matchAll(ENTRY)]
 // Every entry must have been read. One that was not is an entry shaped some
 // other way, and skipping it quietly is how it stays stale.
-const declared = (catalogue.match(/name: '[a-z0-9]+',/g) ?? []).length
+const declared = (catalogue.match(/name: '[a-z0-9-]+',/g) ?? []).length
 if (entries.length !== declared) {
   console.error(`::error::${declared} entries are declared and ${entries.length} were read`)
   process.exit(1)

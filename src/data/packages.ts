@@ -72,6 +72,12 @@ export const packages = [
     lts: true,
   },
   {
+    name: 'moonasgi-mid',
+    group: 'web',
+    blurb: 'Application-level middleware stack for moonasgi: CORS, Gzip, rate limit, sessions and auth.',
+    repo: 'moonasgi',
+  },
+  {
     name: 'mooncat',
     group: 'web',
     blurb: 'Native ASGI server speaking HTTP/1.1, HTTP/2, HTTP/3 and WebSocket.',
@@ -86,11 +92,29 @@ export const packages = [
     lts: true,
   },
   {
+    name: 'moonapi-mcp',
+    group: 'web',
+    blurb: 'Expose a moonapi OpenAPI document as Model Context Protocol tools and /SKILL.md.',
+    repo: 'moonapi',
+  },
+  {
     name: 'moongql',
     group: 'web',
     blurb: 'Code-first GraphQL with subscriptions and Apollo Federation.',
     after: 'strawberry, and the GraphQL specification',
     lts: true,
+  },
+  {
+    name: 'moongql-orm',
+    group: 'web',
+    blurb: 'Driver-agnostic ORM projection and batch attachment bridge for moongql.',
+    repo: 'moongql',
+  },
+  {
+    name: 'moongql-mcp',
+    group: 'web',
+    blurb: 'Expose a moongql schema as Model Context Protocol tools.',
+    repo: 'moongql',
   },
   {
     name: 'moonfetch',
@@ -620,6 +644,30 @@ export const packages = [
     blurb: 'A level, a message, fields carried as values, and a seam to write through.',
     after: 'serlog',
     lts: true,
+  },
+  {
+    name: 'moonlog-file',
+    group: 'base',
+    blurb: 'Rotating file sink driver for moonlog.',
+    repo: 'moonlog',
+  },
+  {
+    name: 'moonlog-loki',
+    group: 'base',
+    blurb: 'Grafana Loki sink driver for moonlog.',
+    repo: 'moonlog',
+  },
+  {
+    name: 'moonlog-mail',
+    group: 'base',
+    blurb: 'SMTP alarm mail sink driver for moonlog.',
+    repo: 'moonlog',
+  },
+  {
+    name: 'moonlog-config',
+    group: 'base',
+    blurb: 'YAML/JSON/TOML deployment loader and native global hub for moonlog.',
+    repo: 'moonlog',
   },
   {
     name: 'moonpool',
