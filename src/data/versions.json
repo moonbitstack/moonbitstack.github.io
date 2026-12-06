@@ -12,7 +12,7 @@
   "moonckdb": "0.1.3",
   "moonconf": "0.2.2",
   "moonconsul": "0.2.2",
-  "mooncred": "0.8.2",
+  "mooncred": "0.9.0",
   "mooncrypt": "0.5.3",
   "moonctl": "0.13.3",
   "moondate": "0.2.2",
@@ -95,5 +95,5 @@
   "moonxml": "0.2.2",
   "moonyaml": "0.2.2",
   "moonzero": "0.15.2",
-  "moonzip": "0.4.2"
+  "moonzip": "0.5.0"
 }
