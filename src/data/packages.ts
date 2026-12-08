@@ -973,6 +973,13 @@ export const packages = [
     after: 'pytest, Jest, JUnit and QuickCheck',
     unlisted: true,
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonstat',
+    group: 'base',
+    blurb: 'Probability distributions, confidence intervals, hypothesis tests, resampling, GLM, and time series analysis for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
