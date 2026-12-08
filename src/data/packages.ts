@@ -980,6 +980,13 @@ export const packages = [
     group: 'base',
     blurb: 'Probability distributions, confidence intervals, hypothesis tests, resampling, GLM, and time series analysis for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonglob',
+    group: 'base',
+    blurb: 'Zero-IO cross-platform path algebra, sandbox traversal guards, globs, and .gitignore matching for MoonBit',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
