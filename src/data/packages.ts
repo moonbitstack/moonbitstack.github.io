@@ -987,6 +987,27 @@ export const packages = [
     group: 'base',
     blurb: 'Zero-IO cross-platform path algebra, sandbox traversal guards, globs, and .gitignore matching for MoonBit',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'mooncli',
+    group: 'base',
+    blurb: 'Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'mooncsv',
+    group: 'base',
+    blurb: 'Streaming RFC 4180 CSV and TSV codec with bounded memory guards for MoonBit',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moondns',
+    group: 'base',
+    blurb: 'Sans-IO DNS wire protocol codec (RFC 1035, EDNS0, mDNS, DoT/DoH framing) for MoonBit',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
