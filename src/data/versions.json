@@ -34,7 +34,7 @@
   "moonglob": "0.0.1",
   "moongql": "0.12.0",
   "moongraph": "0.3.1",
-  "moonhttp": "0.16.2",
+  "moonhttp": "0.16.3",
   "moonimage": "0.2.2",
   "moonip": "0.2.2",
   "moonjrpc": "0.2.2",
@@ -105,5 +105,5 @@
   "moonxml": "0.2.2",
   "moonyaml": "0.2.2",
   "moonzero": "0.16.1",
-  "moonzip": "0.5.0"
+  "moonzip": "0.5.1"
 }
