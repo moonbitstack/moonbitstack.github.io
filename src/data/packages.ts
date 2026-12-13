@@ -1008,6 +1008,20 @@ export const packages = [
     group: 'base',
     blurb: 'Sans-IO DNS wire protocol codec (RFC 1035, EDNS0, mDNS, DoT/DoH framing) for MoonBit',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moondi',
+    group: 'base',
+    blurb: 'Type-safe heterogeneous dependency injection and compile-time DAG wiring for MoonBit.',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonsmt',
+    group: 'base',
+    blurb: 'Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/LRA/LIA/BV), IPASIR-UP TheoryPropagator, and independent ModelValidator/proof checker for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
