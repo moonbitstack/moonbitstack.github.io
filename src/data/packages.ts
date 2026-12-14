@@ -1029,6 +1029,13 @@ export const packages = [
     group: 'base',
     blurb: 'Zero-copy Safetensors weight container and shard index codec for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moontile',
+    group: 'base',
+    blurb: 'Cross-hardware hierarchical tile layout algebra, spatial arrangement, and 3-tier progressive tile kernel compiler for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
