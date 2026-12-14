@@ -1043,6 +1043,13 @@ export const packages = [
     group: 'base',
     blurb: '3D scene graph, camera, PBR/toon materials, cascaded lights, post-processing and GPU renderer for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonwnpu',
+    group: 'base',
+    blurb: 'WebNN-aligned NPU compute and moonggml backend with WGPU tensor interop for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
