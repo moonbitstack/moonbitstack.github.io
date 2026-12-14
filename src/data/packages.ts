@@ -1036,6 +1036,13 @@ export const packages = [
     group: 'base',
     blurb: 'Cross-hardware hierarchical tile layout algebra, spatial arrangement, and 3-tier progressive tile kernel compiler for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moon3d',
+    group: 'base',
+    blurb: '3D scene graph, camera, PBR/toon materials, cascaded lights, post-processing and GPU renderer for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
