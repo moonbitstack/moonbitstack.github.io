@@ -1022,6 +1022,13 @@ export const packages = [
     group: 'base',
     blurb: 'Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/LRA/LIA/BV), IPASIR-UP TheoryPropagator, and independent ModelValidator/proof checker for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonsft',
+    group: 'base',
+    blurb: 'Zero-copy Safetensors weight container and shard index codec for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
