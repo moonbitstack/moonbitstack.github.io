@@ -30,6 +30,7 @@
   "moondns": "0.0.1",
   "moondsp": "0.0.1",
   "moonduckdb": "0.1.5",
+  "moonecs": "0.0.1",
   "moonegui": "0.4.0",
   "moonetcd": "0.2.6",
   "moonetui": "0.5.0",
