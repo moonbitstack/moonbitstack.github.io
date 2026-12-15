@@ -1050,6 +1050,34 @@ export const packages = [
     group: 'base',
     blurb: 'WebNN-aligned NPU compute and moonggml backend with WGPU tensor interop for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moondsp',
+    group: 'base',
+    blurb: '1D/2D digital signal processing: window functions, FIR/IIR/Biquad/SOS filters, filtfilt, STFT/ISTFT, Welch PSD, polyphase resampling, Mel/MFCC and Haar DWT.',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'mooni18n',
+    group: 'base',
+    blurb: 'Zero-I/O internationalisation and localisation library for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU/Fluent/PO message catalogs.',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonir',
+    group: 'base',
+    blurb: 'Portable SSA compiler intermediate representation, e-graph optimisation passes, Wasm binary & LLVM IR emitters, and baseline ISA codegen for MoonBit.',
+  },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonreg',
+    group: 'base',
+    blurb: 'Phantom-typed MMIO registers, bitfields, bounded regions, deterministic SimBus, SMT layout verification, and CMSIS-SVD PAC generator for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
