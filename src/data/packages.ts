@@ -1085,6 +1085,13 @@ export const packages = [
     group: 'base',
     blurb: 'MoonBit moonfly library.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonsync',
+    group: 'base',
+    blurb: 'Unified async, concurrency, parallelism, and zero-copy IPC foundation for MoonBit.',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
