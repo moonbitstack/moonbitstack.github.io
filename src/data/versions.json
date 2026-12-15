@@ -67,6 +67,7 @@
   "moonnet": "0.4.0",
   "moonnum": "0.4.2",
   "moononnx": "0.0.1",
+  "moonopt": "0.0.1",
   "moonorm": "0.12.6",
   "moonp2p": "0.0.1",
   "moonp8s": "0.2.7",
