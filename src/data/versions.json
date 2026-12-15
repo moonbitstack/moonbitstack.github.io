@@ -67,6 +67,7 @@
   "moonorm": "0.12.6",
   "moonp8s": "0.2.7",
   "moonpane": "0.4.0",
+  "moonpgq": "0.0.1",
   "moonplot": "0.1.1",
   "moonpool": "0.5.0",
   "moonpostgres": "0.7.5",
