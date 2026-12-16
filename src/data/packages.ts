@@ -448,6 +448,12 @@ export const packages = [
     after: 'the WebGPU and WGSL specifications',
   },
   {
+    name: 'moonwnpu',
+    group: 'infer',
+    blurb: 'WebNN: build a graph once, run it on the NPU through the browser where there is one and on moonggml everywhere else.',
+    after: 'the W3C WebNN specification',
+  },
+  {
     name: 'moonnaga',
     group: 'infer',
     blurb: 'Shader translation: WGSL in, a validated IR, and SPIR-V, MSL and HLSL out.',
@@ -781,14 +787,7 @@ export const packages = [
   {
     name: 'moonlit',
     group: 'infer',
-    blurb: 'A lighter mooninfer.',
-    unlisted: true,
-  },
-  {
-    name: 'moon2n',
-    group: 'infer',
-    blurb: 'WebNN: build a graph once, run it on the NPU through the browser where there is one and on moonggml everywhere else.',
-    after: 'the W3C WebNN specification',
+    blurb: 'A lighter mooninfer — deferred until the mainline stack settles.',
     unlisted: true,
   },
   {
@@ -1012,13 +1011,6 @@ export const packages = [
     name: 'moon3d',
     group: 'base',
     blurb: '3D scene graph, camera, PBR/toon materials, cascaded lights, post-processing and GPU renderer for MoonBit.',
-  },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
-  {
-    name: 'moonwnpu',
-    group: 'base',
-    blurb: 'WebNN-aligned NPU compute and moonggml backend with WGPU tensor interop for MoonBit.',
   },
   // Added from the organisation. Its group is a guess — a repository
   // topic naming one would have said where it belongs.
