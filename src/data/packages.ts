@@ -791,12 +791,6 @@ export const packages = [
     after: 'Dash',
   },
   {
-    name: 'moonlit',
-    group: 'infer',
-    blurb: 'A lighter mooninfer — deferred until the mainline stack settles.',
-    unlisted: true,
-  },
-  {
     name: 'moonjax',
     group: 'learn',
     blurb: 'Composable function transforms: automatic differentiation, vectorisation, compilation and parallel maps, with neural network layers in the NNX and Linen styles.',
