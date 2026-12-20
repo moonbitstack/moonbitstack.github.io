@@ -158,7 +158,7 @@ export const packages = [
   {
     name: 'moonctl',
     group: 'net',
-    blurb: 'Spec-driven code generator for the whole stack, as the mctl command.',
+    blurb: 'Spec-driven backend microservice code generator for the whole stack (moonctl, mctl, mct).',
     after: 'goctl',
     lts: true,
   },
@@ -426,14 +426,14 @@ export const packages = [
   {
     name: 'moonvite',
     group: 'ui',
-    blurb: 'Scaffolding a new interface project, and the dev server it runs under.',
+    blurb: 'Scaffolding for frontend and 2D/3D game projects (moonvite, mvite, mvt), asset HMR, and multi-target bundling.',
     after: 'Vite',
   },
 
   {
     name: 'mooninfer',
     group: 'infer',
-    blurb: 'Run a model: weights, a KV cache, sampling, and a server to put it behind.',
+    blurb: 'Zero-training-dependency inference engine (mooninfer, minfer, mif): weights, KV caches, batching, speculation and constrained sampling.',
   },
   {
     name: 'moonggml',
@@ -933,7 +933,7 @@ export const packages = [
   {
     name: 'moonpsec',
     group: 'base',
-    blurb: 'Parser combinators: error positions and expected sets, backtracking control, operator precedence tables, streaming input.',
+    blurb: 'Full frontend parser toolkit: lex, PEG, LR/LALR, GLR, lossless CST, error recovery and source diagnostics.',
     after: 'parsec, megaparsec and FParsec',
   },
   {
@@ -942,113 +942,81 @@ export const packages = [
     blurb: 'A test framework: cases, fixtures, parametrisation and reports as one contract, with unit, integration, differential, property and interface tests as plugins.',
     after: 'pytest, Jest, JUnit and QuickCheck',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonstat',
-    group: 'base',
+    group: 'sci',
     blurb: 'Probability distributions, confidence intervals, hypothesis tests, resampling, GLM, and time series analysis for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonglob',
     group: 'base',
     blurb: 'Zero-IO cross-platform path algebra, sandbox traversal guards, globs, and .gitignore matching for MoonBit',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'mooncli',
     group: 'base',
     blurb: 'Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'mooncsv',
-    group: 'base',
+    group: 'format',
     blurb: 'Streaming RFC 4180 CSV and TSV codec with bounded memory guards for MoonBit',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moondns',
-    group: 'base',
+    group: 'net',
     blurb: 'Sans-IO DNS wire protocol codec (RFC 1035, EDNS0, mDNS, DoT/DoH framing) for MoonBit',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moondi',
     group: 'base',
     blurb: 'Type-safe heterogeneous dependency injection and compile-time DAG wiring for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonsmt',
-    group: 'base',
+    group: 'sci',
     blurb: 'Pure deterministic CDCL SAT, DPLL(T) SMT (EUF/LRA/LIA/BV), IPASIR-UP TheoryPropagator, and independent ModelValidator/proof checker for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonsft',
-    group: 'base',
+    group: 'format',
     blurb: 'Zero-copy Safetensors weight container and shard index codec for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moontile',
-    group: 'base',
+    group: 'sci',
     blurb: 'Cross-hardware hierarchical tile layout algebra, spatial arrangement, and 3-tier progressive tile kernel compiler for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moon3d',
-    group: 'base',
+    group: 'game',
     blurb: '3D scene graph, camera, PBR/toon materials, cascaded lights, post-processing and GPU renderer for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moondsp',
-    group: 'base',
+    group: 'sci',
     blurb: '1D/2D digital signal processing: window functions, FIR/IIR/Biquad/SOS filters, filtfilt, STFT/ISTFT, Welch PSD, polyphase resampling, Mel/MFCC and Haar DWT.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'mooni18n',
     group: 'base',
     blurb: 'Zero-I/O internationalisation and localisation library for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU/Fluent/PO message catalogs.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonir',
     group: 'base',
     blurb: 'Portable SSA compiler intermediate representation, e-graph optimisation passes, Wasm binary & LLVM IR emitters, and baseline ISA codegen for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonreg',
     group: 'base',
     blurb: 'Phantom-typed MMIO registers, bitfields, bounded regions, deterministic SimBus, SMT layout verification, and CMSIS-SVD PAC generator for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonfly',
-    group: 'base',
-    blurb: 'MoonBit moonfly library.',
+    group: 'sci',
+    blurb: 'Six-degree-of-freedom flight dynamics, ISA atmosphere, rotor and aero models, control allocation and guidance.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonsync',
     group: 'base',
