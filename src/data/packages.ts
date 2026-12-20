@@ -736,6 +736,12 @@ export const packages = [
     after: 'the libp2p specifications',
   },
   {
+    name: 'moonbt',
+    group: 'net',
+    blurb: 'BitTorrent: Bencode, v1 and v2 Merkle metadata, magnet URIs, HTTP and UDP trackers, Mainline Kademlia DHT with BEP-42, Peer Wire with PEX, and uTP with LEDBAT.',
+    after: 'libtorrent-rasterbar and BEP 3/5/10/11/15/29/42/52',
+  },
+  {
     name: 'mooncrdt',
     group: 'systems',
     blurb: 'Conflict-free replicated data types: counters, registers, sets and sequences.',
