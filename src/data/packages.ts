@@ -312,7 +312,7 @@ export const packages = [
   {
     name: 'moonkoog',
     group: 'systems',
-    blurb: 'Agent orchestration: strategy graphs, tools, structured output, retrieval and MCP.',
+    blurb: 'Agent orchestration: typed signatures, strategy graphs, tools, retrieval, tuning and MCP.',
     after: 'JetBrains Koog',
     lts: true,
   },
