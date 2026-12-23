@@ -17,7 +17,7 @@
   "moonconf": "0.3.0",
   "moonconsul": "0.3.0",
   "mooncrdt": "0.2.0",
-  "mooncred": "0.9.3",
+  "mooncred": "0.10.0",
   "mooncrypt": "0.6.0",
   "mooncsv": "0.2.0",
   "moonctl": "0.15.0",
