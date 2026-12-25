@@ -111,7 +111,7 @@
   "moonrtc": "0.2.0",
   "moonschema": "0.4.0",
   "moonsd": "0.3.1",
-  "moonseal": "0.3.0",
+  "moonseal": "0.3.1",
   "moonseed": "0.3.0",
   "moonsft": "0.1.5",
   "moonskel": "0.2.0",
@@ -136,7 +136,7 @@
   "moontoml": "0.3.1",
   "moonucd": "0.3.0",
   "moonurl": "0.4.1",
-  "moonuuid": "0.3.0",
+  "moonuuid": "0.3.1",
   "moonvar": "0.4.0",
   "moonvec": "0.2.5",
   "moonvite": "0.2.0",
@@ -147,5 +147,5 @@
   "moonxml": "0.3.0",
   "moonyaml": "0.3.1",
   "moonzero": "0.18.1",
-  "moonzip": "0.7.0"
+  "moonzip": "0.7.1"
 }
