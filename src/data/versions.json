@@ -98,7 +98,7 @@
   "moonpug": "0.5.1",
   "moonqdrant": "0.1.8",
   "moonquic": "0.5.1",
-  "moonraft": "0.10.1",
+  "moonraft": "0.11.0",
   "moonrag": "0.3.1",
   "moonrand": "0.3.1",
   "moonredis": "0.4.2",
