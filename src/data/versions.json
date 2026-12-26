@@ -94,7 +94,7 @@
   "moonpool": "0.6.2",
   "moonpostgres": "0.8.3",
   "moonproto": "0.4.4",
-  "moonpsec": "0.4.1",
+  "moonpsec": "0.5.0",
   "moonpug": "0.6.1",
   "moonqdrant": "0.1.9",
   "moonquic": "0.6.1",
