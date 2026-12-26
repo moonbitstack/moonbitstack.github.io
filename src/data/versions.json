@@ -29,7 +29,7 @@
   "moondb": "0.5.2",
   "moondi": "0.2.1",
   "moondl": "0.3.1",
-  "moondns": "0.3.0",
+  "moondns": "0.3.1",
   "moondsp": "0.1.6",
   "moonduckdb": "0.2.2",
   "moonecs": "0.2.1",
@@ -147,5 +147,5 @@
   "moonxml": "0.3.0",
   "moonyaml": "0.3.2",
   "moonzero": "0.19.0",
-  "moonzip": "0.8.0"
+  "moonzip": "0.8.1"
 }
