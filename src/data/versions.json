@@ -93,7 +93,7 @@
   "moonplot": "0.2.5",
   "moonpool": "0.6.2",
   "moonpostgres": "0.8.2",
-  "moonproto": "0.4.3",
+  "moonproto": "0.4.4",
   "moonpsec": "0.4.1",
   "moonpug": "0.6.1",
   "moonqdrant": "0.1.8",
@@ -145,7 +145,7 @@
   "moonwgpu": "0.3.1",
   "moonwnpu": "0.1.7",
   "moonxml": "0.3.0",
-  "moonyaml": "0.3.1",
+  "moonyaml": "0.3.2",
   "moonzero": "0.19.0",
   "moonzip": "0.8.0"
 }
