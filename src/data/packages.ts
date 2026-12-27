@@ -1022,6 +1022,13 @@ export const packages = [
     group: 'base',
     blurb: 'Unified async, concurrency, parallelism, and zero-copy IPC foundation for MoonBit.',
   },
+  // Added from the organisation. Its group is a guess — a repository
+  // topic naming one would have said where it belongs.
+  {
+    name: 'moonllvm',
+    group: 'base',
+    blurb: 'Pure MoonBit LLVM 21 IR, bitcode, DWARF v5, SSA verifier, and dynamic libLLVM ORC v2 JIT',
+  },
 ] as const satisfies readonly Pkg[]
 
 export const repoOf = (pkg: Pkg): string => pkg.repo ?? pkg.name
