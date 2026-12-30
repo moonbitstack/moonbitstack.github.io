@@ -1,5 +1,5 @@
 {
-  "moon3d": "0.3.0",
+  "moon3d": "0.3.1",
   "moona2a": "0.4.0",
   "moonacp": "0.4.1",
   "moonapi": "0.26.1",
@@ -67,7 +67,7 @@
   "moonllvm": "0.0.1",
   "moonlog": "0.8.1",
   "moonmail": "0.5.0",
-  "moonmath": "0.6.0",
+  "moonmath": "0.6.1",
   "moonmcl": "0.3.0",
   "moonmcp": "0.4.1",
   "moonmd": "0.4.0",
