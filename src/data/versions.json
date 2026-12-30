@@ -127,7 +127,7 @@
   "moonsver": "0.4.0",
   "moonsym": "0.2.0",
   "moonsync": "0.4.0",
-  "moontask": "0.6.0",
+  "moontask": "0.6.1",
   "moontel": "0.6.1",
   "moontest": "0.3.0",
   "moontidb": "0.3.0",
@@ -147,6 +147,6 @@
   "moonwnpu": "0.2.0",
   "moonxml": "0.4.0",
   "moonyaml": "0.4.0",
-  "moonzero": "0.20.1",
+  "moonzero": "0.20.2",
   "moonzip": "0.9.0"
 }
