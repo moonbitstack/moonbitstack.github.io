@@ -1,10 +1,9 @@
-// Palette taken off the organisation's own mark: the bunny is magenta on a
-// cool blue-white crate. So the paper is cool rather than cream, the ink is a
-// blue-black rather than a tinted near-black, and the magenta is spent on links
-// and nothing else.
+// Default (Yggdrasil): cool blue-white paper, deep blue-black ink, magenta mark.
+// Gallery: warm museum linen, graphite ink, bronze-ochre frame accent.
+// Vinyl: walnut darkroom & matte sleeve, cream paper ink, amber-vinyl accent.
 //
-// One declaration per colour: `light-dark()` reads `color-scheme`, so the theme
-// toggle only has to say which scheme is in force and every token follows.
+// `light-dark()` reads `color-scheme`, so switching between system / light /
+// dark / scheduled updates every token in one step.
 
 @mixin palette {
   --paper: light-dark(#edf0f4, #12151f);
@@ -14,17 +13,44 @@
   --rule: light-dark(#d3d9e2, #272c3a);
   --mark: light-dark(#9c2b5e, #f2a0c3);
   --code: light-dark(#e2e7ee, #1c2130);
+  --tree-root: light-dark(#3b6d8c, #6db5d8);
+  --tree-trunk: light-dark(#6b4d9a, #b392eb);
+  --tree-canopy: light-dark(#9c2b5e, #f2a0c3);
+  --tree-glow: light-dark(rgb(156 43 94 / 0.14), rgb(242 160 195 / 0.16));
+}
+
+@mixin palette-gallery {
+  --paper: light-dark(#f4f1ea, #1a1815);
+  --sheet: light-dark(#fbf9f4, #221f1b);
+  --ink: light-dark(#22201c, #ece7dc);
+  --soft: light-dark(#656055, #a9a192);
+  --rule: light-dark(#d9d2c5, #353028);
+  --mark: light-dark(#8b5e2a, #dfb174);
+  --code: light-dark(#eae4d8, #2b2722);
+  --tree-root: light-dark(#5d6b5e, #98ad99);
+  --tree-trunk: light-dark(#8b5e2a, #dfb174);
+  --tree-canopy: light-dark(#4e5562, #9aa4b5);
+  --tree-glow: light-dark(rgb(139 94 42 / 0.14), rgb(223 177 116 / 0.14));
+}
+
+@mixin palette-vinyl {
+  --paper: light-dark(#efeae4, #141110);
+  --sheet: light-dark(#f8f4ef, #1c1715);
+  --ink: light-dark(#241a16, #f0e6dc);
+  --soft: light-dark(#6e5d55, #ad9a90);
+  --rule: light-dark(#d8cbc0, #342925);
+  --mark: light-dark(#b04a26, #f09567);
+  --code: light-dark(#e5dcd2, #271f1c);
+  --tree-root: light-dark(#6d5b4b, #bfa48a);
+  --tree-trunk: light-dark(#b04a26, #f09567);
+  --tree-canopy: light-dark(#4f6d6a, #89b7b2);
+  --tree-glow: light-dark(rgb(176 74 38 / 0.16), rgb(240 149 103 / 0.18));
 }
 
 $page: 1140px;
 $rail: 184px;
 $gutter: 26px;
 
-// One text family for everything, because this page is a catalogue and a
-// catalogue is read, not scanned. Source Serif has a designed Simplified
-// Chinese companion in Source Han Serif, so the two scripts are one family
-// rather than two strangers side by side. Self-hosted: the font CDNs do not
-// reach half of this stack's readers.
 $text: 'Source Serif 4 Variable', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', Georgia,
   serif;
 $mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;

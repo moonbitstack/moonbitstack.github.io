@@ -1,26 +1,49 @@
 ---
 import Base from '../layouts/Base.astro'
+import sites from '../data/sites.json'
+
+const knownSites = Object.keys(sites)
 ---
 
 <Base title="Not here · moonbitstack" description="No page at this address.">
-  <main class="lost">
-    <h1>Not here.</h1>
-    <p>No page at this address. <a href="/">The index</a> lists every library.</p>
-  </main>
+  <div class="lost">
+    <h1 data-i18n="notFoundTitle">Not here.</h1>
+    <p>
+      <span data-i18n="notFoundBody">No page at this address.</span>{' '}
+      <a href="/" data-i18n="notFoundBack">The index</a>{' '}
+      <span data-i18n="notFoundSuffix">lists every library.</span>
+    </p>
+    <p class="lost-links">
+      <a href="/arch" data-i18n="arch">architecture</a>
+    </p>
+  </div>
 </Base>
 
-<script is:inline>
-  // A short address names a library without its prefix: /rgba/guide.html is
-  // /moonrgba/guide.html. Pages serves this page for any path no repository
-  // owns, so the long form is tried once before the page stays a 404.
+<script is:inline define:vars={{ knownSites }}>
+  // Smart short-URL redirect: /rgba -> /moonrgba/ when present in sites.json,
+  // or probe /moon<first>/<rest> via HEAD for nested pages before staying 404.
   ;(() => {
     const [first, ...rest] = location.pathname.split('/').filter(Boolean)
     if (!first || first.startsWith('moon')) return
-    const target = `/moon${first}/${rest.join('/')}${location.search}${location.hash}`
+    const longName = `moon${first}`
+    const target = `/${longName}/${rest.join('/')}${location.search}${location.hash}`
+    if (knownSites.includes(longName)) {
+      location.replace(target)
+      return
+    }
     fetch(target, { method: 'HEAD' })
-      .then((r) => r.ok && location.replace(target))
+      .then(r => r.ok && location.replace(target))
       .catch(() => {})
   })()
+</script>
+
+<script>
+  import { dict, getLang } from '../i18n'
+  const t = dict[getLang()]
+  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n as keyof typeof t | undefined
+    if (k && typeof t[k] === 'string') el.textContent = t[k] as string
+  })
 </script>
 
 <style>
@@ -31,5 +54,9 @@ import Base from '../layouts/Base.astro'
   }
   .lost h1 {
     margin: 0 0 0.6rem;
+  }
+  .lost-links {
+    margin-top: 1.2rem;
+    font-size: 15px;
   }
 </style>

@@ -4,31 +4,40 @@ import Install from '../components/react/Install'
 import Stack from '../components/solid/Index'
 import Theme from '../components/svelte/Theme.svelte'
 import Nav from '../components/vue/Nav.vue'
+import Tree from '../components/yggdrasil/Tree.astro'
 import { counts } from '../data/packages'
+import { dict } from '../i18n'
 
-const tagline = 'A stack of MoonBit libraries: web services, data, protocols, surfaces and inference.'
+const tagline = dict.en.tagline
 ---
 
 <Base title="moonbitstack" description={tagline}>
   <header class="hero">
-    <img src="/moonkits.png" alt="moonbitstack logo" width="108" height="108" />
+    <img src="/moonkits.svg" alt="moonbitstack logo" width="108" height="108" />
     <div class="name">
       <h1>moonbitstack</h1>
-      <p class="tagline">{tagline}</p>
+      <p class="tagline" data-i18n="tagline">{tagline}</p>
       <Install client:idle />
       <p class="links">
-        <a href="https://github.com/moonbitstack">github</a>
-        <a href="https://mooncakes.io/user/moonbitstack">mooncakes</a>
-        <a href="https://www.moonbitlang.com/">moonbit</a>
+        <a href="/arch" data-i18n="arch">architecture</a>
+        <a href="https://github.com/moonbitstack" data-i18n="github">github</a>
+        <a href="https://mooncakes.io/user/moonbitstack" data-i18n="mooncakes">mooncakes</a>
+        <a href="https://www.moonbitlang.com/" data-i18n="moonbit">moonbit</a>
         <Theme client:idle />
       </p>
     </div>
-    <p class="tally">
-      {counts.all} modules in all. {counts.published} are published, {counts.lts} of them on long-term
-      support. {counts.planned} have their design settled and no release yet. Two are not published: the template every repository starts
-      from, and an example that runs nine of them at once.
+    <p
+      class="tally"
+      data-all={counts.all}
+      data-pub={counts.published}
+      data-lts={counts.lts}
+      data-planned={counts.planned}
+    >
+      {dict.en.tally(counts.all, counts.published, counts.lts, counts.planned)}
     </p>
   </header>
+
+  <Tree />
 
   <div class="sheet">
     <Nav client:idle />
@@ -38,9 +47,63 @@ const tagline = 'A stack of MoonBit libraries: web services, data, protocols, su
   </div>
 
   <footer>
-    Everything here is Apache-2.0, published on mooncakes under <code>moonbitstack/</code>, and
-    developed at <a href="https://github.com/moonbitstack">github.com/moonbitstack</a>. A module
-    marked <em>LTS</em> has a settled interface: its later releases fix bugs. A
-    module marked <em>in design</em> has a written specification and no release yet.
+    <p data-i18n="footer">{dict.en.footer}</p>
+    <div class="skin-row" role="group" aria-label="Exhibition skin">
+      <span data-i18n="skinLabel">Exhibition skin</span>
+      <button type="button" data-skin-btn="yggdrasil" aria-pressed="true">Yggdrasil</button>
+      <button type="button" data-skin-btn="gallery" aria-pressed="false">Gallery</button>
+      <button type="button" data-skin-btn="vinyl" aria-pressed="false">Vinyl</button>
+    </div>
   </footer>
+
+  <script>
+    import { dict, getLang, STORAGE_SKIN, type Lang, type Skin } from '../i18n'
+
+    function syncStatic(lang: Lang) {
+      const t = dict[lang]
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n as keyof typeof t | undefined
+        if (!key) return
+        const value = t[key]
+        if (typeof value === 'string') el.textContent = value
+      })
+      const tally = document.querySelector<HTMLElement>('.tally')
+      if (tally) {
+        const a = Number(tally.dataset.all || 0)
+        const p = Number(tally.dataset.pub || 0)
+        const l = Number(tally.dataset.lts || 0)
+        const pl = Number(tally.dataset.planned || 0)
+        tally.textContent = t.tally(a, p, l, pl)
+      }
+      document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
+        const skin = btn.dataset.skinBtn as Skin
+        btn.textContent = t.skins[skin]
+      })
+    }
+
+    function syncSkinButtons() {
+      const cur = document.documentElement.dataset.skin || 'yggdrasil'
+      document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.skinBtn === cur))
+      })
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const skin = btn.dataset.skinBtn as Skin
+        document.documentElement.dataset.skin = skin
+        try {
+          sessionStorage.setItem(STORAGE_SKIN, skin)
+        } catch {}
+        syncSkinButtons()
+      })
+    })
+
+    syncStatic(getLang())
+    syncSkinButtons()
+    window.addEventListener('ms:lang', e => {
+      const next = (e as CustomEvent<Lang>).detail
+      if (next === 'en' || next === 'zh') syncStatic(next)
+    })
+  </script>
 </Base>

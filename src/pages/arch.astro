@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro'
+import Theme from '../components/svelte/Theme.svelte'
+import sites from '../data/sites.json'
+import { dict } from '../i18n'
+---
+
+<Base title="Architecture Graph · moonbitstack" description={dict.en.archLead}>
+  <header class="arch-head">
+    <div>
+      <a class="arch-back" href="/" data-i18n="home">index</a>
+      <h1 data-i18n="archTitle">{dict.en.archTitle}</h1>
+      <p data-i18n="archLead">{dict.en.archLead}</p>
+    </div>
+    <div class="arch-top-ctl">
+      <Theme client:idle />
+    </div>
+  </header>
+
+  <section class="arch-shell" data-arch-root data-sites={JSON.stringify(sites)}>
+    <div class="arch-toolbar">
+      <input type="search" data-arch-search placeholder={dict.en.archSearch} aria-label={dict.en.archSearch} />
+      <button type="button" class="pill" data-arch-reset>{dict.en.archReset}</button>
+      <span class="arch-stats" data-arch-stats></span>
+    </div>
+
+    <div class="arch-filters" data-arch-layers></div>
+    <div class="arch-filters" data-arch-groups></div>
+
+    <div class="arch-main">
+      <canvas class="arch-canvas" data-arch-canvas aria-label="Interactive architecture dependency graph"></canvas>
+      <aside class="arch-inspector scroll-area" data-arch-inspector></aside>
+    </div>
+  </section>
+
+  <script>
+    import { mountArchExplorer } from '../components/arch/Explorer'
+    import { dict, getLang, type Lang } from '../i18n'
+
+    function syncStatic(lang: Lang) {
+      const t = dict[lang]
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n as keyof typeof t | undefined
+        if (k && typeof t[k] === 'string') el.textContent = t[k] as string
+      })
+    }
+
+    syncStatic(getLang())
+    window.addEventListener('ms:lang', e => {
+      const next = (e as CustomEvent<Lang>).detail
+      if (next === 'en' || next === 'zh') syncStatic(next)
+    })
+
+    const root = document.querySelector<HTMLElement>('[data-arch-root]')
+    if (root) mountArchExplorer(root)
+  </script>
+</Base>
+
+<style is:global>
+  .arch-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 36px 0 20px;
+  }
+
+  .arch-back {
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+
+  .arch-head h1 {
+    margin: 6px 0 4px;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .arch-head p {
+    margin: 0;
+    color: var(--soft);
+    font-size: 15.5px;
+  }
+
+  .arch-top-ctl {
+    padding-top: 6px;
+  }
+
+  .arch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .arch-toolbar input {
+    flex: 1 1 220px;
+    max-width: 320px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+  }
+
+  .arch-stats {
+    font-size: 13px;
+    color: var(--soft);
+  }
+
+  .arch-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .pill {
+    font: inherit;
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+  }
+
+  .pill:hover,
+  .pill.active {
+    color: var(--ink);
+    border-color: var(--mark);
+    background: var(--tree-glow);
+  }
+
+  .arch-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .arch-canvas {
+    width: 100%;
+    height: 540px;
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--sheet);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .arch-inspector {
+    max-height: 540px;
+    overflow-y: auto;
+    padding: 16px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--sheet);
+    font-size: 14px;
+  }
+
+  .arch-hint {
+    margin: 0;
+    color: var(--soft);
+  }
+
+  .arch-detail h3 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .arch-ver {
+    font-size: 13px;
+    color: var(--mark);
+    font-weight: 400;
+  }
+
+  .arch-meta {
+    margin: 0 0 10px;
+    color: var(--soft);
+    font-size: 13px;
+  }
+
+  .arch-actions {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+  }
+
+  .arch-detail h4 {
+    margin: 12px 0 6px;
+    font-size: 13px;
+    color: var(--soft);
+    font-weight: 500;
+  }
+
+  .arch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .arch-tag {
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--code);
+    color: var(--ink);
+  }
+
+  .arch-tag.pat {
+    border: 1px solid color-mix(in oklab, var(--tree-trunk) 45%, transparent);
+  }
+
+  .arch-tag.con {
+    border: 1px solid color-mix(in oklab, var(--tree-root) 45%, transparent);
+  }
+
+  .arch-chip {
+    font: inherit;
+    font-size: 12px;
+    padding: 2px 7px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .arch-chip:hover {
+    border-color: var(--mark);
+    color: var(--mark);
+  }
+
+  .arch-none {
+    font-size: 12px;
+    color: var(--soft);
+  }
+
+  @media (width <= 900px) {
+    .arch-main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arch-canvas {
+      height: 400px;
+    }
+
+    .arch-inspector {
+      max-height: none;
+    }
+  }
+</style>

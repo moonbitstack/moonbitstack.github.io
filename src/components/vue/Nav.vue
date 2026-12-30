@@ -6,11 +6,21 @@
 
 import { onMounted, onUnmounted, ref } from 'vue'
 import { groups, unlistedGroups } from '../../data/packages'
+import { dict, getLang, type Lang } from '../../i18n'
 
 const here = ref<string>(groups[0].id)
+const lang = ref<Lang>('en')
 let watcher: IntersectionObserver | undefined
 
+const onLang = (e: Event) => {
+  const next = (e as CustomEvent<Lang>).detail
+  if (next === 'en' || next === 'zh') lang.value = next
+}
+
 onMounted(() => {
+  lang.value = getLang()
+  window.addEventListener('ms:lang', onLang)
+
   const seen = new Map<string, number>()
   watcher = new IntersectionObserver(
     records => {
@@ -26,7 +36,10 @@ onMounted(() => {
   }
 })
 
-onUnmounted(() => watcher?.disconnect())
+onUnmounted(() => {
+  window.removeEventListener('ms:lang', onLang)
+  watcher?.disconnect()
+})
 </script>
 
 <template lang="pug">
@@ -36,7 +49,7 @@ nav.rail(aria-label="Layers")
     :key="group.id"
     :href="`#${group.id}`"
     :class="{ here: here === group.id, unlisted: unlistedGroups.has(group.id) }"
-  ) {{ group.title }}
+  ) {{ dict[lang].groups[group.id]?.title ?? group.title }}
 </template>
 
 <style lang="scss" scoped>
@@ -60,8 +73,6 @@ nav.rail(aria-label="Layers")
       color: var(--ink);
     }
 
-    // The rule marks where you are; it does not sit under every entry waiting
-    // to be earned.
     &.here {
       color: var(--ink);
       box-shadow: inset 0 -1px 0 var(--mark);

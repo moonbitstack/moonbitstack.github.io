@@ -5,6 +5,14 @@
   @include t.palette;
 }
 
+:root[data-skin='gallery'] {
+  @include t.palette-gallery;
+}
+
+:root[data-skin='vinyl'] {
+  @include t.palette-vinyl;
+}
+
 :root[data-theme='light'] {
   color-scheme: light;
 }
@@ -15,17 +23,49 @@
 
 * {
   box-sizing: border-box;
+  min-width: 0;
 }
 
 html {
-  // The standard properties rather than the WebKit pseudo-elements: a thin bar
-  // in the page's own ink, a gutter that is there whether or not it is needed,
-  // so nothing shifts sideways when the catalogue is filtered down to one row.
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--soft) 42%, transparent) transparent;
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
   font-variant-ligatures: no-contextual;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+// Chrome/Edge/Safari ignore ::-webkit-scrollbar whenever scrollbar-width or
+// scrollbar-color is visible outside this guard.
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  pre,
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--soft) 45%, transparent) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--soft) 36%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--mark) 58%, transparent);
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 button,
@@ -35,13 +75,50 @@ select {
   font-variant-ligatures: no-contextual;
 }
 
+pre,
+code,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+svg,
+canvas,
+a {
+  -webkit-user-drag: none;
+}
+
 body {
   margin: 0;
+  overflow-x: clip;
   overflow-wrap: anywhere;
   background: var(--paper);
   color: var(--ink);
   font: 400 17px/1.7 t.$text;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:root[data-skin='vinyl'] body {
+  background-image: repeating-radial-gradient(
+    circle at 86% -8%,
+    transparent 0,
+    transparent 18px,
+    color-mix(in oklab, var(--rule) 28%, transparent) 19px,
+    transparent 20px
+  );
+}
+
+:root[data-skin='gallery'] body {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--rule) 20%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 96px 100%;
 }
 
 code,
@@ -61,14 +138,12 @@ main {
   padding: 0 t.$gutter 108px;
 }
 
-// The mark, the name, the one sentence, and the line you came here to copy.
-// Nothing else earns a place above the catalogue.
 .hero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 25ch;
   gap: 34px;
   align-items: start;
-  padding: 76px 0 44px;
+  padding: 64px 0 36px;
 
   img {
     width: 108px;
@@ -86,7 +161,7 @@ main {
   }
 
   .tagline {
-    margin: 12px 0 24px;
+    margin: 12px 0 22px;
     max-width: 44ch;
     color: var(--soft);
     font-size: 19px;
@@ -98,9 +173,9 @@ main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 22px;
-    margin: 22px 0 0;
-    font-size: 16px;
+    gap: 18px 22px;
+    margin: 20px 0 0;
+    font-size: 15.5px;
 
     a {
       text-decoration: none;
@@ -122,7 +197,7 @@ main {
 
 .sheet {
   display: grid;
-  grid-template-columns: t.$rail 1fr;
+  grid-template-columns: t.$rail minmax(0, 1fr);
   gap: 56px;
   padding-top: 26px;
   border-top: 1px solid var(--rule);
@@ -214,15 +289,16 @@ section[id] {
   gap: 34px 44px;
 }
 
-// An entry in a catalogue: the name is the way in, everything under it is
-// what you needed to know before following it.
 .item {
+  transition: border-color 140ms ease, background-color 140ms ease;
+
   h3 {
     margin: 0 0 6px;
     font-size: 21px;
     font-weight: 500;
     letter-spacing: -0.01em;
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 9px;
 
@@ -244,8 +320,6 @@ section[id] {
     font-variant-numeric: oldstyle-nums;
   }
 
-  // The one mark a settled module wears: small capitals in the accent, beside
-  // the version rather than on a badge of its own.
   .lts {
     margin-left: 6px;
     color: var(--mark);
@@ -269,8 +343,6 @@ section[id] {
     font-style: italic;
   }
 
-  // Sixty of these on one page, so they wait in the page's own grey and take
-  // the accent only when pointed at.
   .more {
     display: flex;
     flex-wrap: wrap;
@@ -306,8 +378,23 @@ section[id] {
   }
 }
 
+:root[data-skin='gallery'] .item {
+  padding: 16px 18px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+:root[data-skin='vinyl'] .item {
+  padding: 14px 16px;
+  background: color-mix(in oklab, var(--sheet) 88%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
 .install {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin: 0;
@@ -316,7 +403,8 @@ section[id] {
     background: var(--code);
     border-radius: 6px;
     padding: 8px 14px;
-    font-size: 14.5px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
   }
 
   button {
@@ -340,7 +428,7 @@ footer {
   margin-top: 84px;
   padding-top: 26px;
   border-top: 1px solid var(--rule);
-  max-width: 64ch;
+  max-width: 68ch;
   color: var(--soft);
   font-size: 15px;
   line-height: 1.6;
@@ -354,22 +442,55 @@ footer {
   }
 }
 
-// While a query is live the catalogue steps aside: what you are reading is the
-// result, not the shelf it came off.
+.skin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  font-size: 13.5px;
+
+  button {
+    font: inherit;
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+
+    &:hover {
+      color: var(--ink);
+      border-color: var(--mark);
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--ink);
+      border-color: var(--mark);
+      background: var(--tree-glow);
+    }
+  }
+}
+
 :root[data-searching] .strata {
   display: none;
 }
 
 @media (width <= 900px) {
+  main {
+    padding: 0 18px 80px;
+  }
+
   .sheet {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 24px 0;
-    padding: 46px 0 34px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px 0;
+    padding: 40px 0 28px;
 
     img {
       width: 78px;
@@ -378,11 +499,11 @@ footer {
     }
 
     h1 {
-      font-size: 34px;
+      font-size: 32px;
     }
 
     .tagline {
-      font-size: 17.5px;
+      font-size: 17px;
     }
   }
 }
@@ -392,13 +513,14 @@ footer {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
 
-// Planned modules not yet announced, and the groups made only of them, wait
-// for the full page.
 html:not([data-full]) .unlisted {
   display: none;
 }

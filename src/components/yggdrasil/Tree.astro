@@ -1,0 +1,209 @@
+---
+// Yggdrasil World-Tree layered topology visual.
+// Reads the same frozen group ids from `packages.ts` and jumps straight to
+// matching anchors, with a direct link to the interactive `/arch` graph.
+---
+
+<section class="yggdrasil" aria-label="Stack topology">
+  <div class="yg-head">
+    <div>
+      <h2 data-i18n="treeTitle">Yggdrasil · Stack Topology</h2>
+      <p data-i18n="treeHint">Select a stratum to jump, or open the interactive graph.</p>
+    </div>
+    <a class="yg-cta" href="/arch" data-i18n="arch">architecture</a>
+  </div>
+
+  <div class="yg-stage">
+    <svg class="yg-svg" viewBox="0 0 920 230" role="img" aria-label="Layered World-Tree of MoonBit libraries">
+      <defs>
+        <linearGradient id="ygTrunk" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="var(--tree-root)" />
+          <stop offset="50%" stop-color="var(--tree-trunk)" />
+          <stop offset="100%" stop-color="var(--tree-canopy)" />
+        </linearGradient>
+      </defs>
+
+      <!-- Roots (L1–L2) to Narrow-Waist Trunk (L3–L5) curves -->
+      <g fill="none" stroke="url(#ygTrunk)" stroke-opacity="0.48" stroke-width="2">
+        <path d="M 110 202 C 210 170, 310 140, 440 116" />
+        <path d="M 270 206 C 340 174, 390 142, 452 116" />
+        <path d="M 460 208 C 460 176, 460 142, 460 116" />
+        <path d="M 650 206 C 580 174, 530 142, 468 116" />
+        <path d="M 810 202 C 710 170, 610 140, 480 116" />
+
+        <!-- Narrow-Waist Trunk to Canopy (L6–L8) curves -->
+        <path d="M 440 114 C 310 92, 210 62, 110 30" />
+        <path d="M 452 114 C 390 88, 340 58, 270 28" />
+        <path d="M 460 114 C 460 88, 460 58, 460 26" />
+        <path d="M 468 114 C 530 88, 580 58, 650 28" />
+        <path d="M 480 114 C 610 92, 710 62, 810 30" />
+      </g>
+
+      <!-- Central narrow-waist spine -->
+      <rect x="330" y="99" width="260" height="32" rx="16" fill="var(--sheet)" stroke="var(--tree-trunk)" stroke-width="1.5" />
+      <text x="460" y="120" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="500">
+        L3–L5 · Protocols · I/O · Data · Surfaces
+      </text>
+
+      <!-- Canopy links -->
+      <g class="yg-nodes">
+        <a href="#web"><rect x="44" y="10" width="132" height="28" rx="14" /><text x="110" y="29" text-anchor="middle">Web</text></a>
+        <a href="#systems"><rect x="204" y="10" width="132" height="28" rx="14" /><text x="270" y="29" text-anchor="middle">Systems &amp; Agents</text></a>
+        <a href="#infer"><rect x="394" y="8" width="132" height="28" rx="14" /><text x="460" y="27" text-anchor="middle">Inference</text></a>
+        <a href="#learn" class="unlisted"><rect x="584" y="10" width="132" height="28" rx="14" /><text x="650" y="29" text-anchor="middle">Learning</text></a>
+        <a href="#sci"><rect x="584" y="10" width="132" height="28" rx="14" class="yg-pub-fallback" /><text x="650" y="29" text-anchor="middle">Computation</text></a>
+        <a href="#game" class="unlisted"><rect x="744" y="10" width="132" height="28" rx="14" /><text x="810" y="29" text-anchor="middle">Games</text></a>
+        <a href="#ui"><rect x="744" y="10" width="132" height="28" rx="14" class="yg-pub-fallback" /><text x="810" y="29" text-anchor="middle">Surface</text></a>
+      </g>
+
+      <!-- Roots links -->
+      <g class="yg-nodes yg-roots">
+        <a href="#base"><rect x="44" y="190" width="132" height="28" rx="14" /><text x="110" y="209" text-anchor="middle">Foundations</text></a>
+        <a href="#format"><rect x="204" y="192" width="132" height="28" rx="14" /><text x="270" y="211" text-anchor="middle">Formats</text></a>
+        <a href="#net"><rect x="394" y="194" width="132" height="28" rx="14" /><text x="460" y="213" text-anchor="middle">Protocols</text></a>
+        <a href="#data"><rect x="584" y="192" width="132" height="28" rx="14" /><text x="650" y="211" text-anchor="middle">Data</text></a>
+        <a href="#start"><rect x="744" y="190" width="132" height="28" rx="14" /><text x="810" y="209" text-anchor="middle">Beginning</text></a>
+      </g>
+    </svg>
+
+    <div class="yg-legend">
+      <span class="yg-band canopy"><i /> <span data-i18n="treeCanopy">Canopy · L6–L8 Frameworks, Agents &amp; Apps</span></span>
+      <span class="yg-band trunk"><i /> <span data-i18n="treeTrunk">Narrow-Waist Trunk · L3–L5 Protocols, I/O &amp; Surfaces</span></span>
+      <span class="yg-band roots"><i /> <span data-i18n="treeRoots">Roots · L1–L2 Atoms, Formats &amp; Formal Safety</span></span>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .yggdrasil {
+    margin: 0 0 34px;
+    padding: 20px 22px 18px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+  }
+
+  .yg-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px 20px;
+    margin-bottom: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 2px 0 0;
+      color: var(--soft);
+      font-size: 14px;
+    }
+  }
+
+  .yg-cta {
+    font-size: 14.5px;
+    text-decoration: none;
+    color: var(--mark);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px 12px;
+    transition: border-color 120ms ease, background-color 120ms ease;
+
+    &:hover {
+      border-color: var(--mark);
+      background: var(--tree-glow);
+    }
+  }
+
+  .yg-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .yg-nodes {
+    rect {
+      fill: var(--paper);
+      stroke: var(--rule);
+      stroke-width: 1.25;
+      transition: stroke 140ms ease, fill 140ms ease;
+    }
+
+    text {
+      fill: var(--ink);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    a:hover rect {
+      stroke: var(--tree-canopy);
+      fill: var(--tree-glow);
+    }
+  }
+
+  .yg-roots a:hover rect {
+    stroke: var(--tree-root);
+  }
+
+  // On #full view show learn/game; on default public view show sci/ui in those slots.
+  :global(html[data-full]) .yg-pub-fallback {
+    display: none;
+  }
+
+  :global(html[data-full]) a:has(.yg-pub-fallback) {
+    display: none;
+  }
+
+  .yg-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--soft);
+  }
+
+  .yg-band {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+    }
+
+    &.canopy i {
+      background: var(--tree-canopy);
+    }
+
+    &.trunk i {
+      background: var(--tree-trunk);
+    }
+
+    &.roots i {
+      background: var(--tree-root);
+    }
+  }
+
+  :global(html[data-skin='vinyl']) .yggdrasil {
+    border-radius: 18px;
+  }
+
+  :global(html[data-skin='gallery']) .yggdrasil {
+    border-radius: 2px;
+  }
+
+  @media (width <= 600px) {
+    .yggdrasil {
+      padding: 14px 14px 12px;
+    }
+  }
+</style>
