@@ -928,19 +928,19 @@ export const packages = [
     name: 'moonpgq',
     group: 'base',
     blurb: 'Graph queries over property graphs: Gremlin traversals, openCypher and ISO GQL, parsed and run.',
-    after: 'Apache TinkerPop and openCypher',
+    after: 'Apache TinkerPop and openCypher', lts: true,
   },
   {
     name: 'moonpsec',
     group: 'base',
     blurb: 'Full frontend parser toolkit: lex, PEG, LR/LALR, GLR, lossless CST, error recovery and source diagnostics.',
-    after: 'parsec, megaparsec and FParsec',
+    after: 'parsec, megaparsec and FParsec', lts: true,
   },
   {
     name: 'moontest',
     group: 'base',
     blurb: 'A test framework: cases, fixtures, parametrisation and reports as one contract, with unit, integration, differential, property and interface tests as plugins.',
-    after: 'pytest, Jest, JUnit and QuickCheck',
+    after: 'pytest, Jest, JUnit and QuickCheck', lts: true,
   },
   {
     name: 'moonstat',
@@ -950,12 +950,12 @@ export const packages = [
   {
     name: 'moonglob',
     group: 'base',
-    blurb: 'Zero-IO cross-platform path algebra, sandbox traversal guards, globs, and .gitignore matching for MoonBit',
+    blurb: 'Zero-IO cross-platform path algebra, sandbox traversal guards, globs, and .gitignore matching for MoonBit', lts: true,
   },
   {
     name: 'mooncli',
     group: 'base',
-    blurb: 'Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit',
+    blurb: 'Zero-IO command-line interface framework, 4-layer config merging, shell completions, and moonast codegen for MoonBit', lts: true,
   },
   {
     name: 'mooncsv',
@@ -970,7 +970,7 @@ export const packages = [
   {
     name: 'moondi',
     group: 'base',
-    blurb: 'Type-safe heterogeneous dependency injection and compile-time DAG wiring for MoonBit.',
+    blurb: 'Type-safe heterogeneous dependency injection and compile-time DAG wiring for MoonBit.', lts: true,
   },
   {
     name: 'moonsmt',
@@ -1000,17 +1000,17 @@ export const packages = [
   {
     name: 'mooni18n',
     group: 'base',
-    blurb: 'Zero-I/O internationalisation and localisation library for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU/Fluent/PO message catalogs.',
+    blurb: 'Zero-I/O internationalisation and localisation library for MoonBit: BCP 47 locale negotiation, CLDR plural rules, and ICU/Fluent/PO message catalogs.', lts: true,
   },
   {
     name: 'moonir',
     group: 'base',
-    blurb: 'Portable SSA compiler intermediate representation, e-graph optimisation passes, Wasm binary & LLVM IR emitters, and baseline ISA codegen for MoonBit.',
+    blurb: 'Portable SSA compiler intermediate representation, e-graph optimisation passes, Wasm binary & LLVM IR emitters, and baseline ISA codegen for MoonBit.', lts: true,
   },
   {
     name: 'moonreg',
     group: 'base',
-    blurb: 'Phantom-typed MMIO registers, bitfields, bounded regions, deterministic SimBus, SMT layout verification, and CMSIS-SVD PAC generator for MoonBit.',
+    blurb: 'Phantom-typed MMIO registers, bitfields, bounded regions, deterministic SimBus, SMT layout verification, and CMSIS-SVD PAC generator for MoonBit.', lts: true,
   },
   {
     name: 'moonfly',
@@ -1020,7 +1020,7 @@ export const packages = [
   {
     name: 'moonsync',
     group: 'base',
-    blurb: 'Unified async, concurrency, parallelism, and zero-copy IPC foundation for MoonBit.',
+    blurb: 'Unified async, concurrency, parallelism, and zero-copy IPC foundation for MoonBit.', lts: true,
   },
   {
     name: 'moonllvm',
