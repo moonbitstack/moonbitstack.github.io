@@ -859,8 +859,8 @@ export const packages = [
   {
     name: 'moonsym',
     group: 'sci',
-    blurb: 'Symbolic mathematics and automated reasoning: simplification, calculus, equation solving, and SAT, SMT and theorem proving.',
-    after: 'SymPy and Z3',
+    blurb: 'Symbolic mathematics: e-graph simplification, calculus, Gröbner bases, symbolic ODEs, and multi-target sparse derivative codegen.',
+    after: 'SymPy and SymEngine',
   },
   {
     name: 'moonopt',
@@ -1022,8 +1022,6 @@ export const packages = [
     group: 'base',
     blurb: 'Unified async, concurrency, parallelism, and zero-copy IPC foundation for MoonBit.',
   },
-  // Added from the organisation. Its group is a guess — a repository
-  // topic naming one would have said where it belongs.
   {
     name: 'moonllvm',
     group: 'base',
