@@ -6,51 +6,69 @@ import galleryData from '../data/dev-gallery.json'
 const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', 'ui', 'game', 'sci', 'ai', 'org']
 ---
 
-<Base title="Dev Gallery · moonbitstack" description="Unlisted logo and homepage overview for maintainers." noindex={true}>
-  <header class="dev-head">
-    <div>
-      <a class="dev-back" href="/">index</a>
+<Base title="Specimen Ledger · moonbitstack" description="Unlisted logo and homepage overview for maintainers." noindex={true}>
+  <header class="dev-mast">
+    <div class="dev-mast-left">
+      <div class="dev-kicker">
+        <a class="dev-back" href="/" data-dev-i18n="back">← index</a>
+        <span aria-hidden="true">·</span>
+        <span data-dev-i18n="kicker">specimen ledger · unlisted</span>
+      </div>
       <h1 data-dev-i18n="title">MoonBitStack Logo &amp; Site Audit</h1>
-      <p class="dev-sub"><span data-dev-i18n="lead">Live GitHub Pages logo and miniature viewport overview.</span> <code id="dev-count"></code></p>
+      <p class="dev-lead">
+        <span data-dev-i18n="lead">Live GitHub Pages marks, easter-egg variants, and true-viewport miniature windows across all twelve domains.</span>
+        <code class="dev-count" id="dev-count"></code>
+      </p>
     </div>
-    <div class="dev-top-ctl">
+    <div class="dev-mast-ctl">
       <Theme client:idle />
     </div>
   </header>
 
-  <section class="dev-shell">
-    <div class="dev-toolbar">
-      <input class="dev-search" id="dev-search" type="search" placeholder="Filter repo / group..." aria-label="Filter repo or group" />
-      <select id="dev-view" aria-label="View mode">
-        <option value="both">Logo + Site</option>
-        <option value="preview">Site Only</option>
-        <option value="logo">Logo Only</option>
-      </select>
-      <select id="dev-cols" aria-label="Columns per row">
-        <option value="auto">Auto (4/5)</option>
-        <option value="1">1 / row</option>
-        <option value="2">2 / row</option>
-        <option value="3">3 / row</option>
-        <option value="4">4 / row</option>
-        <option value="5">5 / row</option>
-      </select>
-      <select id="dev-vp" aria-label="Viewport preset">
-        <option value="1440x900">1440x900</option>
-        <option value="1280x800">1280x800</option>
-        <option value="390x844">390x844</option>
-      </select>
-      <select id="dev-bg" aria-label="Logo backdrop">
-        <option value="checker">Checker</option>
-        <option value="light">Light BG</option>
-        <option value="dark">Dark BG</option>
-        <option value="split">Split L/D</option>
-      </select>
-      <button type="button" class="dev-pill dev-mark-copy" id="dev-copy-marked">Copy marked (0)</button>
+  <section class="dev-shell" data-view="both" data-cols="4" data-bg="checker">
+    <div class="dev-ledger" id="dev-summary" aria-label="Collection summary"></div>
+
+    <div class="dev-deck">
+      <div class="dev-deck-row">
+        <input class="dev-search" id="dev-search" type="search" placeholder="Filter repo / group..." aria-label="Filter repo or group" />
+
+        <div class="dev-seg" role="group" aria-label="View mode" id="dev-view-seg">
+          <button type="button" data-view-btn="both">Logo + Site</button>
+          <button type="button" data-view-btn="preview">Site Only</button>
+          <button type="button" data-view-btn="logo">Logo Only</button>
+        </div>
+
+        <div class="dev-seg" role="group" aria-label="Columns per row" id="dev-cols-seg">
+          <button type="button" data-cols-btn="auto">Auto</button>
+          <button type="button" data-cols-btn="1">1</button>
+          <button type="button" data-cols-btn="2">2</button>
+          <button type="button" data-cols-btn="3">3</button>
+          <button type="button" data-cols-btn="4">4</button>
+          <button type="button" data-cols-btn="5">5</button>
+        </div>
+
+        <div class="dev-seg" role="group" aria-label="Viewport preset" id="dev-vp-seg">
+          <button type="button" data-vp-btn="1440x900">1440</button>
+          <button type="button" data-vp-btn="1280x800">1280</button>
+          <button type="button" data-vp-btn="390x844">390</button>
+        </div>
+
+        <div class="dev-seg" role="group" aria-label="Logo backdrop" id="dev-bg-seg">
+          <button type="button" data-bg-btn="checker">Grid</button>
+          <button type="button" data-bg-btn="light">Light</button>
+          <button type="button" data-bg-btn="dark">Dark</button>
+          <button type="button" data-bg-btn="split">Split</button>
+        </div>
+
+        <button type="button" class="dev-copy" id="dev-copy-marked">Copy marked (0)</button>
+      </div>
+
+      <div class="dev-deck-filters">
+        <div class="dev-filters" id="dev-mode-filters"></div>
+        <div class="dev-filters" id="dev-group-filters"></div>
+      </div>
     </div>
 
-    <div class="dev-summary" id="dev-summary"></div>
-    <div class="dev-filters" id="dev-mode-filters"></div>
-    <div class="dev-filters" id="dev-group-filters"></div>
     <div id="dev-content"></div>
   </section>
 
@@ -63,28 +81,32 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
       const GROUP_ORDER = GROUPS
       const I18N = {
         en: {
+          back: '← index',
+          kicker: 'specimen ledger · unlisted',
           title: 'MoonBitStack Logo & Site Audit',
-          lead: 'Live GitHub Pages logo and miniature viewport overview.',
-          search: 'Filter repo / group...',
-          total: 'Repos', svg: 'SVG', png: 'PNG', fav: 'Favicon', none: 'No Logo', egg: 'Variants/Eggs',
+          lead: 'Live GitHub Pages marks, easter-egg variants, and true-viewport miniature windows across all twelve domains.',
+          search: 'Filter repo or domain...',
+          total: 'Repos', svg: 'SVG', png: 'PNG', fav: 'Favicon', none: 'No Logo', egg: 'Variants / Eggs', nonstdStat: 'Non-std',
           all: 'All', onlyEgg: 'Variants / Eggs', onlyPng: 'PNG', onlyMissing: 'Favicon / None', onlyNonStd: 'Non-std Path', onlyMarked: 'Marked',
-          nonstd: 'non-std', mark: 'Mark', marked: 'Marked', copyMarked: 'Copy marked', copied: 'Copied list',
+          nonstd: 'non-std', mark: 'Mark', marked: 'Marked', copyMarked: 'Copy marked', copied: 'Copied marked list',
           noMarked: 'No repos marked yet', home: 'Home', noLogo: 'No logo asset', noSite: 'No standalone site',
-          loadErr: 'Failed to load', loadingSite: 'Loading miniature...', interact: 'Interact', lock: 'Lock',
+          loadErr: 'Load error', loadingSite: 'Loading miniature…', interact: 'Interact', lock: 'Lock',
           viewBoth: 'Logo + Site', viewPreview: 'Site Only', viewLogo: 'Logo Only',
-          colsAuto: 'Auto (4/5)', colsN: ' / row',
+          colsAuto: 'Auto', bgChecker: 'Grid', bgLight: 'Light', bgDark: 'Dark', bgSplit: 'Split',
         },
         zh: {
+          back: '← 返回主站',
+          kicker: '标本图鉴 · 非公开审计页',
           title: 'MoonBitStack 全仓 Logo 与主页审阅',
-          lead: '直连线上 GitHub Pages 的 Logo 与等比微缩主页总览。',
-          search: '搜索库名或分组...',
-          total: '仓库', svg: 'SVG', png: 'PNG', fav: '仅图标', none: '无 Logo', egg: '含变体/彩蛋',
+          lead: '直连线上 GitHub Pages 的主标、彩蛋变体与等比真实视口微缩主页总览。',
+          search: '检索库名或领域...',
+          total: '仓库', svg: 'SVG', png: 'PNG', fav: '仅图标', none: '无 Logo', egg: '含变体/彩蛋', nonstdStat: '非标路径',
           all: '全部', onlyEgg: '含变体/彩蛋', onlyPng: 'PNG 位图', onlyMissing: '仅图标/无 Logo', onlyNonStd: '非标路径', onlyMarked: '待重设计',
           nonstd: '非标', mark: '标记', marked: '已标', copyMarked: '复制待重设计', copied: '已复制清单',
-          noMarked: '暂未标记', home: '主页', noLogo: '无独立 Logo', noSite: '无独立官网',
-          loadErr: '加载失败', loadingSite: '微缩窗加载中...', interact: '交互', lock: '锁定',
+          noMarked: '暂未标记仓库', home: '主页', noLogo: '无独立 Logo', noSite: '无独立官网',
+          loadErr: '加载失败', loadingSite: '微缩窗加载中…', interact: '交互', lock: '锁定',
           viewBoth: 'Logo + 主页', viewPreview: '仅微缩主页', viewLogo: '仅 Logo',
-          colsAuto: '自动(4/5)', colsN: ' 个/行',
+          colsAuto: '自动', bgChecker: '棋盘', bgLight: '浅底', bgDark: '深底', bgSplit: '分色',
         },
       }
 
@@ -122,6 +144,12 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         const cw = vpEl.clientWidth
         if (cw > 0) vpEl.style.setProperty('--frame-scale', (cw / w).toFixed(5))
       }
+      const syncSegActive = () => {
+        document.querySelectorAll('[data-view-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === viewMode)))
+        document.querySelectorAll('[data-cols-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.colsBtn === colsMode)))
+        document.querySelectorAll('[data-vp-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vpBtn === vpPreset)))
+        document.querySelectorAll('[data-bg-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bgBtn === backdrop)))
+      }
       const applyLayoutVars = () => {
         const { w, h } = vpDims()
         const cols = resolvedCols()
@@ -132,6 +160,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         shell.dataset.view = viewMode
         shell.dataset.cols = String(cols)
         shell.dataset.bg = backdrop
+        syncSegActive()
         document.querySelectorAll('.dev-vp').forEach(updateFrameScale)
       }
       const evictExcess = () => {
@@ -218,7 +247,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         const interactBtn = r.has_site ? `<button type="button" class="dev-pick dev-live" data-live="${esc(r.key)}">${t('interact')}</button>` : ''
         return `<article class="dev-card ${isMarked ? 'marked' : ''}" data-key="${esc(r.key)}">
           <div class="dev-card-head">
-            <a class="dev-repo" href="${esc(r.homepage)}" target="_blank" rel="noopener">${esc(r.key)}</a>
+            <a class="dev-repo" href="${esc(r.homepage)}" target="_blank" rel="noopener">${esc(r.repo)}</a>
             <span class="dev-badges">
               <span class="dev-tag ${r.kind === 'png' ? 'warn' : r.kind === 'none' ? 'mark' : ''}">${esc(r.kind)}</span>
               ${r.main_logo && !r.path_std ? `<span class="dev-tag warn" title="${esc(r.main_path || '')}">${t('nonstd')}</span>` : ''}
@@ -241,29 +270,31 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           if (I18N[lang][k]) el.textContent = I18N[lang][k]
         })
         document.getElementById('dev-search').placeholder = t('search')
-        const vm = document.getElementById('dev-view')
-        vm.options[0].textContent = t('viewBoth')
-        vm.options[1].textContent = t('viewPreview')
-        vm.options[2].textContent = t('viewLogo')
-        const cm = document.getElementById('dev-cols')
-        cm.options[0].textContent = t('colsAuto')
-        for (let i = 1; i <= 5; i++) cm.options[i].textContent = `${i}${t('colsN')}`
+        document.querySelector('[data-view-btn="both"]').textContent = t('viewBoth')
+        document.querySelector('[data-view-btn="preview"]').textContent = t('viewPreview')
+        document.querySelector('[data-view-btn="logo"]').textContent = t('viewLogo')
+        document.querySelector('[data-cols-btn="auto"]').textContent = t('colsAuto')
+        document.querySelector('[data-bg-btn="checker"]').textContent = t('bgChecker')
+        document.querySelector('[data-bg-btn="light"]').textContent = t('bgLight')
+        document.querySelector('[data-bg-btn="dark"]').textContent = t('bgDark')
+        document.querySelector('[data-bg-btn="split"]').textContent = t('bgSplit')
         const copyBtn = document.getElementById('dev-copy-marked')
         copyBtn.textContent = `${t('copyMarked')} (${marked.size})`
         copyBtn.classList.toggle('active', marked.size > 0)
 
-        const s = { total: DATA.length, svg: 0, png: 0, fav: 0, none: 0, egg: 0 }
+        const s = { total: DATA.length, svg: 0, png: 0, fav: 0, none: 0, egg: 0, nonstd: 0 }
         for (const r of DATA) {
           if (r.kind === 'svg') s.svg++
           else if (r.kind === 'png') s.png++
           else if (r.kind === 'favicon') s.fav++
           else s.none++
+          if (r.main_logo && !r.path_std) s.nonstd++
           if (r.variants.length || r.egg_links.length || (r.page_variants && r.page_variants.length > 1)) s.egg++
         }
         document.getElementById('dev-summary').innerHTML = [
           [t('total'), s.total], [t('svg'), s.svg], [t('png'), s.png],
-          [t('fav'), s.fav], [t('none'), s.none], [t('egg'), s.egg],
-        ].map(([k, v]) => `<span class="dev-stat">${k} <b>${v}</b></span>`).join('')
+          [t('fav'), s.fav], [t('none'), s.none], [t('egg'), s.egg], [t('nonstdStat'), s.nonstd],
+        ].map(([k, v]) => `<div class="dev-kpi"><b>${v}</b><span>${k}</span></div>`).join('')
 
         const modes = [
           ['all', t('all')], ['egg', t('onlyEgg')], ['nonstd', t('onlyNonStd')],
@@ -285,29 +316,35 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           if (!byGroup.has(r.group)) byGroup.set(r.group, [])
           byGroup.get(r.group).push(r)
         }
+        let secIdx = 0
         document.getElementById('dev-content').innerHTML = GROUP_ORDER
           .filter(g => byGroup.has(g))
           .map(g => {
+            secIdx++
             const list = byGroup.get(g)
-            return `<section class="dev-group" data-group-sec="${g}"><h2><span>${g}</span><span>${list.length}</span></h2><div class="dev-grid">${list.map(cardHtml).join('')}</div></section>`
+            const num = String(secIdx).padStart(2, '0')
+            return `<section class="dev-group" data-group-sec="${g}"><header class="dev-group-head"><span class="dev-sec-num">${num}</span><h2>${g}</h2><span class="dev-sec-rule" aria-hidden="true"></span><span class="dev-sec-count">${list.length}</span></header><div class="dev-grid">${list.map(cardHtml).join('')}</div></section>`
           }).join('')
         setupObservers()
       }
 
       document.getElementById('dev-search').addEventListener('input', e => { query = e.target.value; render() })
-      const vmEl = document.getElementById('dev-view')
-      vmEl.value = viewMode
-      vmEl.addEventListener('change', e => { viewMode = e.target.value; sessionStorage.setItem('ms:dev:view', viewMode); applyLayoutVars(); setupObservers() })
-      const cmEl = document.getElementById('dev-cols')
-      cmEl.value = colsMode
-      cmEl.addEventListener('change', e => { colsMode = e.target.value; sessionStorage.setItem('ms:dev:cols', colsMode); applyLayoutVars() })
-      const vpEl = document.getElementById('dev-vp')
-      vpEl.value = vpPreset
-      vpEl.addEventListener('change', e => { vpPreset = e.target.value; sessionStorage.setItem('ms:dev:vp', vpPreset); applyLayoutVars() })
-      const bgEl = document.getElementById('dev-bg')
-      bgEl.value = backdrop
-      bgEl.addEventListener('change', e => { backdrop = e.target.value; sessionStorage.setItem('ms:dev:bg', backdrop); applyLayoutVars() })
-
+      document.getElementById('dev-view-seg').addEventListener('click', e => {
+        const b = e.target.closest('[data-view-btn]'); if (!b) return
+        viewMode = b.dataset.viewBtn; sessionStorage.setItem('ms:dev:view', viewMode); applyLayoutVars(); setupObservers()
+      })
+      document.getElementById('dev-cols-seg').addEventListener('click', e => {
+        const b = e.target.closest('[data-cols-btn]'); if (!b) return
+        colsMode = b.dataset.colsBtn; sessionStorage.setItem('ms:dev:cols', colsMode); applyLayoutVars()
+      })
+      document.getElementById('dev-vp-seg').addEventListener('click', e => {
+        const b = e.target.closest('[data-vp-btn]'); if (!b) return
+        vpPreset = b.dataset.vpBtn; sessionStorage.setItem('ms:dev:vp', vpPreset); applyLayoutVars()
+      })
+      document.getElementById('dev-bg-seg').addEventListener('click', e => {
+        const b = e.target.closest('[data-bg-btn]'); if (!b) return
+        backdrop = b.dataset.bgBtn; sessionStorage.setItem('ms:dev:bg', backdrop); applyLayoutVars()
+      })
       document.getElementById('dev-mode-filters').addEventListener('click', e => {
         const b = e.target.closest('[data-mode]'); if (!b) return; activeMode = b.dataset.mode; render()
       })
@@ -361,78 +398,223 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
 </Base>
 
 <style is:global>
-  .dev-head {
+  .dev-mast {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
-    padding: 36px 0 18px;
+    gap: 18px 24px;
+    padding: 40px 0 22px;
+    border-bottom: 1px solid var(--rule);
   }
-  .dev-back { font-size: 14px; text-decoration: none; }
-  .dev-head h1 {
-    margin: 6px 0 4px;
-    font-family: 'Source Serif 4 Variable', serif;
-    font-size: 34px;
+  .dev-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: italic 500 13.5px/1.2 'Source Serif 4 Variable', Georgia, serif;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+  .dev-back {
+    font-style: normal;
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--mark);
+  }
+  .dev-mast h1 {
+    margin: 8px 0 6px;
+    font-family: 'Source Serif 4 Variable', 'Source Han Serif SC', Georgia, serif;
+    font-size: clamp(30px, 4.2vw, 44px);
     font-weight: 500;
-    line-height: 1.1;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
-  .dev-sub { margin: 0; color: var(--soft); font-size: 14.5px; }
-  .dev-top-ctl { padding-top: 6px; }
-  .dev-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .dev-search, .dev-toolbar select {
+  .dev-lead {
+    margin: 0;
+    color: var(--soft);
+    font-size: 15px;
+    max-width: 66ch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .dev-count {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--code);
+    color: var(--mark);
+    font-variant-numeric: tabular-nums;
+  }
+  .dev-mast-ctl { padding-top: 4px; }
+
+  .dev-ledger {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 14px;
+  }
+  .dev-kpi {
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dev-kpi + .dev-kpi { border-left: 1px solid var(--rule); }
+  .dev-kpi b {
+    font: 600 22px/1.1 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .dev-kpi span {
+    font-size: 11.5px;
+    color: var(--soft);
+    letter-spacing: 0.02em;
+  }
+
+  .dev-deck {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    padding: 12px 14px;
+    margin: 0 -14px 18px;
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .dev-deck-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dev-search {
+    flex: 1 1 200px;
+    max-width: 280px;
     height: 34px;
-    padding: 0 10px;
-    font: inherit;
-    font-size: 13px;
+    padding: 0 12px;
+    font: 13px 'JetBrains Mono Variable', ui-monospace, monospace;
     color: var(--ink);
     background: var(--sheet);
     border: 1px solid var(--rule);
     border-radius: var(--corner);
   }
-  .dev-search { flex: 1 1 200px; max-width: 300px; font-family: 'JetBrains Mono', monospace; }
-  .dev-summary, .dev-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .dev-stat {
-    font-size: 12.5px;
-    color: var(--soft);
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-radius: var(--corner);
-    padding: 4px 9px;
+  .dev-search:focus {
+    outline: none;
+    border-color: var(--mark);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--mark) 18%, transparent);
   }
-  .dev-stat b { color: var(--ink); font-family: 'JetBrains Mono', monospace; }
-  .dev-pill {
-    font: inherit;
-    font-size: 12.5px;
-    padding: 5px 11px;
+  .dev-seg {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 3px;
     border: 1px solid var(--rule);
     border-radius: var(--corner);
+    background: var(--sheet);
+    gap: 2px;
+  }
+  .dev-seg button {
+    height: 26px;
+    padding: 0 9px;
+    border-radius: calc(var(--corner) * 0.65);
+    font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--soft);
+    white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .dev-seg button:hover { color: var(--ink); }
+  .dev-seg button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .dev-copy {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    background: var(--sheet);
+    color: var(--soft);
+    font: 12.5px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    white-space: nowrap;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  }
+  .dev-copy:hover { border-color: var(--mark); color: var(--ink); }
+  .dev-copy.active {
+    background: #b45309;
+    border-color: #b45309;
+    color: #fff;
+  }
+  .dev-deck-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+  }
+  .dev-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dev-pill {
+    font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
     background: transparent;
     color: var(--soft);
     cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .dev-pill:hover, .dev-pill.active { color: var(--ink); border-color: var(--mark); background: var(--tree-glow); }
-  .dev-group { margin: 18px 0 26px; }
-  .dev-group h2 {
-    margin: 0 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--rule);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--soft);
+  .dev-pill:hover { color: var(--ink); border-color: var(--mark); }
+  .dev-pill.active {
+    color: var(--mark);
+    border-color: var(--mark);
+    background: var(--glow);
+  }
+
+  .dev-group { margin: 22px 0 34px; }
+  .dev-group-head {
     display: flex;
-    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
   }
+  .dev-sec-num {
+    font: italic 500 20px/1 'Source Serif 4 Variable', Georgia, serif;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .dev-group-head h2 {
+    margin: 0;
+    font: 600 13px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .dev-sec-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--rule);
+    align-self: center;
+  }
+  .dev-sec-count {
+    font: 500 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
   .dev-grid {
     display: grid;
     grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
   .dev-shell[data-view='preview'] .dev-stage,
   .dev-shell[data-view='preview'] .dev-variants { display: none; }
   .dev-shell[data-view='logo'] .dev-preview { display: none; }
   .dev-shell[data-cols='1'] .dev-vp iframe { pointer-events: auto; }
   .dev-shell[data-cols='1'] .dev-cover { display: none; }
+
   .dev-card {
     background: var(--sheet);
     border: 1px solid var(--rule);
@@ -441,20 +623,29 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     display: flex;
     flex-direction: column;
     min-width: 0;
+    box-shadow: 0 2px 10px -6px color-mix(in oklab, var(--ink) 18%, transparent);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
-  .dev-card.marked { border-color: #c2410c; box-shadow: inset 0 0 0 1px #c2410c; }
+  .dev-card:hover {
+    border-color: color-mix(in oklab, var(--mark) 55%, var(--rule));
+    box-shadow: 0 12px 28px -18px color-mix(in oklab, var(--ink) 32%, transparent);
+  }
+  .dev-card.marked {
+    border-color: #b45309;
+    box-shadow: inset 0 0 0 1px #b45309, 0 8px 20px -14px #b4530966;
+  }
   .dev-card-head {
-    padding: 8px 10px;
+    padding: 9px 11px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
     border-bottom: 1px solid var(--rule);
     min-width: 0;
   }
   .dev-repo {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
+    font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+    font-size: 13px;
     font-weight: 600;
     color: var(--ink);
     text-decoration: none;
@@ -466,55 +657,57 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-repo:hover { color: var(--mark); }
   .dev-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
   .dev-tag {
-    font: 10.5px/1 'JetBrains Mono', monospace;
-    padding: 3px 5px;
-    border-radius: 4px;
+    font: 10px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    padding: 3px 6px;
+    border-radius: 999px;
     background: var(--code);
     color: var(--soft);
   }
   .dev-tag.warn { color: #b45309; }
   .dev-tag.egg { color: #7c3aed; }
   .dev-tag.mark { color: #b91c1c; }
+
   .dev-stage {
-    height: 112px;
+    height: 118px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    padding: 14px;
     background-image:
-      linear-gradient(45deg, color-mix(in oklab, var(--ink) 7%, transparent) 25%, transparent 25%),
-      linear-gradient(-45deg, color-mix(in oklab, var(--ink) 7%, transparent) 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, color-mix(in oklab, var(--ink) 7%, transparent) 75%),
-      linear-gradient(-45deg, transparent 75%, color-mix(in oklab, var(--ink) 7%, transparent) 75%);
+      linear-gradient(45deg, color-mix(in oklab, var(--ink) 6%, transparent) 25%, transparent 25%),
+      linear-gradient(-45deg, color-mix(in oklab, var(--ink) 6%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, color-mix(in oklab, var(--ink) 6%, transparent) 75%),
+      linear-gradient(-45deg, transparent 75%, color-mix(in oklab, var(--ink) 6%, transparent) 75%);
     background-color: var(--paper);
     background-size: 16px 16px;
     background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   }
-  .dev-shell[data-bg='light'] .dev-stage { background: #fff; }
-  .dev-shell[data-bg='dark'] .dev-stage { background: #14171c; }
-  .dev-shell[data-bg='split'] .dev-stage { background: linear-gradient(90deg, #fff 50%, #14171c 50%); }
+  .dev-shell[data-bg='light'] .dev-stage { background: #ffffff; }
+  .dev-shell[data-bg='dark'] .dev-stage { background: #10171b; }
+  .dev-shell[data-bg='split'] .dev-stage { background: linear-gradient(90deg, #ffffff 50%, #10171b 50%); }
   .dev-stage a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-  .dev-stage img { max-width: 100%; max-height: 84px; object-fit: contain; }
-  .dev-miss { font: 11px 'JetBrains Mono', monospace; color: var(--soft); text-decoration: none; }
+  .dev-stage img { max-width: 100%; max-height: 86px; object-fit: contain; }
+  .dev-miss { font: 11px 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft); text-decoration: none; }
+
   .dev-preview { border-top: 1px solid var(--rule); display: flex; flex-direction: column; }
   .dev-bar {
-    height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 6px;
+    height: 22px; padding: 0 9px; display: flex; align-items: center; gap: 7px;
     background: var(--code); border-bottom: 1px solid var(--rule);
-    font: 10px/1 'JetBrains Mono', monospace; color: var(--soft);
+    font: 10px/1 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft);
   }
-  .dev-dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
-  .dev-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--rule); display: block; }
+  .dev-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
+  .dev-dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 20%, transparent); display: block; }
   .dev-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dev-pv-tabs {
-    display: flex; flex-wrap: nowrap; gap: 4px; padding: 5px 7px; overflow-x: auto;
+    display: flex; flex-wrap: nowrap; gap: 4px; padding: 5px 8px; overflow-x: auto;
     border-bottom: 1px solid var(--rule); background: var(--paper);
   }
   .dev-pv-tab {
     border: 1px solid var(--rule); background: var(--sheet); color: var(--soft);
-    border-radius: 4px; padding: 2px 6px; font: 10.5px/1.2 'JetBrains Mono', monospace;
+    border-radius: 999px; padding: 2px 8px; font: 10px/1.25 'JetBrains Mono Variable', ui-monospace, monospace;
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
-  .dev-pv-tab.egg { color: #7c3aed; }
+  .dev-pv-tab.egg { color: #7c3aed; border-color: color-mix(in oklab, #7c3aed 35%, var(--rule)); }
   .dev-pv-tab.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .dev-pv-tab.egg.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
   .dev-vp {
@@ -532,37 +725,58 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-card.interactive .dev-cover { display: none; }
   .dev-ph {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font: 11px 'JetBrains Mono', monospace; color: #666; background: #f5f4f0; z-index: 1;
+    font: 11px 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft); background: var(--paper); z-index: 1;
   }
   .dev-vp.loaded .dev-ph { display: none; }
   .dev-empty {
     height: 100px; display: flex; align-items: center; justify-content: center;
-    font: 11.5px 'JetBrains Mono', monospace; color: var(--soft); background: var(--code);
+    font: 11.5px 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft); background: var(--code);
   }
-  .dev-variants { display: flex; flex-wrap: wrap; gap: 5px; padding: 7px 9px; border-top: 1px solid var(--rule); background: var(--paper); }
+
+  .dev-variants { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px 10px; border-top: 1px solid var(--rule); background: var(--paper); }
   .dev-v {
-    display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px;
-    border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet);
-    color: var(--soft); text-decoration: none; font: 10.5px 'JetBrains Mono', monospace;
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet);
+    color: var(--soft); text-decoration: none; font: 10.5px 'JetBrains Mono Variable', ui-monospace, monospace;
+    transition: border-color 0.15s ease, color 0.15s ease;
   }
-  .dev-v img { width: 20px; height: 20px; object-fit: contain; }
+  .dev-v:hover { border-color: var(--mark); color: var(--ink); }
+  .dev-v img { width: 18px; height: 18px; object-fit: contain; }
+
   .dev-foot {
-    margin-top: auto; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between;
+    margin-top: auto; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between;
     gap: 6px; border-top: 1px solid var(--rule); font-size: 11.5px;
   }
-  .dev-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dev-links a { font-family: 'JetBrains Mono', monospace; text-decoration: none; }
+  .dev-links { display: flex; flex-wrap: wrap; gap: 7px; }
+  .dev-links a { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; text-decoration: none; font-size: 11px; }
   .dev-pick {
     border: 1px solid var(--rule); background: transparent; color: var(--soft);
-    border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer;
+    border-radius: 999px; padding: 3px 9px; font: 10.5px/1.2 'JetBrains Mono Variable', ui-monospace, monospace;
+    cursor: pointer; transition: all 0.15s ease;
   }
-  .dev-card.marked .dev-pick { background: #c2410c; border-color: #c2410c; color: #fff; }
-  .dev-card.interactive .dev-live { background: var(--mark); border-color: var(--mark); color: #fff; }
+  .dev-pick:hover { border-color: var(--mark); color: var(--ink); }
+  .dev-card.marked .dev-pick { background: #b45309; border-color: #b45309; color: #fff; }
+  .dev-card.interactive .dev-live { background: var(--mark); border-color: var(--mark); color: var(--paper); }
+
   .dev-toast {
-    position: fixed; right: 16px; bottom: 16px; background: var(--ink); color: var(--paper);
-    padding: 8px 12px; border-radius: var(--corner); font-size: 12.5px; opacity: 0; pointer-events: none;
+    position: fixed; right: 18px; bottom: 18px; background: var(--ink); color: var(--paper);
+    padding: 9px 14px; border-radius: var(--corner); font: 12.5px 'JetBrains Mono Variable', ui-monospace, monospace;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
   }
   .dev-toast.show { opacity: 1; }
-  @media (width <= 960px) { .dev-grid { grid-template-columns: repeat(min(var(--cols, 4), 2), minmax(0, 1fr)); } }
-  @media (width <= 640px) { .dev-grid { grid-template-columns: minmax(0, 1fr); } .dev-search { max-width: none; width: 100%; } }
+
+  @media (width <= 1100px) {
+    .dev-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dev-kpi + .dev-kpi { border-left: 0; }
+    .dev-kpi { border-top: 1px solid var(--rule); }
+  }
+  @media (width <= 960px) {
+    .dev-grid { grid-template-columns: repeat(min(var(--cols, 4), 2), minmax(0, 1fr)); }
+  }
+  @media (width <= 640px) {
+    .dev-deck { position: static; margin: 0 0 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .dev-grid { grid-template-columns: minmax(0, 1fr); }
+    .dev-search { max-width: none; width: 100%; }
+    .dev-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
