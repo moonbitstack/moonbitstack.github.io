@@ -16,7 +16,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
       </div>
       <h1 data-dev-i18n="title">MoonBitStack Logo &amp; Site Audit</h1>
       <p class="dev-lead">
-        <span data-dev-i18n="lead">Live GitHub Pages marks, easter-egg variants, and true-viewport miniature windows across all twelve domains.</span>
+        <span data-dev-i18n="lead">Live GitHub Pages marks, easter-egg variants, and true-viewport device previews across all twelve domains.</span>
         <code class="dev-count" id="dev-count"></code>
       </p>
     </div>
@@ -30,15 +30,15 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
 
     <div class="dev-deck">
       <div class="dev-deck-row">
-        <input class="dev-search" id="dev-search" type="search" placeholder="Filter repo / group..." aria-label="Filter repo or group" />
+        <input class="dev-search" id="dev-search" type="search" placeholder="Filter repo / domain... (/)" aria-label="Filter repo or group" />
 
-        <div class="dev-seg" role="group" aria-label="View mode" id="dev-view-seg">
+        <div class="dev-seg scroll-area" role="group" aria-label="View mode" id="dev-view-seg">
           <button type="button" data-view-btn="both">Logo + Site</button>
           <button type="button" data-view-btn="preview">Site Only</button>
           <button type="button" data-view-btn="logo">Logo Only</button>
         </div>
 
-        <div class="dev-seg" role="group" aria-label="Columns per row" id="dev-cols-seg">
+        <div class="dev-seg scroll-area" role="group" aria-label="Columns per row" id="dev-cols-seg">
           <button type="button" data-cols-btn="auto">Auto</button>
           <button type="button" data-cols-btn="1">1</button>
           <button type="button" data-cols-btn="2">2</button>
@@ -47,13 +47,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           <button type="button" data-cols-btn="5">5</button>
         </div>
 
-        <div class="dev-seg" role="group" aria-label="Viewport preset" id="dev-vp-seg">
-          <button type="button" data-vp-btn="1440x900">1440</button>
-          <button type="button" data-vp-btn="1280x800">1280</button>
-          <button type="button" data-vp-btn="390x844">390</button>
-        </div>
-
-        <div class="dev-seg" role="group" aria-label="Logo backdrop" id="dev-bg-seg">
+        <div class="dev-seg scroll-area" role="group" aria-label="Logo backdrop" id="dev-bg-seg">
           <button type="button" data-bg-btn="checker">Grid</button>
           <button type="button" data-bg-btn="light">Light</button>
           <button type="button" data-bg-btn="dark">Dark</button>
@@ -63,15 +57,37 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         <button type="button" class="dev-copy" id="dev-copy-marked">Copy marked (0)</button>
       </div>
 
+      <div class="dev-deck-row dev-device-row">
+        <div class="dev-seg scroll-area" role="group" aria-label="Device preset" id="dev-vp-seg">
+          <button type="button" data-vp-btn="1440x900" title="1440 × 900">PC</button>
+          <button type="button" data-vp-btn="1920x1080" title="1920 × 1080">FHD</button>
+          <button type="button" data-vp-btn="1280x800" title="1280 × 800">Laptop</button>
+          <button type="button" data-vp-btn="768x1024" title="768 × 1024">Pad</button>
+          <button type="button" data-vp-btn="412x915" title="412 × 915">Android</button>
+          <button type="button" data-vp-btn="390x844" title="390 × 844">iPhone</button>
+          <button type="button" data-vp-btn="360x800" title="360 × 800">360</button>
+        </div>
+
+        <div class="dev-dims" aria-label="Custom viewport size">
+          <input id="dev-w" type="number" min="320" max="2560" step="1" aria-label="Viewport width" />
+          <span aria-hidden="true">×</span>
+          <input id="dev-h" type="number" min="320" max="1600" step="1" aria-label="Viewport height" />
+          <button type="button" class="dev-rot" id="dev-rotate" title="Rotate portrait / landscape" aria-label="Rotate viewport">⇄</button>
+        </div>
+
+        <span class="dev-vp-badge" id="dev-vp-badge">1440×900</span>
+      </div>
+
       <div class="dev-deck-filters">
-        <div class="dev-filters" id="dev-mode-filters"></div>
-        <div class="dev-filters" id="dev-group-filters"></div>
+        <div class="dev-filters scroll-area" id="dev-mode-filters"></div>
+        <div class="dev-filters scroll-area" id="dev-group-filters"></div>
       </div>
     </div>
 
     <div id="dev-content"></div>
   </section>
 
+  <button type="button" class="dev-top" id="dev-top" aria-label="Back to top" hidden>↑</button>
   <div class="dev-toast" id="dev-toast"></div>
 
   <script id="dev-gallery-data" type="application/json" set:html={JSON.stringify(galleryData).replaceAll('</', '<\\/')} />
@@ -79,13 +95,14 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     (() => {
       const DATA = JSON.parse(document.getElementById('dev-gallery-data').textContent)
       const GROUP_ORDER = GROUPS
+      const PRESETS = ['1440x900', '1920x1080', '1280x800', '768x1024', '412x915', '390x844', '360x800']
       const I18N = {
         en: {
           back: '← index',
           kicker: 'specimen ledger · unlisted',
           title: 'MoonBitStack Logo & Site Audit',
-          lead: 'Live GitHub Pages marks, easter-egg variants, and true-viewport miniature windows across all twelve domains.',
-          search: 'Filter repo or domain...',
+          lead: 'Live GitHub Pages marks, easter-egg variants, and true-viewport device previews across all twelve domains.',
+          search: 'Filter repo or domain… (/)',
           total: 'Repos', svg: 'SVG', png: 'PNG', fav: 'Favicon', none: 'No Logo', egg: 'Variants / Eggs', nonstdStat: 'Non-std',
           all: 'All', onlyEgg: 'Variants / Eggs', onlyPng: 'PNG', onlyMissing: 'Favicon / None', onlyNonStd: 'Non-std Path', onlyMarked: 'Marked',
           nonstd: 'non-std', mark: 'Mark', marked: 'Marked', copyMarked: 'Copy marked', copied: 'Copied marked list',
@@ -93,13 +110,14 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           loadErr: 'Load error', loadingSite: 'Loading miniature…', interact: 'Interact', lock: 'Lock',
           viewBoth: 'Logo + Site', viewPreview: 'Site Only', viewLogo: 'Logo Only',
           colsAuto: 'Auto', bgChecker: 'Grid', bgLight: 'Light', bgDark: 'Dark', bgSplit: 'Split',
+          reload: 'Reload preview', rotate: 'Rotate viewport',
         },
         zh: {
           back: '← 返回主站',
           kicker: '标本图鉴 · 非公开审计页',
           title: 'MoonBitStack 全仓 Logo 与主页审阅',
-          lead: '直连线上 GitHub Pages 的主标、彩蛋变体与等比真实视口微缩主页总览。',
-          search: '检索库名或领域...',
+          lead: '直连线上 GitHub Pages 的主标、彩蛋变体与多设备等比真实视口预览。',
+          search: '检索库名或领域…（/）',
           total: '仓库', svg: 'SVG', png: 'PNG', fav: '仅图标', none: '无 Logo', egg: '含变体/彩蛋', nonstdStat: '非标路径',
           all: '全部', onlyEgg: '含变体/彩蛋', onlyPng: 'PNG 位图', onlyMissing: '仅图标/无 Logo', onlyNonStd: '非标路径', onlyMarked: '待重设计',
           nonstd: '非标', mark: '标记', marked: '已标', copyMarked: '复制待重设计', copied: '已复制清单',
@@ -107,14 +125,21 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           loadErr: '加载失败', loadingSite: '微缩窗加载中…', interact: '交互', lock: '锁定',
           viewBoth: 'Logo + 主页', viewPreview: '仅微缩主页', viewLogo: '仅 Logo',
           colsAuto: '自动', bgChecker: '棋盘', bgLight: '浅底', bgDark: '深底', bgSplit: '分色',
+          reload: '刷新预览', rotate: '横竖屏旋转',
         },
+      }
+
+      const clamp = (v, lo, hi, fallback) => {
+        const n = Math.round(Number(v))
+        return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback
       }
 
       let lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en'
       let viewMode = sessionStorage.getItem('ms:dev:view') || 'both'
       let colsMode = sessionStorage.getItem('ms:dev:cols') || 'auto'
-      let vpPreset = sessionStorage.getItem('ms:dev:vp') || '1440x900'
       let backdrop = sessionStorage.getItem('ms:dev:bg') || 'checker'
+      let vpW = clamp(sessionStorage.getItem('ms:dev:w'), 320, 2560, 1440)
+      let vpH = clamp(sessionStorage.getItem('ms:dev:h'), 320, 1600, 900)
       let activeGroup = 'all'
       let activeMode = 'all'
       let query = ''
@@ -135,34 +160,49 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
       }
 
       const resolvedCols = () => (colsMode !== 'auto' ? Number(colsMode) || 4 : viewMode === 'logo' ? 5 : 4)
-      const vpDims = () => {
-        const [w, h] = vpPreset.split('x').map(Number)
-        return { w: w || 1440, h: h || 900 }
+      const saveVp = () => {
+        sessionStorage.setItem('ms:dev:w', String(vpW))
+        sessionStorage.setItem('ms:dev:h', String(vpH))
       }
+
       const updateFrameScale = vpEl => {
-        const { w } = vpDims()
         const cw = vpEl.clientWidth
-        if (cw > 0) vpEl.style.setProperty('--frame-scale', (cw / w).toFixed(5))
+        const ch = vpEl.clientHeight
+        if (cw <= 0 || ch <= 0) return
+        const scale = Math.min(cw / vpW, ch / vpH)
+        const ox = Math.max(0, (cw - vpW * scale) / 2)
+        const oy = Math.max(0, (ch - vpH * scale) / 2)
+        vpEl.style.setProperty('--frame-scale', scale.toFixed(5))
+        vpEl.style.setProperty('--frame-x', `${ox.toFixed(1)}px`)
+        vpEl.style.setProperty('--frame-y', `${oy.toFixed(1)}px`)
       }
+
       const syncSegActive = () => {
+        const key = `${vpW}x${vpH}`
         document.querySelectorAll('[data-view-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === viewMode)))
         document.querySelectorAll('[data-cols-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.colsBtn === colsMode)))
-        document.querySelectorAll('[data-vp-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vpBtn === vpPreset)))
         document.querySelectorAll('[data-bg-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bgBtn === backdrop)))
+        document.querySelectorAll('[data-vp-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vpBtn === key)))
+        document.getElementById('dev-w').value = String(vpW)
+        document.getElementById('dev-h').value = String(vpH)
+        const tag = PRESETS.includes(key) ? (vpW < vpH ? 'portrait' : 'landscape') : 'custom'
+        document.getElementById('dev-vp-badge').textContent = `${vpW}×${vpH} · ${tag}`
       }
+
       const applyLayoutVars = () => {
-        const { w, h } = vpDims()
         const cols = resolvedCols()
         const shell = document.querySelector('.dev-shell')
-        shell.style.setProperty('--vp-w', String(w))
-        shell.style.setProperty('--vp-h', String(h))
+        shell.style.setProperty('--vp-w', String(vpW))
+        shell.style.setProperty('--vp-h', String(vpH))
         shell.style.setProperty('--cols', String(cols))
         shell.dataset.view = viewMode
         shell.dataset.cols = String(cols)
         shell.dataset.bg = backdrop
+        shell.dataset.orient = vpH > vpW ? 'portrait' : 'landscape'
         syncSegActive()
         document.querySelectorAll('.dev-vp').forEach(updateFrameScale)
       }
+
       const evictExcess = () => {
         if (activeFrames.size <= MAX_ACTIVE_FRAMES) return
         for (const [k, e] of activeFrames) {
@@ -173,6 +213,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           activeFrames.delete(k)
         }
       }
+
       const setupObservers = () => {
         if (frameObserver) frameObserver.disconnect()
         if (resizeObserver) resizeObserver.disconnect()
@@ -231,7 +272,11 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           : ''
         const preview = r.has_site
           ? `<div class="dev-preview">
-              <div class="dev-bar"><span class="dev-dots"><i></i><i></i><i></i></span><span class="dev-url">${esc(r.homepage.replace(/^https:\/\//, ''))}</span></div>
+              <div class="dev-bar">
+                <span class="dev-dots"><i></i><i></i><i></i></span>
+                <span class="dev-url">${esc(r.homepage.replace(/^https:\/\//, ''))}</span>
+                <button type="button" class="dev-reload" data-reload title="${t('reload')}" aria-label="${t('reload')}">↻</button>
+              </div>
               ${pvTabs}
               <div class="dev-vp">
                 <div class="dev-ph">${t('loadingSite')}</div>
@@ -270,6 +315,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
           if (I18N[lang][k]) el.textContent = I18N[lang][k]
         })
         document.getElementById('dev-search').placeholder = t('search')
+        document.getElementById('dev-rotate').title = t('rotate')
         document.querySelector('[data-view-btn="both"]').textContent = t('viewBoth')
         document.querySelector('[data-view-btn="preview"]').textContent = t('viewPreview')
         document.querySelector('[data-view-btn="logo"]').textContent = t('viewLogo')
@@ -328,7 +374,8 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         setupObservers()
       }
 
-      document.getElementById('dev-search').addEventListener('input', e => { query = e.target.value; render() })
+      const searchEl = document.getElementById('dev-search')
+      searchEl.addEventListener('input', e => { query = e.target.value; render() })
       document.getElementById('dev-view-seg').addEventListener('click', e => {
         const b = e.target.closest('[data-view-btn]'); if (!b) return
         viewMode = b.dataset.viewBtn; sessionStorage.setItem('ms:dev:view', viewMode); applyLayoutVars(); setupObservers()
@@ -337,13 +384,26 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         const b = e.target.closest('[data-cols-btn]'); if (!b) return
         colsMode = b.dataset.colsBtn; sessionStorage.setItem('ms:dev:cols', colsMode); applyLayoutVars()
       })
-      document.getElementById('dev-vp-seg').addEventListener('click', e => {
-        const b = e.target.closest('[data-vp-btn]'); if (!b) return
-        vpPreset = b.dataset.vpBtn; sessionStorage.setItem('ms:dev:vp', vpPreset); applyLayoutVars()
-      })
       document.getElementById('dev-bg-seg').addEventListener('click', e => {
         const b = e.target.closest('[data-bg-btn]'); if (!b) return
         backdrop = b.dataset.bgBtn; sessionStorage.setItem('ms:dev:bg', backdrop); applyLayoutVars()
+      })
+      document.getElementById('dev-vp-seg').addEventListener('click', e => {
+        const b = e.target.closest('[data-vp-btn]'); if (!b) return
+        const [w, h] = b.dataset.vpBtn.split('x').map(Number)
+        vpW = clamp(w, 320, 2560, 1440)
+        vpH = clamp(h, 320, 1600, 900)
+        saveVp(); applyLayoutVars()
+      })
+      document.getElementById('dev-w').addEventListener('change', e => {
+        vpW = clamp(e.target.value, 320, 2560, vpW); saveVp(); applyLayoutVars()
+      })
+      document.getElementById('dev-h').addEventListener('change', e => {
+        vpH = clamp(e.target.value, 320, 1600, vpH); saveVp(); applyLayoutVars()
+      })
+      document.getElementById('dev-rotate').addEventListener('click', () => {
+        const tmp = vpW; vpW = vpH; vpH = tmp
+        saveVp(); applyLayoutVars()
       })
       document.getElementById('dev-mode-filters').addEventListener('click', e => {
         const b = e.target.closest('[data-mode]'); if (!b) return; activeMode = b.dataset.mode; render()
@@ -352,6 +412,19 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         const b = e.target.closest('[data-group]'); if (!b) return; activeGroup = b.dataset.group; render()
       })
       document.getElementById('dev-content').addEventListener('click', e => {
+        const reload = e.target.closest('[data-reload]')
+        if (reload) {
+          const card = reload.closest('.dev-card'); if (!card) return
+          const vp = card.querySelector('.dev-vp')
+          const iframe = vp?.querySelector('iframe')
+          if (iframe && iframe.dataset.src) {
+            vp.classList.remove('loaded')
+            const src = iframe.dataset.src
+            iframe.src = ''
+            setTimeout(() => { iframe.src = src }, 0)
+          }
+          return
+        }
         const tab = e.target.closest('[data-pv-url]')
         if (tab) {
           const card = tab.closest('.dev-card'); if (!card) return
@@ -388,6 +461,20 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
         try { await navigator.clipboard.writeText([...marked].sort().join('\n')) } catch {}
         showToast(`${t('copied')} (${marked.size})`)
       })
+      const topBtn = document.getElementById('dev-top')
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+      window.addEventListener('scroll', () => { topBtn.hidden = window.scrollY < 420 }, { passive: true })
+      window.addEventListener('keydown', e => {
+        const tag = document.activeElement?.tagName?.toLowerCase()
+        if (e.key === '/' && tag !== 'input' && tag !== 'textarea') {
+          e.preventDefault(); searchEl.focus()
+        } else if (e.key === 'Escape' && document.activeElement === searchEl && searchEl.value) {
+          searchEl.value = ''; query = ''; render()
+        }
+      })
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.dev-vp').forEach(updateFrameScale)
+      })
       window.addEventListener('ms:lang', e => {
         const next = e.detail
         if (next === 'en' || next === 'zh') { lang = next; render() }
@@ -398,13 +485,17 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
 </Base>
 
 <style is:global>
+  main:has(.dev-mast) {
+    max-width: 1720px;
+    padding: 0 clamp(14px, 3vw, 48px) 72px;
+  }
   .dev-mast {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 18px 24px;
-    padding: 40px 0 22px;
+    gap: 16px 24px;
+    padding: 36px 0 20px;
     border-bottom: 1px solid var(--rule);
   }
   .dev-kicker {
@@ -425,7 +516,7 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-mast h1 {
     margin: 8px 0 6px;
     font-family: 'Source Serif 4 Variable', 'Source Han Serif SC', Georgia, serif;
-    font-size: clamp(30px, 4.2vw, 44px);
+    font-size: clamp(26px, 4vw, 44px);
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -433,8 +524,8 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-lead {
     margin: 0;
     color: var(--soft);
-    font-size: 15px;
-    max-width: 66ch;
+    font-size: 14.5px;
+    max-width: 68ch;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -457,14 +548,14 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     margin-bottom: 14px;
   }
   .dev-kpi {
-    padding: 14px 10px;
+    padding: 13px 10px;
     display: flex;
     flex-direction: column;
     gap: 2px;
   }
   .dev-kpi + .dev-kpi { border-left: 1px solid var(--rule); }
   .dev-kpi b {
-    font: 600 22px/1.1 'JetBrains Mono Variable', ui-monospace, monospace;
+    font: 600 21px/1.1 'JetBrains Mono Variable', ui-monospace, monospace;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
   }
@@ -478,9 +569,9 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     position: sticky;
     top: 0;
     z-index: 15;
-    padding: 12px 14px;
+    padding: 11px 14px;
     margin: 0 -14px 18px;
-    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    background: color-mix(in oklab, var(--paper) 90%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--rule);
@@ -490,14 +581,14 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .dev-search {
-    flex: 1 1 200px;
+    flex: 1 1 190px;
     max-width: 280px;
     height: 34px;
     padding: 0 12px;
-    font: 13px 'JetBrains Mono Variable', ui-monospace, monospace;
+    font: 12.5px 'JetBrains Mono Variable', ui-monospace, monospace;
     color: var(--ink);
     background: var(--sheet);
     border: 1px solid var(--rule);
@@ -511,6 +602,8 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-seg {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
+    overflow-x: auto;
     height: 34px;
     padding: 3px;
     border: 1px solid var(--rule);
@@ -525,12 +618,54 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
     color: var(--soft);
     white-space: nowrap;
+    flex-shrink: 0;
     transition: background 0.16s ease, color 0.16s ease;
   }
   .dev-seg button:hover { color: var(--ink); }
   .dev-seg button[aria-pressed='true'] {
     background: var(--ink);
     color: var(--paper);
+  }
+  .dev-dims {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 6px;
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    background: var(--sheet);
+    font: 12px 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--soft);
+  }
+  .dev-dims input {
+    width: 60px;
+    height: 24px;
+    padding: 0 4px;
+    border: 1px solid var(--rule);
+    border-radius: calc(var(--corner) * 0.65);
+    background: var(--paper);
+    color: var(--ink);
+    font: 12px 'JetBrains Mono Variable', ui-monospace, monospace;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .dev-rot {
+    height: 24px;
+    padding: 0 7px;
+    border-radius: calc(var(--corner) * 0.65);
+    font: 13px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--ink);
+    background: var(--code);
+  }
+  .dev-rot:hover { background: var(--mark); color: var(--paper); }
+  .dev-vp-badge {
+    font: 11.5px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: var(--code);
   }
   .dev-copy {
     height: 34px;
@@ -539,39 +674,32 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     border-radius: var(--corner);
     background: var(--sheet);
     color: var(--soft);
-    font: 12.5px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
     white-space: nowrap;
     transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
   }
   .dev-copy:hover { border-color: var(--mark); color: var(--ink); }
-  .dev-copy.active {
-    background: #b45309;
-    border-color: #b45309;
-    color: #fff;
-  }
+  .dev-copy.active { background: #b45309; border-color: #b45309; color: #fff; }
   .dev-deck-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 6px 16px;
     align-items: center;
   }
-  .dev-filters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dev-filters { display: flex; flex-wrap: wrap; gap: 5px; max-width: 100%; }
   .dev-pill {
-    font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    font: 11.5px/1 'JetBrains Mono Variable', ui-monospace, monospace;
     padding: 5px 10px;
     border: 1px solid var(--rule);
     border-radius: 999px;
     background: transparent;
     color: var(--soft);
     cursor: pointer;
+    white-space: nowrap;
     transition: all 0.15s ease;
   }
   .dev-pill:hover { color: var(--ink); border-color: var(--mark); }
-  .dev-pill.active {
-    color: var(--mark);
-    border-color: var(--mark);
-    background: var(--glow);
-  }
+  .dev-pill.active { color: var(--mark); border-color: var(--mark); background: var(--glow); }
 
   .dev-group { margin: 22px 0 34px; }
   .dev-group-head {
@@ -592,17 +720,8 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     text-transform: uppercase;
     color: var(--ink);
   }
-  .dev-sec-rule {
-    flex: 1 1 auto;
-    height: 1px;
-    background: var(--rule);
-    align-self: center;
-  }
-  .dev-sec-count {
-    font: 500 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
-    color: var(--soft);
-    font-variant-numeric: tabular-nums;
-  }
+  .dev-sec-rule { flex: 1 1 auto; height: 1px; background: var(--rule); align-self: center; }
+  .dev-sec-count { font: 500 12px/1 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft); font-variant-numeric: tabular-nums; }
 
   .dev-grid {
     display: grid;
@@ -624,16 +743,13 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
     flex-direction: column;
     min-width: 0;
     box-shadow: 0 2px 10px -6px color-mix(in oklab, var(--ink) 18%, transparent);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
   .dev-card:hover {
     border-color: color-mix(in oklab, var(--mark) 55%, var(--rule));
     box-shadow: 0 12px 28px -18px color-mix(in oklab, var(--ink) 32%, transparent);
   }
-  .dev-card.marked {
-    border-color: #b45309;
-    box-shadow: inset 0 0 0 1px #b45309, 0 8px 20px -14px #b4530966;
-  }
+  .dev-card.marked { border-color: #b45309; box-shadow: inset 0 0 0 1px #b45309, 0 8px 20px -14px #b4530966; }
   .dev-card-head {
     padding: 9px 11px;
     display: flex;
@@ -691,13 +807,20 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
 
   .dev-preview { border-top: 1px solid var(--rule); display: flex; flex-direction: column; }
   .dev-bar {
-    height: 22px; padding: 0 9px; display: flex; align-items: center; gap: 7px;
+    height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 7px;
     background: var(--code); border-bottom: 1px solid var(--rule);
     font: 10px/1 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--soft);
   }
   .dev-dots { display: inline-flex; gap: 4px; flex-shrink: 0; }
   .dev-dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 20%, transparent); display: block; }
-  .dev-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dev-url { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dev-reload {
+    width: 18px; height: 18px; border-radius: 4px;
+    display: grid; place-items: center;
+    font: 12px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+    color: var(--soft); flex-shrink: 0;
+  }
+  .dev-reload:hover { background: var(--sheet); color: var(--mark); }
   .dev-pv-tabs {
     display: flex; flex-wrap: nowrap; gap: 4px; padding: 5px 8px; overflow-x: auto;
     border-bottom: 1px solid var(--rule); background: var(--paper);
@@ -711,14 +834,25 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-pv-tab.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .dev-pv-tab.egg.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
   .dev-vp {
-    position: relative; width: 100%; aspect-ratio: var(--vp-w, 1440) / var(--vp-h, 900);
-    overflow: hidden; background: #fff;
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--vp-w, 1440) / var(--vp-h, 900);
+    max-height: 76vh;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--paper) 65%, var(--code));
   }
   .dev-vp iframe {
-    position: absolute; top: 0; left: 0;
-    width: calc(var(--vp-w, 1440) * 1px); height: calc(var(--vp-h, 900) * 1px);
-    border: 0; transform-origin: 0 0; transform: scale(var(--frame-scale, 0.25));
-    pointer-events: none; background: #fff;
+    position: absolute;
+    top: var(--frame-y, 0px);
+    left: var(--frame-x, 0px);
+    width: calc(var(--vp-w, 1440) * 1px);
+    height: calc(var(--vp-h, 900) * 1px);
+    border: 0;
+    transform-origin: 0 0;
+    transform: scale(var(--frame-scale, 0.25));
+    pointer-events: none;
+    background: #fff;
+    box-shadow: 0 6px 24px #0002;
   }
   .dev-card.interactive .dev-vp iframe { pointer-events: auto; }
   .dev-cover { position: absolute; inset: 0; z-index: 2; }
@@ -758,6 +892,14 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   .dev-card.marked .dev-pick { background: #b45309; border-color: #b45309; color: #fff; }
   .dev-card.interactive .dev-live { background: var(--mark); border-color: var(--mark); color: var(--paper); }
 
+  .dev-top {
+    position: fixed; right: 18px; bottom: 56px; z-index: 20;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--rule); background: var(--sheet); color: var(--ink);
+    box-shadow: 0 8px 20px -10px #0004;
+    font: 16px/1 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
+  .dev-top:hover { border-color: var(--mark); color: var(--mark); }
   .dev-toast {
     position: fixed; right: 18px; bottom: 18px; background: var(--ink); color: var(--paper);
     padding: 9px 14px; border-radius: var(--corner); font: 12.5px 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -776,7 +918,8 @@ const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', '
   @media (width <= 640px) {
     .dev-deck { position: static; margin: 0 0 14px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
     .dev-grid { grid-template-columns: minmax(0, 1fr); }
-    .dev-search { max-width: none; width: 100%; }
+    .dev-search { max-width: none; width: 100%; flex: 1 1 100%; }
     .dev-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dev-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
   }
 </style>

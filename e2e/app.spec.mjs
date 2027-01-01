@@ -186,13 +186,25 @@ test("skin switcher button is hidden while URL ?skin=vinyl keeps module linked t
   await expect(page.locator("html")).toHaveAttribute("data-skin", "vinyl");
 });
 
-test("unlisted /dev renders all 12 groups with noindex and zero console errors", async ({ page }) => {
+test("unlisted /dev renders all 12 groups with noindex, device presets, and zero overflow", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await mountDist(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(ORIGIN + "/dev/", { waitUntil: "domcontentloaded" });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.locator(".dev-group")).toHaveCount(12);
+  await page.locator('[data-vp-btn="412x915"]').click();
+  await expect(page.locator("#dev-vp-badge")).toContainText("412×915");
+  await page.locator("#dev-rotate").click();
+  await expect(page.locator("#dev-vp-badge")).toContainText("915×412");
+  await page.locator('[data-cols-btn="3"]').click();
+  await expect(page.locator(".dev-shell")).toHaveAttribute("data-cols", "3");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+  );
+  expect(overflow).toBe(false);
   expect(errors).toEqual([]);
 });
 
