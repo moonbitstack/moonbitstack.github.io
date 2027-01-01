@@ -5,9 +5,13 @@
 // Pug is a simplification rather than a costume.
 
 import { onMounted, onUnmounted, ref } from 'vue'
-import { groups, unlistedGroups } from '../../data/packages'
+import { byGroup, groups, unlistedGroups } from '../../data/packages'
 import { dict, getLang, type Lang } from '../../i18n'
 
+const full = ref(false)
+function syncFull() {
+  full.value = document.documentElement.hasAttribute('data-full')
+}
 const here = ref<string>(groups[0].id)
 const lang = ref<Lang>('en')
 let watcher: IntersectionObserver | undefined
@@ -19,11 +23,13 @@ const onLang = (e: Event) => {
 
 onMounted(() => {
   lang.value = getLang()
+  syncFull()
+  window.addEventListener('hashchange', syncFull)
   window.addEventListener('ms:lang', onLang)
 
   const seen = new Map<string, number>()
   watcher = new IntersectionObserver(
-    records => {
+    (records) => {
       for (const record of records) seen.set(record.target.id, record.intersectionRatio)
       const [id, ratio] = [...seen].toSorted(([, a], [, b]) => b - a)[0] ?? ['', 0]
       if (ratio > 0) here.value = id
@@ -38,56 +44,22 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('ms:lang', onLang)
+  window.removeEventListener('hashchange', syncFull)
   watcher?.disconnect()
 })
 </script>
 
 <template lang="pug">
-nav.rail(aria-label="Layers")
+nav.rail(:aria-label="dict[lang].domains")
+  strong {{ dict[lang].domains }}
   a(
     v-for="group in groups"
     :key="group.id"
     :href="`#${group.id}`"
     :class="{ here: here === group.id, unlisted: unlistedGroups.has(group.id) }"
-  ) {{ dict[lang].groups[group.id]?.title ?? group.title }}
+  )
+    svg.icon(aria-hidden="true")
+      use(:href="'#i-' + group.id")
+    span {{ dict[lang].groups[group.id].title }}
+    small {{ byGroup[group.id]?.filter(item => full || !item.unlisted).length }}
 </template>
-
-<style lang="scss" scoped>
-.rail {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  position: sticky;
-  top: 40px;
-  align-self: start;
-  font-size: 16px;
-  line-height: 1.3;
-
-  a {
-    width: fit-content;
-    color: var(--soft);
-    text-decoration: none;
-    transition: color 120ms ease;
-
-    &:hover {
-      color: var(--ink);
-    }
-
-    &.here {
-      color: var(--ink);
-      box-shadow: inset 0 -1px 0 var(--mark);
-    }
-  }
-}
-
-@media (width <= 900px) {
-  .rail {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    padding-bottom: 18px;
-    font-size: 15px;
-  }
-}
-</style>

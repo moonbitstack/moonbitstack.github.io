@@ -5,105 +5,108 @@ import Stack from '../components/solid/Index'
 import Theme from '../components/svelte/Theme.svelte'
 import Nav from '../components/vue/Nav.vue'
 import Tree from '../components/yggdrasil/Tree.astro'
-import { counts } from '../data/packages'
+import graph from '../../public/arch-graph.json'
+import { counts, entries, groups } from '../data/packages'
 import { dict } from '../i18n'
+import '../styles/home.scss'
 
-const tagline = dict.en.tagline
+const ranks = Object.fromEntries(graph.nodes.map(n => [n.id, n.rank]))
+const nodes = entries.filter(e => e.version && !e.unlisted && ranks[e.name])
+  .map(e => ({ id: e.name, version: e.version!, rank: ranks[e.name] }))
+const ids = new Map(nodes.map((n, i) => [n.id, i]))
+const edges: [number,number][] = graph.edges.filter(e => ids.has(e.src) && ids.has(e.dst))
+  .map(e => [ids.get(e.src)!, ids.get(e.dst)!])
+const t = dict.en
 ---
-
-<Base title="moonbitstack" description={tagline}>
-  <header class="hero">
-    <img src="/moonkits.svg" alt="moonbitstack logo" width="108" height="108" />
-    <div class="name">
-      <h1>moonbitstack</h1>
-      <p class="tagline" data-i18n="tagline">{tagline}</p>
-      <Install client:idle />
-      <p class="links">
-        <a href="/arch" data-i18n="arch">architecture</a>
-        <a href="https://github.com/moonbitstack" data-i18n="github">github</a>
-        <a href="https://mooncakes.io/user/moonbitstack" data-i18n="mooncakes">mooncakes</a>
-        <a href="https://www.moonbitlang.com/" data-i18n="moonbit">moonbit</a>
-        <Theme client:idle />
-      </p>
+<Base title="MoonBit Stack" description={t.tagline}>
+  <header class="mast" id="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="MoonBit Stack">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <path fill="currentColor" d="M29 2A20 20 0 1 0 42 27 17 17 0 1 1 29 2Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"
+            d="m26 13 12 6-12 6-12-6zM14 23l12 6 12-6m-24 4 12 6 12-6"/>
+          <path fill="var(--gold)" d="m34 1 1.6 5.4L41 8l-5.4 1.6L34 15l-1.6-5.4L27 8l5.4-1.6Z"/>
+        </svg>
+        <img class="rabbit" src="/moonkits.svg" width="39" height="39" alt="" />
+        <span>moonbitstack</span>
+      </a>
+      <nav class="primary">
+        <a href="#top" aria-current="page" data-i18n="overview">{t.overview}</a>
+        <a href="#modules" data-i18n="modules">{t.modules}</a>
+        <a href="/arch/" data-i18n="arch">{t.arch}</a>
+        <a href="https://mooncakes.io/user/moonbitstack">Mooncakes <svg class="icon"><use href="#i-out"/></svg></a>
+      </nav>
+      <div class="tools">
+        <Theme client:load />
+        <a class="gh" href="https://github.com/moonbitstack" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.15c-3.25.7-3.94-1.38-3.94-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.05-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.26.75-1.55-2.59-.3-5.3-1.3-5.3-5.76 0-1.28.45-2.32 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.32 3.2 1.19a11.2 11.2 0 0 1 5.83 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.61.24 2.8.12 3.1.75.82 1.2 1.86 1.2 3.14 0 4.47-2.72 5.46-5.31 5.75.42.36.79 1.08.79 2.18v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>
+        </a>
+      </div>
     </div>
-    <p
-      class="tally"
-      data-all={counts.all}
-      data-pub={counts.published}
-      data-lts={counts.lts}
-      data-planned={counts.planned}
-    >
-      {dict.en.tally(counts.all, counts.published, counts.lts, counts.planned)}
-    </p>
   </header>
 
-  <Tree />
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow"><i></i><span data-i18n="ecosystem">{t.ecosystem}</span></div>
+        <h1>MoonBit <em>Stack</em></h1>
+        <p class="tagline" data-i18n="tagline">{t.tagline}</p>
+        <div class="actions">
+          <a class="browse" href="#modules">
+            <span class="regular-copy" data-i18n="browse">{t.browse}</span>
+            <span class="record-copy" data-i18n="browseRecords">{t.browseRecords}</span><svg class="icon"><use href="#i-down"/></svg>
+          </a>
+          <a href="/arch/">
+            <svg class="icon"><use href="#i-arch"/></svg><span data-i18n="arch">{t.arch}</span>
+          </a>
+        </div>
+        <dl class="stats">
+          {([[counts.published, 'published'], [groups.length, 'domains'], [new Set(nodes.map(n => n.rank)).size, 'layers']] as const)
+            .map(([value, key]) => <div><dt data-i18n={key}>{t[key]}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </div>
+      <Tree {nodes} {edges} />
+    </div>
+  </section>
 
-  <div class="sheet">
-    <Nav client:idle />
-    <div class="body">
-      <Stack client:idle />
+  <div id="modules" class="wrap catalogue">
+    <div class="directory-heading">
+      <h2>
+        <svg class="icon regular-copy"><use href="#i-modules"/></svg>
+        <span class="regular-copy" data-i18n="directory">{t.directory}</span>
+        <svg class="icon record-copy"><use href="#i-vinyl"/></svg>
+        <span class="record-copy" data-i18n="collection">{t.collection}</span>
+      </h2>
+    </div>
+    <div class="sheet">
+      <Nav client:load />
+      <Stack client:load ranks={ranks} />
     </div>
   </div>
 
-  <footer>
-    <p data-i18n="footer">{dict.en.footer}</p>
-    <div class="skin-row" role="group" aria-label="Exhibition skin">
-      <span data-i18n="skinLabel">Exhibition skin</span>
-      <button type="button" data-skin-btn="yggdrasil" aria-pressed="true">Yggdrasil</button>
-      <button type="button" data-skin-btn="gallery" aria-pressed="false">Gallery</button>
-      <button type="button" data-skin-btn="vinyl" aria-pressed="false">Vinyl</button>
-    </div>
+  <footer class="wrap">
+    <a href="#top">↑ moonbitstack</a>
+    <Install client:visible />
+    <p data-i18n="footer">{t.footer}</p>
+    <nav>
+      <a href="https://github.com/moonbitstack">GitHub ↗</a>
+      <a href="https://mooncakes.io/user/moonbitstack">Mooncakes ↗</a>
+      <a href="https://www.moonbitlang.com/">MoonBit ↗</a>
+    </nav>
   </footer>
-
   <script>
-    import { dict, getLang, STORAGE_SKIN, type Lang, type Skin } from '../i18n'
-
-    function syncStatic(lang: Lang) {
-      const t = dict[lang]
+    import { dict, getLang } from '../i18n'
+    function translate() {
+      const t = dict[getLang()]
       document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n as keyof typeof t | undefined
-        if (!key) return
-        const value = t[key]
+        const value = t[el.dataset.i18n as keyof typeof t]
         if (typeof value === 'string') el.textContent = value
       })
-      const tally = document.querySelector<HTMLElement>('.tally')
-      if (tally) {
-        const a = Number(tally.dataset.all || 0)
-        const p = Number(tally.dataset.pub || 0)
-        const l = Number(tally.dataset.lts || 0)
-        const pl = Number(tally.dataset.planned || 0)
-        tally.textContent = t.tally(a, p, l, pl)
-      }
-      document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
-        const skin = btn.dataset.skinBtn as Skin
-        btn.textContent = t.skins[skin]
-      })
     }
-
-    function syncSkinButtons() {
-      const cur = document.documentElement.dataset.skin || 'yggdrasil'
-      document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.skinBtn === cur))
-      })
-    }
-
-    document.querySelectorAll<HTMLButtonElement>('[data-skin-btn]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const skin = btn.dataset.skinBtn as Skin
-        document.documentElement.dataset.skin = skin
-        try {
-          sessionStorage.setItem(STORAGE_SKIN, skin)
-        } catch {}
-        syncSkinButtons()
-      })
-    })
-
-    syncStatic(getLang())
-    syncSkinButtons()
-    window.addEventListener('ms:lang', e => {
-      const next = (e as CustomEvent<Lang>).detail
-      if (next === 'en' || next === 'zh') syncStatic(next)
-    })
+    translate()
+    window.addEventListener('ms:lang', translate)
   </script>
 </Base>

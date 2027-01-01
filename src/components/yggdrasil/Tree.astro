@@ -1,209 +1,165 @@
 ---
-// Yggdrasil World-Tree layered topology visual.
-// Reads the same frozen group ids from `packages.ts` and jumps straight to
-// matching anchors, with a direct link to the interactive `/arch` graph.
+import type { Topology } from './scene'
+import { dict } from '../../i18n'
+type Props = Topology
+const levels = [
+  ['canopy','L6–L8','frameworks'],
+  ['trunk','L3–L5','protocols'],
+  ['roots','L1–L2','foundations'],
+] as const
 ---
-
-<section class="yggdrasil" aria-label="Stack topology">
-  <div class="yg-head">
-    <div>
-      <h2 data-i18n="treeTitle">Yggdrasil · Stack Topology</h2>
-      <p data-i18n="treeHint">Select a stratum to jump, or open the interactive graph.</p>
-    </div>
-    <a class="yg-cta" href="/arch" data-i18n="arch">architecture</a>
-  </div>
-
-  <div class="yg-stage">
-    <svg class="yg-svg" viewBox="0 0 920 230" role="img" aria-label="Layered World-Tree of MoonBit libraries">
-      <defs>
-        <linearGradient id="ygTrunk" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="var(--tree-root)" />
-          <stop offset="50%" stop-color="var(--tree-trunk)" />
-          <stop offset="100%" stop-color="var(--tree-canopy)" />
-        </linearGradient>
-      </defs>
-
-      <!-- Roots (L1–L2) to Narrow-Waist Trunk (L3–L5) curves -->
-      <g fill="none" stroke="url(#ygTrunk)" stroke-opacity="0.48" stroke-width="2">
-        <path d="M 110 202 C 210 170, 310 140, 440 116" />
-        <path d="M 270 206 C 340 174, 390 142, 452 116" />
-        <path d="M 460 208 C 460 176, 460 142, 460 116" />
-        <path d="M 650 206 C 580 174, 530 142, 468 116" />
-        <path d="M 810 202 C 710 170, 610 140, 480 116" />
-
-        <!-- Narrow-Waist Trunk to Canopy (L6–L8) curves -->
-        <path d="M 440 114 C 310 92, 210 62, 110 30" />
-        <path d="M 452 114 C 390 88, 340 58, 270 28" />
-        <path d="M 460 114 C 460 88, 460 58, 460 26" />
-        <path d="M 468 114 C 530 88, 580 58, 650 28" />
-        <path d="M 480 114 C 610 92, 710 62, 810 30" />
-      </g>
-
-      <!-- Central narrow-waist spine -->
-      <rect x="330" y="99" width="260" height="32" rx="16" fill="var(--sheet)" stroke="var(--tree-trunk)" stroke-width="1.5" />
-      <text x="460" y="120" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="500">
-        L3–L5 · Protocols · I/O · Data · Surfaces
-      </text>
-
-      <!-- Canopy links -->
-      <g class="yg-nodes">
-        <a href="#web"><rect x="44" y="10" width="132" height="28" rx="14" /><text x="110" y="29" text-anchor="middle">Web</text></a>
-        <a href="#systems"><rect x="204" y="10" width="132" height="28" rx="14" /><text x="270" y="29" text-anchor="middle">Systems &amp; Agents</text></a>
-        <a href="#infer"><rect x="394" y="8" width="132" height="28" rx="14" /><text x="460" y="27" text-anchor="middle">Inference</text></a>
-        <a href="#learn" class="unlisted"><rect x="584" y="10" width="132" height="28" rx="14" /><text x="650" y="29" text-anchor="middle">Learning</text></a>
-        <a href="#sci"><rect x="584" y="10" width="132" height="28" rx="14" class="yg-pub-fallback" /><text x="650" y="29" text-anchor="middle">Computation</text></a>
-        <a href="#game" class="unlisted"><rect x="744" y="10" width="132" height="28" rx="14" /><text x="810" y="29" text-anchor="middle">Games</text></a>
-        <a href="#ui"><rect x="744" y="10" width="132" height="28" rx="14" class="yg-pub-fallback" /><text x="810" y="29" text-anchor="middle">Surface</text></a>
-      </g>
-
-      <!-- Roots links -->
-      <g class="yg-nodes yg-roots">
-        <a href="#base"><rect x="44" y="190" width="132" height="28" rx="14" /><text x="110" y="209" text-anchor="middle">Foundations</text></a>
-        <a href="#format"><rect x="204" y="192" width="132" height="28" rx="14" /><text x="270" y="211" text-anchor="middle">Formats</text></a>
-        <a href="#net"><rect x="394" y="194" width="132" height="28" rx="14" /><text x="460" y="213" text-anchor="middle">Protocols</text></a>
-        <a href="#data"><rect x="584" y="192" width="132" height="28" rx="14" /><text x="650" y="211" text-anchor="middle">Data</text></a>
-        <a href="#start"><rect x="744" y="190" width="132" height="28" rx="14" /><text x="810" y="209" text-anchor="middle">Beginning</text></a>
-      </g>
-    </svg>
-
-    <div class="yg-legend">
-      <span class="yg-band canopy"><i /> <span data-i18n="treeCanopy">Canopy · L6–L8 Frameworks, Agents &amp; Apps</span></span>
-      <span class="yg-band trunk"><i /> <span data-i18n="treeTrunk">Narrow-Waist Trunk · L3–L5 Protocols, I/O &amp; Surfaces</span></span>
-      <span class="yg-band roots"><i /> <span data-i18n="treeRoots">Roots · L1–L2 Atoms, Formats &amp; Formal Safety</span></span>
+<div class="exhibition" data-graph={JSON.stringify(Astro.props)}>
+  <div class="stage">
+    <canvas class="print" aria-hidden="true"></canvas>
+    <canvas class="connections" tabindex="0" aria-label="Modules · ← → · Enter" role="group"></canvas>
+    <div class="pin" hidden>
+      <button type="button" aria-label={dict.en.close}><svg class="icon"><use href="#i-close"/></svg></button>
+      <strong></strong><code></code>
+      <div class="key"><span data-i18n="archUpstream">{dict.en.archUpstream}</span> <b></b></div>
+      <div class="key"><span data-i18n="archDownstream">{dict.en.archDownstream}</span> <b></b></div>
+      <a href="/arch/"><span data-i18n="dependencies">{dict.en.dependencies}</span> ↗</a>
     </div>
   </div>
-</section>
+  <div class="bands">
+    {levels.map(([key, range, label], i) =>
+      <a href="#modules" data-band={i}>
+        <span>{range}</span>
+        <strong class="branch" data-i18n={key}>{dict.en[key]}</strong>
+        <strong class="case"><span data-i18n="displayCase">{dict.en.displayCase}</span> {['III','II','I'][i]}</strong>
+        <strong class="track"><span data-i18n="track">{dict.en.track}</span> 0{i+1}</strong>
+        <small data-i18n={label}>{dict.en[label]}</small>
+      </a>
+    )}
+  </div>
+</div>
 
-<style lang="scss">
-  .yggdrasil {
-    margin: 0 0 34px;
-    padding: 20px 22px 18px;
-    background: var(--sheet);
-    border: 1px solid var(--rule);
-    border-radius: 14px;
-  }
+<script>
+  import { band, drawScene, height, width, type Topology } from './scene'
+  import { dict, getLang, type Skin } from '../../i18n'
+  const stage = document.querySelector<HTMLElement>('.exhibition')!
+  const { nodes, edges }: Topology = JSON.parse(stage.dataset.graph!)
+  const print = stage.querySelector<HTMLCanvasElement>('.print')!
+  const canvas = stage.querySelector<HTMLCanvasElement>('.connections')!
+  const ctx = canvas.getContext('2d')!
+  const pin = stage.querySelector<HTMLElement>('.pin')!
+  const link = pin.querySelector('a')!
+  let scene: ReturnType<typeof drawScene>
+  let selected = -1
+  let viewWidth = width
+  let hovered = -1
 
-  .yg-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px 20px;
-    margin-bottom: 12px;
-
-    h2 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+  function highlight(index: number) {
+    ctx.clearRect(0,0,viewWidth,height)
+    pin.hidden = index < 0
+    print.classList.toggle('dimmed', index >= 0)
+    if (index < 0) return
+    const node = nodes[index]
+    const [x,y] = scene.points[index]
+    const counts = [0,0]
+    for (const [from,to] of edges) {
+      if (from !== index && to !== index) continue
+      counts[from === index ? 0 : 1]++
+      const [a,b] = scene.points[from === index ? to : from]
+      ctx.strokeStyle = ctx.fillStyle = from === index ? scene.jade : scene.gold
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      ctx.moveTo(x,y)
+      ctx.quadraticCurveTo(x,b,a,b)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(a,b,5,0,Math.PI*2)
+      ctx.fill()
     }
-
-    p {
-      margin: 2px 0 0;
-      color: var(--soft);
-      font-size: 14px;
+    ctx.beginPath()
+    ctx.arc(x,y,8,0,Math.PI*2)
+    ctx.fillStyle = scene.gold
+    ctx.fill()
+    ctx.lineWidth = 3
+    ctx.strokeStyle = scene.ink
+    ctx.stroke()
+    pin.querySelectorAll('b').forEach((el,i)=>el.textContent=String(counts[i]))
+    pin.style.setProperty('--up',scene.jade)
+    pin.style.setProperty('--down',scene.gold)
+    pin.style.left = 'clamp(92px, ' + x/viewWidth*100 + '%, 100% - 92px)'
+    pin.style.top = y/height*100 + '%'
+    pin.classList.toggle('below', y < height/2)
+    pin.classList.toggle('locked',selected !== -1)
+    pin.querySelector('strong')!.textContent = node.id
+    pin.querySelector('code')!.textContent = 'L' + node.rank + ' · v' + node.version
+    pin.querySelector('button')!.ariaLabel = dict[getLang()].close
+    link.href = '/arch/?module=' + encodeURIComponent(node.id)
+  }
+  function paint() {
+    viewWidth = matchMedia('(width < 760px)').matches ? 632 : width
+    const ratio = Math.max(1.5,Math.min(3,print.clientWidth/viewWidth * devicePixelRatio))
+    hovered = -1
+    for (const layer of [print,canvas]) {
+      layer.width = Math.round(viewWidth*ratio)
+      layer.height = Math.round(height*ratio)
+      layer.getContext('2d')!.scale(ratio,ratio)
     }
+    const skin = document.documentElement.dataset.skin as Skin
+    scene = drawScene(print.getContext('2d')!,skin,nodes)
+    highlight(selected)
   }
-
-  .yg-cta {
-    font-size: 14.5px;
-    text-decoration: none;
-    color: var(--mark);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: 4px 12px;
-    transition: border-color 120ms ease, background-color 120ms ease;
-
-    &:hover {
-      border-color: var(--mark);
-      background: var(--tree-glow);
+  function hit(event: MouseEvent) {
+    const box = canvas.getBoundingClientRect()
+    const x = (event.clientX-box.left)*viewWidth/box.width
+    const y = (event.clientY-box.top)*height/box.height
+    let distance = 15*viewWidth/box.width, index = -1
+    scene.points.forEach(([a,b],i)=>{
+      const d = Math.hypot(x-a,y-b)
+      if (d<distance) { distance=d; index=i }
+    })
+    return index
+  }
+  function select(index: number) {
+    selected=index
+    hovered=-1
+    highlight(index)
+  }
+  canvas.addEventListener('pointermove',e=>{
+    if (e.pointerType==='touch' || selected>=0) return
+    const i = hit(e)
+    if (hovered === i) return
+    hovered = i
+    canvas.style.cursor = i>=0?'pointer':'default'
+    highlight(i)
+  })
+  canvas.addEventListener('pointerleave',()=>{ hovered=-1; highlight(selected) })
+  canvas.addEventListener('click',e=>select(hit(e)))
+  canvas.addEventListener('keydown', e=>{
+    if (e.key==='Enter' && selected>=0) link.click()
+    else if (['ArrowRight','ArrowLeft','Enter'].includes(e.key)) {
+      e.preventDefault()
+      select(e.key==='ArrowLeft' ? (Math.max(selected,0)+nodes.length-1)%nodes.length : (selected+1)%nodes.length)
     }
-  }
-
-  .yg-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .yg-nodes {
-    rect {
-      fill: var(--paper);
-      stroke: var(--rule);
-      stroke-width: 1.25;
-      transition: stroke 140ms ease, fill 140ms ease;
+  })
+  pin.querySelector('button')!.onclick=()=>select(-1)
+  window.addEventListener('keydown',e=>{ if (e.key==='Escape') select(-1) })
+  window.addEventListener('ms:lang',()=>highlight(selected))
+  for (const anchor of stage.querySelectorAll<HTMLAnchorElement>('[data-band]')) {
+    const showLayer = () => {
+      if (!scene || selected>=0) return
+      highlight(-1)
+      const level = Number(anchor.dataset.band)
+      print.classList.add('dimmed')
+      ctx.fillStyle = [scene.gold, scene.jade, scene.ink][level]
+      ctx.strokeStyle = scene.paper
+      ctx.lineWidth = 1.5
+      nodes.forEach((node,i)=>{
+        if (band(node.rank)!==level) return
+        ctx.beginPath()
+        ctx.arc(...scene.points[i],5,0,Math.PI*2)
+        ctx.fill()
+        ctx.stroke()
+      })
     }
-
-    text {
-      fill: var(--ink);
-      font-size: 12px;
-      pointer-events: none;
-    }
-
-    a:hover rect {
-      stroke: var(--tree-canopy);
-      fill: var(--tree-glow);
-    }
+    anchor.addEventListener('pointerenter',showLayer)
+    anchor.addEventListener('focus',showLayer)
+    anchor.addEventListener('pointerleave',()=>highlight(selected))
+    anchor.addEventListener('blur',()=>highlight(selected))
   }
-
-  .yg-roots a:hover rect {
-    stroke: var(--tree-root);
-  }
-
-  // On #full view show learn/game; on default public view show sci/ui in those slots.
-  :global(html[data-full]) .yg-pub-fallback {
-    display: none;
-  }
-
-  :global(html[data-full]) a:has(.yg-pub-fallback) {
-    display: none;
-  }
-
-  .yg-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin-top: 10px;
-    font-size: 13px;
-    color: var(--soft);
-  }
-
-  .yg-band {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-
-    i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-    }
-
-    &.canopy i {
-      background: var(--tree-canopy);
-    }
-
-    &.trunk i {
-      background: var(--tree-trunk);
-    }
-
-    &.roots i {
-      background: var(--tree-root);
-    }
-  }
-
-  :global(html[data-skin='vinyl']) .yggdrasil {
-    border-radius: 18px;
-  }
-
-  :global(html[data-skin='gallery']) .yggdrasil {
-    border-radius: 2px;
-  }
-
-  @media (width <= 600px) {
-    .yggdrasil {
-      padding: 14px 14px 12px;
-    }
-  }
-</style>
+  new ResizeObserver(paint).observe(print)
+  new MutationObserver(paint).observe(document.documentElement,{attributeFilter:['data-skin','data-theme']})
+</script>

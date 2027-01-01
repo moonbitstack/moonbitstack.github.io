@@ -22,22 +22,27 @@ export default function Install() {
     return () => window.removeEventListener('ms:lang', onLang)
   }, [])
 
-  const [, copy, copying] = useActionState(async () => {
+  const [feedback, copy, copying] = useActionState(async () => {
     try {
       await navigator.clipboard.writeText(command)
     } catch {
-      // Clipboard may be blocked in restricted contexts; keep UI responsive.
+      return false
     }
-    await new Promise(done => setTimeout(done, shown))
-  }, undefined)
+    await new Promise((done) => setTimeout(done, shown))
+    return true
+  }, true)
 
   const t = dict[lang]
 
   return (
     <form action={copy} className="install">
+      <span aria-hidden="true">$</span>
       <code>{command}</code>
       <button type="submit" aria-label={t.copyLabel}>
-        {copying ? t.copied : t.copy}
+        <svg className="icon" aria-hidden="true">
+          <use href={copying ? '#i-check' : '#i-copy'} />
+        </svg>
+        <span role="status">{copying ? t.copied : !feedback ? t.copyFailed : ''}</span>
       </button>
     </form>
   )

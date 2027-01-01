@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro'
 import Theme from '../components/svelte/Theme.svelte'
-import sites from '../data/sites.json'
 import { dict } from '../i18n'
+import { entries } from '../data/packages'
+const sites = Object.fromEntries(entries.map(({ name, docsUrl, repoUrl, version }) => [name, { docsUrl, repoUrl, version }]))
 ---
 
 <Base title="Architecture Graph · moonbitstack" description={dict.en.archLead}>
@@ -21,6 +22,8 @@ import { dict } from '../i18n'
     <div class="arch-toolbar">
       <input type="search" data-arch-search placeholder={dict.en.archSearch} aria-label={dict.en.archSearch} />
       <button type="button" class="pill" data-arch-reset>{dict.en.archReset}</button>
+      <button class="pill zoom" type="button" data-zoom="1.4" aria-label="Zoom in">+</button>
+      <button class="pill zoom" type="button" data-zoom="0.7142857" aria-label="Zoom out">−</button>
       <span class="arch-stats" data-arch-stats></span>
     </div>
 
@@ -39,6 +42,9 @@ import { dict } from '../i18n'
 
     function syncStatic(lang: Lang) {
       const t = dict[lang]
+      document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(button => {
+        button.ariaLabel = Number(button.dataset.zoom) > 1 ? t.zoomIn : t.zoomOut
+      })
       document.querySelectorAll<HTMLElement>('[data-i18n]').forEach(el => {
         const k = el.dataset.i18n as keyof typeof t | undefined
         if (k && typeof t[k] === 'string') el.textContent = t[k] as string
@@ -73,7 +79,8 @@ import { dict } from '../i18n'
 
   .arch-head h1 {
     margin: 6px 0 4px;
-    font-size: 32px;
+    font-family: 'Source Serif 4 Variable', serif;
+    font-size: 38px;
     font-weight: 500;
     line-height: 1.1;
   }
@@ -98,8 +105,8 @@ import { dict } from '../i18n'
 
   .arch-toolbar input {
     flex: 1 1 220px;
-    max-width: 320px;
-    padding: 6px 10px;
+    max-width: 420px;
+    padding: 10px 14px;
     font: inherit;
     font-size: 14.5px;
     color: var(--ink);
@@ -122,10 +129,10 @@ import { dict } from '../i18n'
 
   .pill {
     font: inherit;
-    font-size: 12.5px;
-    padding: 3px 9px;
+    font-size: 13px;
+    padding: 6px 12px;
     border: 1px solid var(--rule);
-    border-radius: 999px;
+    border-radius: var(--corner);
     background: transparent;
     color: var(--soft);
     cursor: pointer;
@@ -150,7 +157,7 @@ import { dict } from '../i18n'
     height: 540px;
     display: block;
     border: 1px solid var(--rule);
-    border-radius: 12px;
+    border-radius: var(--corner);
     background: var(--sheet);
     cursor: grab;
     touch-action: none;
@@ -166,8 +173,10 @@ import { dict } from '../i18n'
     font-size: 14px;
   }
 
+  .zoom { width: 38px; font: 20px/1.2 monospace; }
+
   .arch-hint {
-    margin: 0;
+    margin: 0 0 12px;
     color: var(--soft);
   }
 
@@ -247,16 +256,18 @@ import { dict } from '../i18n'
   }
 
   @media (width <= 900px) {
+    .arch-toolbar input { flex: 1 1 100%; max-width: none; }
+    .arch-stats { width: 100%; }
     .arch-main {
       grid-template-columns: minmax(0, 1fr);
     }
 
     .arch-canvas {
-      height: 400px;
+      height: clamp(245px, 62vw, 420px);
     }
 
     .arch-inspector {
-      max-height: none;
+      max-height: 390px;
     }
   }
 </style>

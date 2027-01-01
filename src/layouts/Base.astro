@@ -3,6 +3,7 @@ import '@fontsource-variable/source-serif-4'
 import '@fontsource-variable/source-serif-4/opsz-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 import '../styles/global.scss'
+import Symbols from '../components/Symbols.astro'
 
 interface Props {
   readonly title: string
@@ -19,38 +20,18 @@ const { title, description } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/moonkits.svg" />
+    <link rel="icon" type="image/svg+xml" href="/crescent.svg" />
     <script is:inline>
       ;(() => {
         const root = document.documentElement
-        // 4-state theme (sessionStorage only; fresh visits follow system).
+        // Read the OS once, before first paint. The toggle then controls this page.
+        root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        let lang = 'en'
         try {
-          const mode = sessionStorage.getItem('ms:theme') || 'system'
-          if (mode === 'light' || mode === 'dark') {
-            root.dataset.themeMode = mode
-            root.dataset.theme = mode
-          } else if (mode === 'scheduled') {
-            root.dataset.themeMode = 'scheduled'
-            const tz = sessionStorage.getItem('ms:tz') || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-            const hour = Number(
-              new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: tz }).format(new Date()),
-            )
-            root.dataset.theme = hour >= 7 && hour < 19 ? 'light' : 'dark'
-          }
+          if (sessionStorage.getItem('ms:lang') === 'zh') lang = 'zh'
         } catch {}
-
-        // Bilingual en/zh detection (sessionStorage override, default en).
-        try {
-          let lang = sessionStorage.getItem('ms:lang')
-          if (lang !== 'en' && lang !== 'zh') {
-            const first = (navigator.languages && navigator.languages[0]) || navigator.language || ''
-            lang = first.toLowerCase().startsWith('zh') ? 'zh' : 'en'
-          }
-          root.dataset.lang = lang
-          root.lang = lang
-        } catch {
-          root.dataset.lang = 'en'
-        }
+        root.dataset.lang = lang
+        root.lang = lang
 
         // Skin matrix: ?skin=yggdrasil|gallery|vinyl, sessionStorage, or subtle 4% Easter egg.
         try {
@@ -69,9 +50,27 @@ const { title, description } = Astro.props
           root.dataset.skin = 'yggdrasil'
         }
 
+        // Independent of the exhibition. A URL override previews either mark
+        // without changing the session's original draw.
+        const preview = new URLSearchParams(location.search).get('logo')
+        let mark = preview === 'rabbit' || preview === 'crescent' ? preview : null
+        if (!mark) {
+          try { mark = sessionStorage.getItem('ms:logo') } catch {}
+          if (mark !== 'rabbit' && mark !== 'crescent') {
+            mark = Math.random() < .05 ? 'rabbit' : 'crescent'
+            try { sessionStorage.setItem('ms:logo', mark) } catch {}
+          }
+        }
+        root.dataset.logo = mark
+        if (mark === 'rabbit') document.querySelector('link[rel="icon"]').href = '/moonkits.svg'
+
         // Persistent `#full` state across group anchor clicks.
         const full = () => {
           if (location.hash === '#full') root.setAttribute('data-full', '')
+          try {
+            if (location.hash === '#full') sessionStorage.setItem('ms:full', '1')
+            if (sessionStorage.getItem('ms:full')) root.setAttribute('data-full', '')
+          } catch {}
         }
         full()
         addEventListener('hashchange', full)
@@ -106,6 +105,7 @@ const { title, description } = Astro.props
     </script>
   </head>
   <body>
+    <Symbols />
     <main><slot /></main>
   </body>
 </html>

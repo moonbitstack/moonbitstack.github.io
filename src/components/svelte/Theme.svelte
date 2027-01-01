@@ -1,240 +1,127 @@
 <script lang="ts">
-  // Svelte, because it compiles its reactivity away: this sits at the top of
-  // the first screen and handles the four-state theme (system / light / dark /
-  // scheduled 07:00-19:00 with custom IANA timezone) plus the bilingual toggle.
-  // Preferences live in sessionStorage so a fresh visit follows the system.
-
+  // Svelte keeps the header controls small and updates the active mark,
+  // language and palette without rerendering the catalogue.
   import { onMount } from 'svelte'
-  import { dict, getLang, setLang, STORAGE_THEME, STORAGE_TZ, type Lang } from '../../i18n'
+  import { dict, getLang, setLang, STORAGE_SKIN, type Skin, type Lang } from '../../i18n'
 
-  type Choice = 'system' | 'light' | 'dark' | 'scheduled'
-
-  const order: readonly Choice[] = ['system', 'light', 'dark', 'scheduled']
-  const commonTzs = [
-    'UTC',
-    'Asia/Shanghai',
-    'Asia/Tokyo',
-    'Asia/Singapore',
-    'Europe/London',
-    'Europe/Berlin',
-    'America/New_York',
-    'America/Los_Angeles',
-  ]
-
-  let choice = $state<Choice>('system')
-  let tz = $state('UTC')
+  const skins: Skin[] = ['yggdrasil', 'gallery', 'vinyl']
+  let controls: HTMLDivElement
+  let skin = $state<Skin>('yggdrasil')
+  let open = $state(false)
   let lang = $state<Lang>('en')
-  let tzOpen = $state(false)
-  let ready = $state(false)
-  let timer: ReturnType<typeof setInterval> | undefined
-
-  function browserTz(): string {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-    } catch {
-      return 'UTC'
-    }
-  }
-
-  function resolveScheduled(zone: string): 'light' | 'dark' {
-    try {
-      const hour = Number(
-        new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: zone }).format(
-          new Date(),
-        ),
-      )
-      return hour >= 7 && hour < 19 ? 'light' : 'dark'
-    } catch {
-      const hour = new Date().getHours()
-      return hour >= 7 && hour < 19 ? 'light' : 'dark'
-    }
-  }
-
-  function applyTheme(mode: Choice, zone: string) {
-    const root = document.documentElement
-    if (mode === 'system') {
-      delete root.dataset.theme
-      delete root.dataset.themeMode
-    } else if (mode === 'scheduled') {
-      root.dataset.themeMode = 'scheduled'
-      root.dataset.theme = resolveScheduled(zone)
-    } else {
-      root.dataset.themeMode = mode
-      root.dataset.theme = mode
-    }
-  }
-
-  function onLangEvent(e: Event) {
-    const detail = (e as CustomEvent<Lang>).detail
-    if (detail === 'en' || detail === 'zh') lang = detail
-  }
+  let dark = $state(false)
+  const next = $derived(dark ? 'light' : 'dark')
 
   onMount(() => {
+    const root = document.documentElement
+    skin = (root.dataset.skin as Skin) || 'yggdrasil'
+    dark = root.dataset.theme === 'dark'
     lang = getLang()
-    tz = browserTz()
-    try {
-      const savedTheme = sessionStorage.getItem(STORAGE_THEME)
-      if (savedTheme === 'system' || savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'scheduled') {
-        choice = savedTheme
-      }
-      const savedTz = sessionStorage.getItem(STORAGE_TZ)
-      if (savedTz) tz = savedTz
-    } catch {}
-    applyTheme(choice, tz)
-    ready = true
-    window.addEventListener('ms:lang', onLangEvent)
-    timer = setInterval(() => {
-      if (choice === 'scheduled') applyTheme('scheduled', tz)
-    }, 60_000)
-    return () => {
-      window.removeEventListener('ms:lang', onLangEvent)
-      if (timer) clearInterval(timer)
+  })
+
+  function switchLanguage() {
+    open = false
+    lang = lang === 'en' ? 'zh' : 'en'
+    setLang(lang)
+  }
+
+  function toggleTheme() {
+    open = false
+    document.documentElement.dataset.theme = next
+    dark = !dark
+  }
+
+  function selectSkin(next: Skin) {
+    skin = next
+    open = false
+    document.documentElement.dataset.skin = next
+    try { sessionStorage.setItem(STORAGE_SKIN, next) } catch {}
+    const url = new URL(location.href)
+    if (url.searchParams.has('skin')) {
+      url.searchParams.set('skin', next)
+      history.replaceState(history.state, '', url)
     }
-  })
-
-  $effect(() => {
-    if (!ready) return
-    applyTheme(choice, tz)
-    try {
-      sessionStorage.setItem(STORAGE_THEME, choice)
-      sessionStorage.setItem(STORAGE_TZ, tz)
-    } catch {}
-  })
-
-  const nextTheme = () => {
-    choice = order[(order.indexOf(choice) + 1) % order.length]
   }
 
-  const toggleLang = () => {
-    setLang(lang === 'en' ? 'zh' : 'en')
+  function dismiss(event: Event) {
+    if (!controls.contains(event.target as Node)) open = false
   }
-
-  const tzOptions = $derived.by(() => {
-    const base = browserTz()
-    return commonTzs.includes(base) ? commonTzs : [base, ...commonTzs]
-  })
 </script>
 
-<span class="controls">
-  <button
-    type="button"
-    class="ctl"
-    onclick={nextTheme}
-    aria-label="{dict[lang].themeLabel}: {dict[lang].themes[choice]}"
-    title="{dict[lang].themeLabel}: {dict[lang].themes[choice]}"
-  >
-    {dict[lang].themes[choice]}
-  </button>
+<svelte:window onpointerdown={dismiss} onfocusin={dismiss} onkeydown={e => { if (e.key === 'Escape') open = false }} />
 
-  {#if choice === 'scheduled'}
-    <span class="tz-wrap">
-      <button
-        type="button"
-        class="ctl tz-btn"
-        onclick={() => (tzOpen = !tzOpen)}
-        aria-expanded={tzOpen}
-        aria-label="{dict[lang].tzLabel}: {tz}"
-      >
-        {tz.split('/').pop()?.replaceAll('_', ' ') ?? tz}
-      </button>
-      {#if tzOpen}
-        <span class="tz-menu" role="listbox" aria-label={dict[lang].tzLabel}>
-          {#each tzOptions as zone}
-            <button
-              type="button"
-              class="tz-opt"
-              class:active={zone === tz}
-              onclick={() => {
-                tz = zone
-                tzOpen = false
-              }}
-            >
-              {zone}
-            </button>
-          {/each}
-        </span>
-      {/if}
-    </span>
+{#snippet icon(id: string)}
+  <svg class="icon" aria-hidden="true"><use href={'#i-' + id} /></svg>
+{/snippet}
+
+<div class="controls" bind:this={controls}>
+  <button class="exhibit" type="button" aria-expanded={open}
+    title={dict[lang].skinLabel} onclick={() => open = !open}>
+    {@render icon(skin)} {dict[lang].skins[skin]} {@render icon('chevron')}
+  </button>
+  <button class="lang-btn" type="button" aria-label={dict[lang].langLabel} onclick={switchLanguage}>
+    {@render icon('lang')}<span>{lang === 'en' ? '中文' : 'EN'}</span>
+  </button>
+  <button class="mode" type="button" aria-label={dict[lang].themes[next]} title={dict[lang].themes[next]} onclick={toggleTheme}>
+    {@render icon(next)}
+  </button>
+  {#if open}
+    <div class="popover">
+      <strong>{dict[lang].skinLabel}</strong>
+      {#each skins as key}
+        <button type="button" data-skin-btn={key} aria-pressed={key === skin} onclick={() => selectSkin(key)}>
+          {@render icon(key)} {dict[lang].skins[key]} {#if key === skin}{@render icon('check')}{/if}
+        </button>
+      {/each}
+    </div>
   {/if}
-
-  <button
-    type="button"
-    class="ctl lang-btn"
-    onclick={toggleLang}
-    aria-label="{dict[lang].langLabel}: {lang === 'en' ? 'English' : '中文'}"
-  >
-    {lang === 'en' ? '中文' : 'EN'}
-  </button>
-</span>
+</div>
 
 <style lang="scss">
-  .controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-  }
-
-  .ctl {
-    font: inherit;
-    font-size: 15.5px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--soft);
-    cursor: pointer;
-    transition: color 120ms ease;
-
-    &:hover {
-      color: var(--ink);
-    }
-  }
-
-  .tz-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .tz-btn {
-    font-size: 13.5px;
-    color: var(--mark);
-  }
-
-  .tz-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    z-index: 40;
+  .controls, button {
     display: flex;
-    flex-direction: column;
-    min-width: 170px;
-    padding: 4px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    background: var(--sheet);
-    box-shadow: 0 10px 28px color-mix(in oklab, var(--ink) 12%, transparent);
+    align-items: center;
   }
-
-  .tz-opt {
-    font: inherit;
-    font-size: 13px;
-    text-align: left;
-    padding: 5px 8px;
-    border: 0;
-    border-radius: 5px;
-    background: transparent;
-    color: var(--soft);
-    cursor: pointer;
-
-    &:hover,
-    &.active {
-      color: var(--ink);
-      background: var(--code);
-    }
-  }
-
-  .lang-btn {
+  .controls { gap: clamp(6px, 1vw, 18px); position: relative; z-index: 12; }
+  button {
+    gap: 7px;
     font-size: 14px;
+    min-height: 36px;
+    padding: 0 4px;
+    &:hover, &[aria-expanded=true] { color: var(--mark); }
+  }
+  .mode { justify-content: center; width: 32px; }
+  .exhibit {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    padding: 0 12px;
+    svg:first-child { color: var(--mark); }
+    svg:last-child { width: 14px; }
+  }
+  .popover {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 12px);
+    width: 182px;
+    padding: 9px;
+    border: 1px solid var(--rule);
+    background: var(--sheet);
+    color: var(--ink);
+    border-radius: var(--corner);
+    box-shadow: 0 10px 40px #00171822;
+    button {
+      width: 100%; padding: 0 10px; gap: 10px; text-transform: capitalize;
+      &:hover, &[aria-pressed=true] { background: var(--code); color: var(--mark); }
+      svg:nth-of-type(2) { margin-left: auto; width: 16px; }
+    }
+    strong { display: block; color: var(--soft); font-size: 12px; padding: 7px 10px; }
+
+  }
+  @media (width < 1050px) { .lang-btn span { display: none; } }
+  @media (width < 600px) {
+    .controls { gap: 4px; }
+    .exhibit { font-size: 12px; padding: 0 6px; gap: 4px; }
+    .popover { left: auto; right: 0; }
   }
 </style>

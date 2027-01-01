@@ -1,0 +1,38 @@
+---
+const strokes = {
+  yggdrasil: 'M12 21V8m-4 13h8m-9-6a4 4 0 0 1-1-7 6 6 0 0 1 12 0 4 4 0 0 1-1 7H7Zm5 0 4-5m-4 3-3-3',
+  gallery: 'm2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20',
+  vinyl: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-7 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 12a7 7 0 0 1 7-7m7 7a7 7 0 0 1-7 7',
+  light:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  dark:'M20.8 14.3A9 9 0 0 1 9.6 3.1a9 9 0 1 0 11.2 11.2Z',
+  lang:'M2 5h12M8 2v3m3 0c-1 6-4 10-9 12m2-9c1 3 4 6 7 7m0 6 5.5-13L22 21m-9-4h7',
+  chevron:'m6 9 6 6 6-6',
+  out:'M5 19 19 5H7m12 0v12',
+  down:'M12 3v18m-7-7 7 7 7-7',
+  arch:'M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM5 16v-4h14v4m-7-8v4',
+  modules:'m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+  copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+  check:'m4 12 5 5L20 6',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+  grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+  list:'M4 5h16M4 12h16M4 19h16',
+  close:'m6 6 12 12M18 6 6 18',
+  web:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20Z',
+  net:'M4 6h16l-3-3m3 3-3 3M20 18H4l3 3m-3-3 3-3',
+  data:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0Zm0 0v12a8 3 0 0 1-16 0V6m0 6a8 3 0 0 0 16 0',
+  systems:'M5 5h14v14H5zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z',
+  ui:'M3 4h18v16H3zM3 9h18m-12 0v11',
+  infer:'m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z',
+  learn:'m2 9 10-5 10 5-10 5ZM6 12v5q6 5 12 0v-5m4-3v9',
+  sci:'M19 6V3H5l8 9-8 9h14v-3',
+  game:'m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10',
+  format:'M8 6 2 12l6 6m8-12 6 6-6 6m-3-15-2 18',
+  base:'M3 17h18v4H3zM6 10h12v4H6zm3-7h6v4H9z',
+  start:'M12 6C9 4 6 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2Zm0 0v14',
+}
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  {Object.entries(strokes).map(([id, d]) =>
+    <symbol id={'i-' + id} viewBox="0 0 24 24"><path {d} fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  )}
+</svg>

@@ -1,56 +1,58 @@
-// Default (Yggdrasil): cool blue-white paper, deep blue-black ink, magenta mark.
-// Gallery: warm museum linen, graphite ink, bronze-ochre frame accent.
-// Vinyl: walnut darkroom & matte sleeve, cream paper ink, amber-vinyl accent.
-//
-// `light-dark()` reads `color-scheme`, so switching between system / light /
-// dark / scheduled updates every token in one step.
+$page: 1344px;
+$gutter: clamp(18px, 5vw, 104px);
+$text: 'Source Serif 4 Variable', 'Source Han Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+$mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+$sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 
 @mixin palette {
-  --paper: light-dark(#edf0f4, #12151f);
-  --sheet: light-dark(#f8f9fb, #171b27);
-  --ink: light-dark(#151a2b, #e6e8ee);
-  --soft: light-dark(#5c6374, #959cae);
-  --rule: light-dark(#d3d9e2, #272c3a);
-  --mark: light-dark(#9c2b5e, #f2a0c3);
-  --code: light-dark(#e2e7ee, #1c2130);
-  --tree-root: light-dark(#3b6d8c, #6db5d8);
-  --tree-trunk: light-dark(#6b4d9a, #b392eb);
-  --tree-canopy: light-dark(#9c2b5e, #f2a0c3);
-  --tree-glow: light-dark(rgb(156 43 94 / 0.14), rgb(242 160 195 / 0.16));
+  --corner: 6px;
+  --paper: light-dark(#faf9f3, #0a181c);
+  --sheet: light-dark(#fffef9, #102329);
+  --ink: light-dark(#122f30, #f2f3e9);
+  --soft: light-dark(#516362, #a4bdbb);
+  --rule: light-dark(#d6dcd1, #284348);
+  --mark: light-dark(#04665f, #7bd5c5);
+  --gold: light-dark(#a06b20, #efc378);
+  --code: light-dark(#e9efe6, #193337);
+  --tree-root: var(--mark);
+  --tree-trunk: light-dark(#496ca0, #89aeed);
+  --tree-canopy: var(--gold);
+  --tree-glow: var(--code);
+  --plot-ink: #144e4d;
+  --plot-jade: #288679;
+  --plot-gold: #b7812b;
+  --plot-paper: #faf9f3;
+  --glow: light-dark(#e2ede2, #0c3538);
 }
 
 @mixin palette-gallery {
-  --paper: light-dark(#f4f1ea, #1a1815);
-  --sheet: light-dark(#fbf9f4, #221f1b);
-  --ink: light-dark(#22201c, #ece7dc);
-  --soft: light-dark(#656055, #a9a192);
-  --rule: light-dark(#d9d2c5, #353028);
-  --mark: light-dark(#8b5e2a, #dfb174);
-  --code: light-dark(#eae4d8, #2b2722);
-  --tree-root: light-dark(#5d6b5e, #98ad99);
-  --tree-trunk: light-dark(#8b5e2a, #dfb174);
-  --tree-canopy: light-dark(#4e5562, #9aa4b5);
-  --tree-glow: light-dark(rgb(139 94 42 / 0.14), rgb(223 177 116 / 0.14));
+  --corner: 1px;
+  --paper: light-dark(#f4efe4, #211c18);
+  --sheet: light-dark(#fffaf1, #2f2620);
+  --ink: light-dark(#362719, #fff6d9);
+  --soft: light-dark(#715d47, #c3af96);
+  --rule: light-dark(#d4c6ae, #564531);
+  --mark: light-dark(#81441f, #eabd86);
+  --code: light-dark(#efe2ca, #463525);
+  --glow: light-dark(#ead5af, #523923);
+  --plot-ink: #423125;
+  --plot-jade: #60958e;
+  --plot-gold: #ce9951;
+  --plot-paper: #e6d6b7;
 }
 
 @mixin palette-vinyl {
-  --paper: light-dark(#efeae4, #141110);
-  --sheet: light-dark(#f8f4ef, #1c1715);
-  --ink: light-dark(#241a16, #f0e6dc);
-  --soft: light-dark(#6e5d55, #ad9a90);
-  --rule: light-dark(#d8cbc0, #342925);
-  --mark: light-dark(#b04a26, #f09567);
-  --code: light-dark(#e5dcd2, #271f1c);
-  --tree-root: light-dark(#6d5b4b, #bfa48a);
-  --tree-trunk: light-dark(#b04a26, #f09567);
-  --tree-canopy: light-dark(#4f6d6a, #89b7b2);
-  --tree-glow: light-dark(rgb(176 74 38 / 0.16), rgb(240 149 103 / 0.18));
+  --corner: 24px;
+  --paper: light-dark(#f8f1e7, #191717);
+  --sheet: light-dark(#fffaf2, #282424);
+  --ink: light-dark(#271e1d, #ffeedc);
+  --soft: light-dark(#6b5753, #bea9a1);
+  --rule: light-dark(#d6c8b8, #54443f);
+  --mark: light-dark(#aa381e, #ff956c);
+  --code: light-dark(#f4e1cf, #472d26);
+  --glow: light-dark(#f4cfab, #52291e);
+  --plot-ink: #181819;
+  --plot-jade: #67cbb8;
+  --plot-gold: #d49851;
+  --plot-paper: #e4d2bc;
 }
-
-$page: 1140px;
-$rail: 184px;
-$gutter: 26px;
-
-$text: 'Source Serif 4 Variable', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', Georgia,
-  serif;
-$mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
