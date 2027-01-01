@@ -196,6 +196,25 @@
     height: 100%;
     display: block;
   }
+  .sleeve-art {
+    position: absolute;
+    top: 27%;
+    left: 5%;
+    right: 5%;
+    height: 56%;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    img {
+      max-width: 64%;
+      max-height: 76%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      -webkit-user-drag: none;
+      filter: drop-shadow(0 2px 6px #0004);
+    }
+  }
   .album-name {
     font-family: 'Arial', t.$sans;
     letter-spacing: -0.055em;

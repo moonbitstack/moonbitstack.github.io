@@ -251,6 +251,8 @@ test("each vinyl drawer slides independently, with searchable records and liner 
   expect(new Set(names).size).toBe(names.length);
   expect(names.length).toBeGreaterThanOrEqual(152);
   await expect(drawers).toHaveCount(12);
+  const sleeveLogo = page.locator(".pressing .sleeve-art img").first();
+  await expect(sleeveLogo).toHaveAttribute("src", /^https:\/\/moonbitstack\.github\.io\//);
   const row = page.locator("#web .records");
   const other = page.locator("#net .records");
   const box = await row.boundingBox();

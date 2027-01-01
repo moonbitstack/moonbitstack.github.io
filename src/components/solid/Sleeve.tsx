@@ -1,9 +1,43 @@
 /** @jsxImportSource solid-js */
 // Solid keeps the same jacket artwork when switching languages, filtering
 // a shelf or opening its liner notes. All dimensions use the sleeve as a unit.
-import { For } from 'solid-js'
+import { createSignal, For, Show } from 'solid-js'
+import devGallery from '../../data/dev-gallery.json'
 import { byGroup, groups, type Entry } from '../../data/packages'
 import { dict, type Lang } from '../../i18n'
+
+type GalleryItem = {
+  repo: string
+  main_logo: string | null
+  variants: { url: string; is_egg?: boolean }[]
+}
+
+const logoByRepo = new Map(
+  (devGallery as GalleryItem[]).map(item => [
+    item.repo,
+    {
+      main: item.main_logo,
+      eggs: item.variants.filter(v => v.is_egg).map(v => v.url),
+    },
+  ]),
+)
+
+const chosenLogos = new Map<string, string | null>()
+
+function resolveSleeveLogo(entry: Entry): string | null {
+  if (chosenLogos.has(entry.name)) return chosenLogos.get(entry.name) ?? null
+  let rec = logoByRepo.get(entry.name)
+  if (!rec && entry.docsUrl) {
+    const m = entry.docsUrl.match(/^https:\/\/moonbitstack\.github\.io\/([^/?#]+)/)
+    if (m) rec = logoByRepo.get(m[1])
+  }
+  let url = rec?.main ?? null
+  if (rec && rec.eggs.length > 0 && Math.random() < 0.05) {
+    url = rec.eggs[Math.floor(Math.random() * rec.eggs.length)]
+  }
+  chosenLogos.set(entry.name, url)
+  return url
+}
 
 const paper = '#f4e6c9'
 const black = '#1c2026'
@@ -215,6 +249,8 @@ export default function Sleeve(props: { entry: Entry; lang: Lang }) {
   const pressing = pressings.get(entry.name)!
   const [stock, print, accent, second] = pressing.colors
   const t = () => dict[props.lang]
+  const logoUrl = resolveSleeveLogo(entry)
+  const [showLogo, setShowLogo] = createSignal(Boolean(logoUrl))
   return (
     <span
       class="pressing"
@@ -237,7 +273,9 @@ export default function Sleeve(props: { entry: Entry; lang: Lang }) {
             {entry.name}
           </text>
           <svg x="10" y="54" width="180" height="112" viewBox="0 0 200 120" overflow="hidden">
-            <Print motif={pressing.motif} seed={pressing.seed} />
+            <g opacity={showLogo() ? '0.2' : '1'}>
+              <Print motif={pressing.motif} seed={pressing.seed} />
+            </g>
           </svg>
           <path d="M11 175H189" stroke="currentColor" />
           <text x="11" y="190" class="edition">
@@ -254,6 +292,11 @@ export default function Sleeve(props: { entry: Entry; lang: Lang }) {
             {entry.group.toUpperCase()}
           </text>
         </svg>
+        <Show when={showLogo() && logoUrl}>
+          <span class="sleeve-art">
+            <img src={logoUrl!} alt="" loading="lazy" decoding="async" onError={() => setShowLogo(false)} />
+          </span>
+        </Show>
       </span>
     </span>
   )
