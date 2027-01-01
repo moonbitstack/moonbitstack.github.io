@@ -1,0 +1,568 @@
+---
+import Base from '../layouts/Base.astro'
+import Theme from '../components/svelte/Theme.svelte'
+import galleryData from '../data/dev-gallery.json'
+
+const GROUPS = ['base', 'codec', 'crypto', 'net', 'cluster', 'backend', 'gfx', 'ui', 'game', 'sci', 'ai', 'org']
+---
+
+<Base title="Dev Gallery · moonbitstack" description="Unlisted logo and homepage overview for maintainers." noindex={true}>
+  <header class="dev-head">
+    <div>
+      <a class="dev-back" href="/">index</a>
+      <h1 data-dev-i18n="title">MoonBitStack Logo &amp; Site Audit</h1>
+      <p class="dev-sub"><span data-dev-i18n="lead">Live GitHub Pages logo and miniature viewport overview.</span> <code id="dev-count"></code></p>
+    </div>
+    <div class="dev-top-ctl">
+      <Theme client:idle />
+    </div>
+  </header>
+
+  <section class="dev-shell">
+    <div class="dev-toolbar">
+      <input class="dev-search" id="dev-search" type="search" placeholder="Filter repo / group..." aria-label="Filter repo or group" />
+      <select id="dev-view" aria-label="View mode">
+        <option value="both">Logo + Site</option>
+        <option value="preview">Site Only</option>
+        <option value="logo">Logo Only</option>
+      </select>
+      <select id="dev-cols" aria-label="Columns per row">
+        <option value="auto">Auto (4/5)</option>
+        <option value="1">1 / row</option>
+        <option value="2">2 / row</option>
+        <option value="3">3 / row</option>
+        <option value="4">4 / row</option>
+        <option value="5">5 / row</option>
+      </select>
+      <select id="dev-vp" aria-label="Viewport preset">
+        <option value="1440x900">1440x900</option>
+        <option value="1280x800">1280x800</option>
+        <option value="390x844">390x844</option>
+      </select>
+      <select id="dev-bg" aria-label="Logo backdrop">
+        <option value="checker">Checker</option>
+        <option value="light">Light BG</option>
+        <option value="dark">Dark BG</option>
+        <option value="split">Split L/D</option>
+      </select>
+      <button type="button" class="dev-pill dev-mark-copy" id="dev-copy-marked">Copy marked (0)</button>
+    </div>
+
+    <div class="dev-summary" id="dev-summary"></div>
+    <div class="dev-filters" id="dev-mode-filters"></div>
+    <div class="dev-filters" id="dev-group-filters"></div>
+    <div id="dev-content"></div>
+  </section>
+
+  <div class="dev-toast" id="dev-toast"></div>
+
+  <script id="dev-gallery-data" type="application/json" set:html={JSON.stringify(galleryData).replaceAll('</', '<\\/')} />
+  <script is:inline define:vars={{ GROUPS }}>
+    (() => {
+      const DATA = JSON.parse(document.getElementById('dev-gallery-data').textContent)
+      const GROUP_ORDER = GROUPS
+      const I18N = {
+        en: {
+          title: 'MoonBitStack Logo & Site Audit',
+          lead: 'Live GitHub Pages logo and miniature viewport overview.',
+          search: 'Filter repo / group...',
+          total: 'Repos', svg: 'SVG', png: 'PNG', fav: 'Favicon', none: 'No Logo', egg: 'Variants/Eggs',
+          all: 'All', onlyEgg: 'Variants / Eggs', onlyPng: 'PNG', onlyMissing: 'Favicon / None', onlyNonStd: 'Non-std Path', onlyMarked: 'Marked',
+          nonstd: 'non-std', mark: 'Mark', marked: 'Marked', copyMarked: 'Copy marked', copied: 'Copied list',
+          noMarked: 'No repos marked yet', home: 'Home', noLogo: 'No logo asset', noSite: 'No standalone site',
+          loadErr: 'Failed to load', loadingSite: 'Loading miniature...', interact: 'Interact', lock: 'Lock',
+          viewBoth: 'Logo + Site', viewPreview: 'Site Only', viewLogo: 'Logo Only',
+          colsAuto: 'Auto (4/5)', colsN: ' / row',
+        },
+        zh: {
+          title: 'MoonBitStack 全仓 Logo 与主页审阅',
+          lead: '直连线上 GitHub Pages 的 Logo 与等比微缩主页总览。',
+          search: '搜索库名或分组...',
+          total: '仓库', svg: 'SVG', png: 'PNG', fav: '仅图标', none: '无 Logo', egg: '含变体/彩蛋',
+          all: '全部', onlyEgg: '含变体/彩蛋', onlyPng: 'PNG 位图', onlyMissing: '仅图标/无 Logo', onlyNonStd: '非标路径', onlyMarked: '待重设计',
+          nonstd: '非标', mark: '标记', marked: '已标', copyMarked: '复制待重设计', copied: '已复制清单',
+          noMarked: '暂未标记', home: '主页', noLogo: '无独立 Logo', noSite: '无独立官网',
+          loadErr: '加载失败', loadingSite: '微缩窗加载中...', interact: '交互', lock: '锁定',
+          viewBoth: 'Logo + 主页', viewPreview: '仅微缩主页', viewLogo: '仅 Logo',
+          colsAuto: '自动(4/5)', colsN: ' 个/行',
+        },
+      }
+
+      let lang = document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en'
+      let viewMode = sessionStorage.getItem('ms:dev:view') || 'both'
+      let colsMode = sessionStorage.getItem('ms:dev:cols') || 'auto'
+      let vpPreset = sessionStorage.getItem('ms:dev:vp') || '1440x900'
+      let backdrop = sessionStorage.getItem('ms:dev:bg') || 'checker'
+      let activeGroup = 'all'
+      let activeMode = 'all'
+      let query = ''
+      const marked = new Set(JSON.parse(sessionStorage.getItem('ms:dev:marked') || '[]'))
+      const activeFrames = new Map()
+      const MAX_ACTIVE_FRAMES = 24
+      let frameObserver = null
+      let resizeObserver = null
+
+      const t = k => I18N[lang][k] || k
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+      const toastEl = document.getElementById('dev-toast')
+      const showToast = msg => {
+        toastEl.textContent = msg
+        toastEl.classList.add('show')
+        clearTimeout(showToast._t)
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 1800)
+      }
+
+      const resolvedCols = () => (colsMode !== 'auto' ? Number(colsMode) || 4 : viewMode === 'logo' ? 5 : 4)
+      const vpDims = () => {
+        const [w, h] = vpPreset.split('x').map(Number)
+        return { w: w || 1440, h: h || 900 }
+      }
+      const updateFrameScale = vpEl => {
+        const { w } = vpDims()
+        const cw = vpEl.clientWidth
+        if (cw > 0) vpEl.style.setProperty('--frame-scale', (cw / w).toFixed(5))
+      }
+      const applyLayoutVars = () => {
+        const { w, h } = vpDims()
+        const cols = resolvedCols()
+        const shell = document.querySelector('.dev-shell')
+        shell.style.setProperty('--vp-w', String(w))
+        shell.style.setProperty('--vp-h', String(h))
+        shell.style.setProperty('--cols', String(cols))
+        shell.dataset.view = viewMode
+        shell.dataset.cols = String(cols)
+        shell.dataset.bg = backdrop
+        document.querySelectorAll('.dev-vp').forEach(updateFrameScale)
+      }
+      const evictExcess = () => {
+        if (activeFrames.size <= MAX_ACTIVE_FRAMES) return
+        for (const [k, e] of activeFrames) {
+          if (activeFrames.size <= MAX_ACTIVE_FRAMES) break
+          if (e.visible || e.card.classList.contains('interactive')) continue
+          e.iframe.removeAttribute('src')
+          e.vp.classList.remove('loaded')
+          activeFrames.delete(k)
+        }
+      }
+      const setupObservers = () => {
+        if (frameObserver) frameObserver.disconnect()
+        if (resizeObserver) resizeObserver.disconnect()
+        if (viewMode === 'logo') { activeFrames.clear(); return }
+        frameObserver = new IntersectionObserver(entries => {
+          for (const ent of entries) {
+            const vp = ent.target
+            const iframe = vp.querySelector('iframe')
+            if (!iframe) continue
+            const card = vp.closest('.dev-card')
+            const key = card?.dataset?.key || ''
+            if (ent.isIntersecting) {
+              if (!iframe.getAttribute('src') && iframe.dataset.src) iframe.src = iframe.dataset.src
+              activeFrames.set(key, { iframe, vp, card, visible: true })
+              evictExcess()
+            } else {
+              const cur = activeFrames.get(key)
+              if (cur) cur.visible = false
+              evictExcess()
+            }
+          }
+        }, { rootMargin: '320px 0px' })
+        resizeObserver = new ResizeObserver(entries => {
+          for (const ent of entries) updateFrameScale(ent.target)
+        })
+        document.querySelectorAll('.dev-vp').forEach(vp => {
+          updateFrameScale(vp)
+          frameObserver.observe(vp)
+          resizeObserver.observe(vp)
+        })
+      }
+
+      const visibleItems = () => {
+        const q = query.trim().toLowerCase()
+        return DATA.filter(r => {
+          if (activeGroup !== 'all' && r.group !== activeGroup) return false
+          if (activeMode === 'egg' && !(r.variants.length || r.egg_links.length || (r.page_variants && r.page_variants.length > 1))) return false
+          if (activeMode === 'nonstd' && (!r.main_logo || r.path_std)) return false
+          if (activeMode === 'png' && r.kind !== 'png') return false
+          if (activeMode === 'missing' && !(r.kind === 'favicon' || r.kind === 'none')) return false
+          if (activeMode === 'marked' && !marked.has(r.key)) return false
+          if (q && !r.key.toLowerCase().includes(q) && !r.repo.toLowerCase().includes(q)) return false
+          return true
+        })
+      }
+
+      const cardHtml = r => {
+        const isMarked = marked.has(r.key)
+        const hasEgg = r.variants.length || r.egg_links.length
+        const stageInner = r.main_logo
+          ? `<a href="${esc(r.homepage)}" target="_blank" rel="noopener" title="${esc(r.main_logo)}"><img loading="lazy" src="${esc(r.main_logo)}" alt="${esc(r.repo)} logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'dev-miss',textContent:'${t('loadErr')}'}))" /></a>`
+          : `<a href="${esc(r.homepage)}" target="_blank" rel="noopener" class="dev-miss">${t('noLogo')}</a>`
+        const pvs = r.page_variants || []
+        const pvTabs = pvs.length > 1
+          ? `<div class="dev-pv-tabs scroll-area">${pvs.map((pv, i) => `<button type="button" class="dev-pv-tab ${pv.is_egg ? 'egg' : ''} ${i === 0 ? 'active' : ''}" data-pv-url="${esc(pv.url)}">${esc(pv.label)}</button>`).join('')}</div>`
+          : ''
+        const preview = r.has_site
+          ? `<div class="dev-preview">
+              <div class="dev-bar"><span class="dev-dots"><i></i><i></i><i></i></span><span class="dev-url">${esc(r.homepage.replace(/^https:\/\//, ''))}</span></div>
+              ${pvTabs}
+              <div class="dev-vp">
+                <div class="dev-ph">${t('loadingSite')}</div>
+                <iframe data-src="${esc(r.homepage)}" title="${esc(r.repo)} homepage" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer" tabindex="-1" onload="this.parentElement.classList.add('loaded')"></iframe>
+                <a class="dev-cover" href="${esc(r.homepage)}" target="_blank" rel="noopener" title="${esc(r.homepage)}"></a>
+              </div>
+            </div>`
+          : `<div class="dev-preview"><div class="dev-empty">${t('noSite')}</div></div>`
+        const variants = r.variants.length
+          ? `<div class="dev-variants">${r.variants.map(v => `<a class="dev-v" href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.path)}"><img loading="lazy" src="${esc(v.url)}" alt="${esc(v.label)}" /><span>${esc(v.label)}</span></a>`).join('')}</div>`
+          : ''
+        const eggLinks = r.egg_links.map(e => `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.label)}</a>`).join('')
+        const interactBtn = r.has_site ? `<button type="button" class="dev-pick dev-live" data-live="${esc(r.key)}">${t('interact')}</button>` : ''
+        return `<article class="dev-card ${isMarked ? 'marked' : ''}" data-key="${esc(r.key)}">
+          <div class="dev-card-head">
+            <a class="dev-repo" href="${esc(r.homepage)}" target="_blank" rel="noopener">${esc(r.key)}</a>
+            <span class="dev-badges">
+              <span class="dev-tag ${r.kind === 'png' ? 'warn' : r.kind === 'none' ? 'mark' : ''}">${esc(r.kind)}</span>
+              ${r.main_logo && !r.path_std ? `<span class="dev-tag warn" title="${esc(r.main_path || '')}">${t('nonstd')}</span>` : ''}
+              ${hasEgg ? `<span class="dev-tag egg">${r.variants.length + r.egg_links.length}v</span>` : ''}
+            </span>
+          </div>
+          <div class="dev-stage">${stageInner}</div>
+          ${preview}
+          ${variants}
+          <div class="dev-foot">
+            <div class="dev-links"><a href="${esc(r.homepage)}" target="_blank" rel="noopener">${t('home')}</a>${eggLinks}</div>
+            <div class="dev-badges">${interactBtn}<button type="button" class="dev-pick" data-pick="${esc(r.key)}">${isMarked ? t('marked') : t('mark')}</button></div>
+          </div>
+        </article>`
+      }
+
+      const render = () => {
+        document.querySelectorAll('[data-dev-i18n]').forEach(el => {
+          const k = el.dataset.devI18n
+          if (I18N[lang][k]) el.textContent = I18N[lang][k]
+        })
+        document.getElementById('dev-search').placeholder = t('search')
+        const vm = document.getElementById('dev-view')
+        vm.options[0].textContent = t('viewBoth')
+        vm.options[1].textContent = t('viewPreview')
+        vm.options[2].textContent = t('viewLogo')
+        const cm = document.getElementById('dev-cols')
+        cm.options[0].textContent = t('colsAuto')
+        for (let i = 1; i <= 5; i++) cm.options[i].textContent = `${i}${t('colsN')}`
+        const copyBtn = document.getElementById('dev-copy-marked')
+        copyBtn.textContent = `${t('copyMarked')} (${marked.size})`
+        copyBtn.classList.toggle('active', marked.size > 0)
+
+        const s = { total: DATA.length, svg: 0, png: 0, fav: 0, none: 0, egg: 0 }
+        for (const r of DATA) {
+          if (r.kind === 'svg') s.svg++
+          else if (r.kind === 'png') s.png++
+          else if (r.kind === 'favicon') s.fav++
+          else s.none++
+          if (r.variants.length || r.egg_links.length || (r.page_variants && r.page_variants.length > 1)) s.egg++
+        }
+        document.getElementById('dev-summary').innerHTML = [
+          [t('total'), s.total], [t('svg'), s.svg], [t('png'), s.png],
+          [t('fav'), s.fav], [t('none'), s.none], [t('egg'), s.egg],
+        ].map(([k, v]) => `<span class="dev-stat">${k} <b>${v}</b></span>`).join('')
+
+        const modes = [
+          ['all', t('all')], ['egg', t('onlyEgg')], ['nonstd', t('onlyNonStd')],
+          ['png', t('onlyPng')], ['missing', t('onlyMissing')], ['marked', `${t('onlyMarked')} (${marked.size})`],
+        ]
+        document.getElementById('dev-mode-filters').innerHTML = modes.map(
+          ([id, lbl]) => `<button type="button" class="dev-pill ${activeMode === id ? 'active' : ''}" data-mode="${id}">${lbl}</button>`
+        ).join('')
+        document.getElementById('dev-group-filters').innerHTML = ['all', ...GROUP_ORDER].map(
+          g => `<button type="button" class="dev-pill ${activeGroup === g ? 'active' : ''}" data-group="${g}">${g === 'all' ? t('all') : g}</button>`
+        ).join('')
+
+        applyLayoutVars()
+        const rows = visibleItems()
+        document.getElementById('dev-count').textContent = `${rows.length} / ${DATA.length}`
+        activeFrames.clear()
+        const byGroup = new Map()
+        for (const r of rows) {
+          if (!byGroup.has(r.group)) byGroup.set(r.group, [])
+          byGroup.get(r.group).push(r)
+        }
+        document.getElementById('dev-content').innerHTML = GROUP_ORDER
+          .filter(g => byGroup.has(g))
+          .map(g => {
+            const list = byGroup.get(g)
+            return `<section class="dev-group" data-group-sec="${g}"><h2><span>${g}</span><span>${list.length}</span></h2><div class="dev-grid">${list.map(cardHtml).join('')}</div></section>`
+          }).join('')
+        setupObservers()
+      }
+
+      document.getElementById('dev-search').addEventListener('input', e => { query = e.target.value; render() })
+      const vmEl = document.getElementById('dev-view')
+      vmEl.value = viewMode
+      vmEl.addEventListener('change', e => { viewMode = e.target.value; sessionStorage.setItem('ms:dev:view', viewMode); applyLayoutVars(); setupObservers() })
+      const cmEl = document.getElementById('dev-cols')
+      cmEl.value = colsMode
+      cmEl.addEventListener('change', e => { colsMode = e.target.value; sessionStorage.setItem('ms:dev:cols', colsMode); applyLayoutVars() })
+      const vpEl = document.getElementById('dev-vp')
+      vpEl.value = vpPreset
+      vpEl.addEventListener('change', e => { vpPreset = e.target.value; sessionStorage.setItem('ms:dev:vp', vpPreset); applyLayoutVars() })
+      const bgEl = document.getElementById('dev-bg')
+      bgEl.value = backdrop
+      bgEl.addEventListener('change', e => { backdrop = e.target.value; sessionStorage.setItem('ms:dev:bg', backdrop); applyLayoutVars() })
+
+      document.getElementById('dev-mode-filters').addEventListener('click', e => {
+        const b = e.target.closest('[data-mode]'); if (!b) return; activeMode = b.dataset.mode; render()
+      })
+      document.getElementById('dev-group-filters').addEventListener('click', e => {
+        const b = e.target.closest('[data-group]'); if (!b) return; activeGroup = b.dataset.group; render()
+      })
+      document.getElementById('dev-content').addEventListener('click', e => {
+        const tab = e.target.closest('[data-pv-url]')
+        if (tab) {
+          const card = tab.closest('.dev-card'); if (!card) return
+          const url = tab.dataset.pvUrl
+          card.querySelectorAll('.dev-pv-tab').forEach(el => el.classList.toggle('active', el === tab))
+          const vp = card.querySelector('.dev-vp')
+          const iframe = vp?.querySelector('iframe')
+          const cover = vp?.querySelector('.dev-cover')
+          const bar = card.querySelector('.dev-url')
+          if (bar) bar.textContent = url.replace(/^https:\/\//, '')
+          if (cover) { cover.href = url; cover.title = url }
+          if (iframe) { vp.classList.remove('loaded'); iframe.dataset.src = url; iframe.src = url }
+          return
+        }
+        const live = e.target.closest('[data-live]')
+        if (live) {
+          const card = live.closest('.dev-card'); if (!card) return
+          const on = card.classList.toggle('interactive')
+          live.textContent = on ? t('lock') : t('interact')
+          if (on) {
+            const iframe = card.querySelector('iframe')
+            if (iframe && !iframe.getAttribute('src') && iframe.dataset.src) iframe.src = iframe.dataset.src
+          }
+          return
+        }
+        const pick = e.target.closest('[data-pick]'); if (!pick) return
+        const key = pick.dataset.pick
+        if (marked.has(key)) marked.delete(key); else marked.add(key)
+        sessionStorage.setItem('ms:dev:marked', JSON.stringify([...marked]))
+        render()
+      })
+      document.getElementById('dev-copy-marked').addEventListener('click', async () => {
+        if (!marked.size) return showToast(t('noMarked'))
+        try { await navigator.clipboard.writeText([...marked].sort().join('\n')) } catch {}
+        showToast(`${t('copied')} (${marked.size})`)
+      })
+      window.addEventListener('ms:lang', e => {
+        const next = e.detail
+        if (next === 'en' || next === 'zh') { lang = next; render() }
+      })
+      render()
+    })()
+  </script>
+</Base>
+
+<style is:global>
+  .dev-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 36px 0 18px;
+  }
+  .dev-back { font-size: 14px; text-decoration: none; }
+  .dev-head h1 {
+    margin: 6px 0 4px;
+    font-family: 'Source Serif 4 Variable', serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .dev-sub { margin: 0; color: var(--soft); font-size: 14.5px; }
+  .dev-top-ctl { padding-top: 6px; }
+  .dev-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .dev-search, .dev-toolbar select {
+    height: 34px;
+    padding: 0 10px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+  }
+  .dev-search { flex: 1 1 200px; max-width: 300px; font-family: 'JetBrains Mono', monospace; }
+  .dev-summary, .dev-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .dev-stat {
+    font-size: 12.5px;
+    color: var(--soft);
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    padding: 4px 9px;
+  }
+  .dev-stat b { color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+  .dev-pill {
+    font: inherit;
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .dev-pill:hover, .dev-pill.active { color: var(--ink); border-color: var(--mark); background: var(--tree-glow); }
+  .dev-group { margin: 18px 0 26px; }
+  .dev-group h2 {
+    margin: 0 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--soft);
+    display: flex;
+    justify-content: space-between;
+  }
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    gap: 12px;
+  }
+  .dev-shell[data-view='preview'] .dev-stage,
+  .dev-shell[data-view='preview'] .dev-variants { display: none; }
+  .dev-shell[data-view='logo'] .dev-preview { display: none; }
+  .dev-shell[data-cols='1'] .dev-vp iframe { pointer-events: auto; }
+  .dev-shell[data-cols='1'] .dev-cover { display: none; }
+  .dev-card {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: var(--corner);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .dev-card.marked { border-color: #c2410c; box-shadow: inset 0 0 0 1px #c2410c; }
+  .dev-card-head {
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .dev-repo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .dev-repo:hover { color: var(--mark); }
+  .dev-badges { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .dev-tag {
+    font: 10.5px/1 'JetBrains Mono', monospace;
+    padding: 3px 5px;
+    border-radius: 4px;
+    background: var(--code);
+    color: var(--soft);
+  }
+  .dev-tag.warn { color: #b45309; }
+  .dev-tag.egg { color: #7c3aed; }
+  .dev-tag.mark { color: #b91c1c; }
+  .dev-stage {
+    height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background-image:
+      linear-gradient(45deg, color-mix(in oklab, var(--ink) 7%, transparent) 25%, transparent 25%),
+      linear-gradient(-45deg, color-mix(in oklab, var(--ink) 7%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, color-mix(in oklab, var(--ink) 7%, transparent) 75%),
+      linear-gradient(-45deg, transparent 75%, color-mix(in oklab, var(--ink) 7%, transparent) 75%);
+    background-color: var(--paper);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .dev-shell[data-bg='light'] .dev-stage { background: #fff; }
+  .dev-shell[data-bg='dark'] .dev-stage { background: #14171c; }
+  .dev-shell[data-bg='split'] .dev-stage { background: linear-gradient(90deg, #fff 50%, #14171c 50%); }
+  .dev-stage a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .dev-stage img { max-width: 100%; max-height: 84px; object-fit: contain; }
+  .dev-miss { font: 11px 'JetBrains Mono', monospace; color: var(--soft); text-decoration: none; }
+  .dev-preview { border-top: 1px solid var(--rule); display: flex; flex-direction: column; }
+  .dev-bar {
+    height: 20px; padding: 0 8px; display: flex; align-items: center; gap: 6px;
+    background: var(--code); border-bottom: 1px solid var(--rule);
+    font: 10px/1 'JetBrains Mono', monospace; color: var(--soft);
+  }
+  .dev-dots { display: inline-flex; gap: 3px; flex-shrink: 0; }
+  .dev-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--rule); display: block; }
+  .dev-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dev-pv-tabs {
+    display: flex; flex-wrap: nowrap; gap: 4px; padding: 5px 7px; overflow-x: auto;
+    border-bottom: 1px solid var(--rule); background: var(--paper);
+  }
+  .dev-pv-tab {
+    border: 1px solid var(--rule); background: var(--sheet); color: var(--soft);
+    border-radius: 4px; padding: 2px 6px; font: 10.5px/1.2 'JetBrains Mono', monospace;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .dev-pv-tab.egg { color: #7c3aed; }
+  .dev-pv-tab.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .dev-pv-tab.egg.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .dev-vp {
+    position: relative; width: 100%; aspect-ratio: var(--vp-w, 1440) / var(--vp-h, 900);
+    overflow: hidden; background: #fff;
+  }
+  .dev-vp iframe {
+    position: absolute; top: 0; left: 0;
+    width: calc(var(--vp-w, 1440) * 1px); height: calc(var(--vp-h, 900) * 1px);
+    border: 0; transform-origin: 0 0; transform: scale(var(--frame-scale, 0.25));
+    pointer-events: none; background: #fff;
+  }
+  .dev-card.interactive .dev-vp iframe { pointer-events: auto; }
+  .dev-cover { position: absolute; inset: 0; z-index: 2; }
+  .dev-card.interactive .dev-cover { display: none; }
+  .dev-ph {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 11px 'JetBrains Mono', monospace; color: #666; background: #f5f4f0; z-index: 1;
+  }
+  .dev-vp.loaded .dev-ph { display: none; }
+  .dev-empty {
+    height: 100px; display: flex; align-items: center; justify-content: center;
+    font: 11.5px 'JetBrains Mono', monospace; color: var(--soft); background: var(--code);
+  }
+  .dev-variants { display: flex; flex-wrap: wrap; gap: 5px; padding: 7px 9px; border-top: 1px solid var(--rule); background: var(--paper); }
+  .dev-v {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 5px;
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet);
+    color: var(--soft); text-decoration: none; font: 10.5px 'JetBrains Mono', monospace;
+  }
+  .dev-v img { width: 20px; height: 20px; object-fit: contain; }
+  .dev-foot {
+    margin-top: auto; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; border-top: 1px solid var(--rule); font-size: 11.5px;
+  }
+  .dev-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dev-links a { font-family: 'JetBrains Mono', monospace; text-decoration: none; }
+  .dev-pick {
+    border: 1px solid var(--rule); background: transparent; color: var(--soft);
+    border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer;
+  }
+  .dev-card.marked .dev-pick { background: #c2410c; border-color: #c2410c; color: #fff; }
+  .dev-card.interactive .dev-live { background: var(--mark); border-color: var(--mark); color: #fff; }
+  .dev-toast {
+    position: fixed; right: 16px; bottom: 16px; background: var(--ink); color: var(--paper);
+    padding: 8px 12px; border-radius: var(--corner); font-size: 12.5px; opacity: 0; pointer-events: none;
+  }
+  .dev-toast.show { opacity: 1; }
+  @media (width <= 960px) { .dev-grid { grid-template-columns: repeat(min(var(--cols, 4), 2), minmax(0, 1fr)); } }
+  @media (width <= 640px) { .dev-grid { grid-template-columns: minmax(0, 1fr); } .dev-search { max-width: none; width: 100%; } }
+</style>

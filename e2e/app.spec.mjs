@@ -173,17 +173,27 @@ for (const skin of ["yggdrasil", "gallery", "vinyl"]) {
   });
 }
 
-test("switching exhibitions keeps a selected module linked to its graph", async ({ page }) => {
+test("skin switcher button is hidden while URL ?skin=vinyl keeps module linked to its graph", async ({ page }) => {
   await mountDist(page);
   await page.goto(ORIGIN + "/?skin=yggdrasil", { waitUntil: "networkidle" });
+  await expect(page.locator(".exhibit, [data-skin-btn]")).toHaveCount(0);
+  await page.goto(ORIGIN + "/?skin=vinyl", { waitUntil: "networkidle" });
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "vinyl");
   await page.locator(".connections").press("ArrowRight");
   const selected = await page.locator(".pin strong").innerText();
-  await page.locator(".exhibit").click();
-  await page.locator('[data-skin-btn="vinyl"]').click();
-  await expect(page.locator("html")).toHaveAttribute("data-skin", "vinyl");
   await page.locator(".pin a").click();
   await expect(page.locator(".arch-detail h3")).toContainText(selected);
   await expect(page.locator("html")).toHaveAttribute("data-skin", "vinyl");
+});
+
+test("unlisted /dev renders all 12 groups with noindex and zero console errors", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await mountDist(page);
+  await page.goto(ORIGIN + "/dev/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  await expect(page.locator(".dev-group")).toHaveCount(12);
+  expect(errors).toEqual([]);
 });
 
 test("loads with system brightness and English, then toggles directly", async ({ browser }) => {

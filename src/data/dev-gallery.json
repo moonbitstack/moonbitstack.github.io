@@ -1,0 +1,4320 @@
+[
+  {
+    "key": "base/moonast",
+    "group": "base",
+    "repo": "moonast",
+    "homepage": "https://moonbitstack.github.io/moonast/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonast/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonast/",
+        "is_egg": false
+      },
+      {
+        "label": "play",
+        "url": "https://moonbitstack.github.io/moonast/play.html",
+        "is_egg": false
+      },
+      {
+        "label": "chain",
+        "url": "https://moonbitstack.github.io/moonast/chain.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/mooncli",
+    "group": "base",
+    "repo": "mooncli",
+    "homepage": "https://moonbitstack.github.io/mooncli/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncli/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncli/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/mooncli/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moondate",
+    "group": "base",
+    "repo": "moondate",
+    "homepage": "https://moonbitstack.github.io/moondate/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moondate/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-autumn",
+        "path": "assets/logo-autumn.svg",
+        "url": "https://moonbitstack.github.io/moondate/assets/logo-autumn.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-spring",
+        "path": "assets/logo-spring.svg",
+        "url": "https://moonbitstack.github.io/moondate/assets/logo-spring.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-summer",
+        "path": "assets/logo-summer.svg",
+        "url": "https://moonbitstack.github.io/moondate/assets/logo-summer.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-winter",
+        "path": "assets/logo-winter.svg",
+        "url": "https://moonbitstack.github.io/moondate/assets/logo-winter.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondate/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moondate/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moondi",
+    "group": "base",
+    "repo": "moondi",
+    "homepage": "https://moonbitstack.github.io/moondi/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moondi/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondi/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moondi/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonglob",
+    "group": "base",
+    "repo": "moonglob",
+    "homepage": "https://moonbitstack.github.io/moonglob/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonglob/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonglob/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonglob/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moongraph",
+    "group": "base",
+    "repo": "moongraph",
+    "homepage": "https://moonbitstack.github.io/moongraph/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moongraph/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongraph/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moongraph/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/mooni18n",
+    "group": "base",
+    "repo": "mooni18n",
+    "homepage": "https://moonbitstack.github.io/mooni18n/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooni18n/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooni18n/",
+        "is_egg": false
+      },
+      {
+        "label": "workbench",
+        "url": "https://moonbitstack.github.io/mooni18n/workbench.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonir",
+    "group": "base",
+    "repo": "moonir",
+    "homepage": "https://moonbitstack.github.io/moonir/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonir/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonir/",
+        "is_egg": false
+      },
+      {
+        "label": "workbench",
+        "url": "https://moonbitstack.github.io/moonir/workbench.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonkart",
+    "group": "base",
+    "repo": "moonkart",
+    "homepage": "https://moonbitstack.github.io/moonkart/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonkart/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonkart/",
+        "is_egg": false
+      },
+      {
+        "label": "inside",
+        "url": "https://moonbitstack.github.io/moonkart/inside.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonknob",
+    "group": "base",
+    "repo": "moonknob",
+    "homepage": "https://moonbitstack.github.io/moonknob/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonknob/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonknob/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonllvm",
+    "group": "base",
+    "repo": "moonllvm",
+    "homepage": "https://moonbitstack.github.io/moonllvm/",
+    "has_site": true,
+    "kind": "none",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": null,
+    "main_path": null,
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonllvm/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonllvm/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonlog",
+    "group": "base",
+    "repo": "moonlog",
+    "homepage": "https://moonbitstack.github.io/moonlog/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonlog/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonlog/",
+        "is_egg": false
+      },
+      {
+        "label": "inside",
+        "url": "https://moonbitstack.github.io/moonlog/inside.html",
+        "is_egg": false
+      },
+      {
+        "label": "docs",
+        "url": "https://moonbitstack.github.io/moonlog/docs.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonmodel",
+    "group": "base",
+    "repo": "moonmodel",
+    "homepage": "https://moonbitstack.github.io/moonmodel/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonmodel/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmodel/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonmodel/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonnum",
+    "group": "base",
+    "repo": "moonnum",
+    "homepage": "https://moonbitstack.github.io/moonnum/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonnum/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonnum/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonnum/playground.html",
+        "is_egg": false
+      },
+      {
+        "label": "01-integers",
+        "url": "https://moonbitstack.github.io/moonnum/01-integers.html",
+        "is_egg": false
+      },
+      {
+        "label": "02-floats",
+        "url": "https://moonbitstack.github.io/moonnum/02-floats.html",
+        "is_egg": false
+      },
+      {
+        "label": "03-complex",
+        "url": "https://moonbitstack.github.io/moonnum/03-complex.html",
+        "is_egg": false
+      },
+      {
+        "label": "04-fractions",
+        "url": "https://moonbitstack.github.io/moonnum/04-fractions.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonpgq",
+    "group": "base",
+    "repo": "moonpgq",
+    "homepage": "https://moonbitstack.github.io/moonpgq/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonpgq/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpgq/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonpgq/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonpool",
+    "group": "base",
+    "repo": "moonpool",
+    "homepage": "https://moonbitstack.github.io/moonpool/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonpool/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpool/",
+        "is_egg": false
+      },
+      {
+        "label": "sim",
+        "url": "https://moonbitstack.github.io/moonpool/sim.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonpsec",
+    "group": "base",
+    "repo": "moonpsec",
+    "homepage": "https://moonbitstack.github.io/moonpsec/",
+    "has_site": true,
+    "kind": "favicon",
+    "path_std": false,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonpsec/assets/favicon.svg",
+    "main_path": "assets/favicon.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpsec/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonpsec/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonpug",
+    "group": "base",
+    "repo": "moonpug",
+    "homepage": "https://moonbitstack.github.io/moonpug/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonpug/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpug/",
+        "is_egg": false
+      },
+      {
+        "label": "builtins",
+        "url": "https://moonbitstack.github.io/moonpug/builtins.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonreg",
+    "group": "base",
+    "repo": "moonreg",
+    "homepage": "https://moonbitstack.github.io/moonreg/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonreg/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-b1",
+        "path": "assets/logo-b1.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-b1.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-b2",
+        "path": "assets/logo-b2.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-b2.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-c1",
+        "path": "assets/logo-c1.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-c1.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-c3",
+        "path": "assets/logo-c3.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-c3.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-d1",
+        "path": "assets/logo-d1.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-d1.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-d2",
+        "path": "assets/logo-d2.svg",
+        "url": "https://moonbitstack.github.io/moonreg/assets/logo-d2.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?logo=b1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=b1"
+      },
+      {
+        "label": "?logo=c1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=c1"
+      },
+      {
+        "label": "?logo=d1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=d1"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonreg/",
+        "is_egg": false
+      },
+      {
+        "label": "?logo=b1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=b1",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=c1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=c1",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=d1",
+        "url": "https://moonbitstack.github.io/moonreg/?logo=d1",
+        "is_egg": true
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonreg/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonregex",
+    "group": "base",
+    "repo": "moonregex",
+    "homepage": "https://moonbitstack.github.io/moonregex/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonregex/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonregex/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonregex/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonschema",
+    "group": "base",
+    "repo": "moonschema",
+    "homepage": "https://moonbitstack.github.io/moonschema/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonschema/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonschema/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonschema/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonstl",
+    "group": "base",
+    "repo": "moonstl",
+    "homepage": "https://moonbitstack.github.io/moonstl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonstl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonstl/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonsver",
+    "group": "base",
+    "repo": "moonsver",
+    "homepage": "https://moonbitstack.github.io/moonsver/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonsver/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsver/",
+        "is_egg": false
+      },
+      {
+        "label": "play",
+        "url": "https://moonbitstack.github.io/moonsver/play.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonsync",
+    "group": "base",
+    "repo": "moonsync",
+    "homepage": "https://moonbitstack.github.io/moonsync/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonsync/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-c",
+        "path": "assets/logo-c.svg",
+        "url": "https://moonbitstack.github.io/moonsync/assets/logo-c.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsync/",
+        "is_egg": false
+      },
+      {
+        "label": "playback",
+        "url": "https://moonbitstack.github.io/moonsync/playback.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moontest",
+    "group": "base",
+    "repo": "moontest",
+    "homepage": "https://moonbitstack.github.io/moontest/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moontest/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontest/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moontest/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonucd",
+    "group": "base",
+    "repo": "moonucd",
+    "homepage": "https://moonbitstack.github.io/moonucd/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonucd/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonucd/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonucd/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonuuid",
+    "group": "base",
+    "repo": "moonuuid",
+    "homepage": "https://moonbitstack.github.io/moonuuid/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonuuid/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonuuid/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonuuid/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "base/moonward",
+    "group": "base",
+    "repo": "moonward",
+    "homepage": "https://moonbitstack.github.io/moonward/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonward/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonward/",
+        "is_egg": false
+      },
+      {
+        "label": "bay",
+        "url": "https://moonbitstack.github.io/moonward/bay.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonbase",
+    "group": "codec",
+    "repo": "moonbase",
+    "homepage": "https://moonbitstack.github.io/moonbase/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonbase/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonbase/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonbase/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonconf",
+    "group": "codec",
+    "repo": "moonconf",
+    "homepage": "https://moonbitstack.github.io/moonconf/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonconf/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonconf/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonconf/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/mooncsv",
+    "group": "codec",
+    "repo": "mooncsv",
+    "homepage": "https://moonbitstack.github.io/mooncsv/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/mooncsv/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncsv/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/mooncsv/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonfory",
+    "group": "codec",
+    "repo": "moonfory",
+    "homepage": "https://moonbitstack.github.io/moonfory/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonfory/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonfory/",
+        "is_egg": false
+      },
+      {
+        "label": "docs",
+        "url": "https://moonbitstack.github.io/moonfory/docs.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moonfory/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonjson",
+    "group": "codec",
+    "repo": "moonjson",
+    "homepage": "https://moonbitstack.github.io/moonjson/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonjson/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonjson/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonjson/showcase.html",
+        "is_egg": false
+      },
+      {
+        "label": "docs",
+        "url": "https://moonbitstack.github.io/moonjson/docs.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moonjson/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonmd",
+    "group": "codec",
+    "repo": "moonmd",
+    "homepage": "https://moonbitstack.github.io/moonmd/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmd/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmd/",
+        "is_egg": false
+      },
+      {
+        "label": "anatomy",
+        "url": "https://moonbitstack.github.io/moonmd/anatomy.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonproto",
+    "group": "codec",
+    "repo": "moonproto",
+    "homepage": "https://moonbitstack.github.io/moonproto/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonproto/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonproto/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonproto/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonsft",
+    "group": "codec",
+    "repo": "moonsft",
+    "homepage": "https://moonbitstack.github.io/moonsft/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonsft/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsft/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonsft/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moontoml",
+    "group": "codec",
+    "repo": "moontoml",
+    "homepage": "https://moonbitstack.github.io/moontoml/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moontoml/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontoml/",
+        "is_egg": false
+      },
+      {
+        "label": "specimens",
+        "url": "https://moonbitstack.github.io/moontoml/specimens.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonvar",
+    "group": "codec",
+    "repo": "moonvar",
+    "homepage": "https://moonbitstack.github.io/moonvar/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonvar/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonvar/",
+        "is_egg": false
+      },
+      {
+        "label": "bits",
+        "url": "https://moonbitstack.github.io/moonvar/bits.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonxml",
+    "group": "codec",
+    "repo": "moonxml",
+    "homepage": "https://moonbitstack.github.io/moonxml/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonxml/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonxml/",
+        "is_egg": false
+      },
+      {
+        "label": "inside",
+        "url": "https://moonbitstack.github.io/moonxml/inside.html",
+        "is_egg": false
+      },
+      {
+        "label": "selectors",
+        "url": "https://moonbitstack.github.io/moonxml/selectors.html",
+        "is_egg": false
+      },
+      {
+        "label": "start",
+        "url": "https://moonbitstack.github.io/moonxml/start.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonyaml",
+    "group": "codec",
+    "repo": "moonyaml",
+    "homepage": "https://moonbitstack.github.io/moonyaml/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonyaml/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonyaml/",
+        "is_egg": false
+      },
+      {
+        "label": "docs",
+        "url": "https://moonbitstack.github.io/moonyaml/docs.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moonyaml/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "codec/moonzip",
+    "group": "codec",
+    "repo": "moonzip",
+    "homepage": "https://moonbitstack.github.io/moonzip/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonzip/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonzip/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "crypto/mooncred",
+    "group": "crypto",
+    "repo": "mooncred",
+    "homepage": "https://moonbitstack.github.io/mooncred/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncred/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncred/",
+        "is_egg": false
+      },
+      {
+        "label": "try",
+        "url": "https://moonbitstack.github.io/mooncred/try.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "crypto/mooncrypt",
+    "group": "crypto",
+    "repo": "mooncrypt",
+    "homepage": "https://moonbitstack.github.io/mooncrypt/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncrypt/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncrypt/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/mooncrypt/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "crypto/moonrand",
+    "group": "crypto",
+    "repo": "moonrand",
+    "homepage": "https://moonbitstack.github.io/moonrand/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonrand/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrand/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "crypto/moonseal",
+    "group": "crypto",
+    "repo": "moonseal",
+    "homepage": "https://moonbitstack.github.io/moonseal/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonseal/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonseal/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "crypto/moonseed",
+    "group": "crypto",
+    "repo": "moonseed",
+    "homepage": "https://moonbitstack.github.io/moonseed/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonseed/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonseed/",
+        "is_egg": false
+      },
+      {
+        "label": "sampling",
+        "url": "https://moonbitstack.github.io/moonseed/sampling.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonbt",
+    "group": "net",
+    "repo": "moonbt",
+    "homepage": "https://moonbitstack.github.io/moonbt/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonbt/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-stamp",
+        "path": "assets/logo-stamp.svg",
+        "url": "https://moonbitstack.github.io/moonbt/assets/logo-stamp.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "clock.html",
+        "url": "https://moonbitstack.github.io/moonbt/clock.html"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonbt/",
+        "is_egg": false
+      },
+      {
+        "label": "clock.html",
+        "url": "https://moonbitstack.github.io/moonbt/clock.html",
+        "is_egg": true
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonbt/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moondns",
+    "group": "net",
+    "repo": "moondns",
+    "homepage": "https://moonbitstack.github.io/moondns/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moondns/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondns/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moondns/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonfetch",
+    "group": "net",
+    "repo": "moonfetch",
+    "homepage": "https://moonbitstack.github.io/moonfetch/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonfetch/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonfetch/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonfetch/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonhttp",
+    "group": "net",
+    "repo": "moonhttp",
+    "homepage": "https://moonbitstack.github.io/moonhttp/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonhttp/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonhttp/",
+        "is_egg": false
+      },
+      {
+        "label": "protocols",
+        "url": "https://moonbitstack.github.io/moonhttp/protocols.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonip",
+    "group": "net",
+    "repo": "moonip",
+    "homepage": "https://moonbitstack.github.io/moonip/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonip/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonip/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonip/showcase.html",
+        "is_egg": false
+      },
+      {
+        "label": "explorer",
+        "url": "https://moonbitstack.github.io/moonip/explorer.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonjrpc",
+    "group": "net",
+    "repo": "moonjrpc",
+    "homepage": "https://moonbitstack.github.io/moonjrpc/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonjrpc/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonjrpc/",
+        "is_egg": false
+      },
+      {
+        "label": "play",
+        "url": "https://moonbitstack.github.io/moonjrpc/play.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonmail",
+    "group": "net",
+    "repo": "moonmail",
+    "homepage": "https://moonbitstack.github.io/moonmail/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonmail/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmail/",
+        "is_egg": false
+      },
+      {
+        "label": "desk",
+        "url": "https://moonbitstack.github.io/moonmail/desk.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonmedia",
+    "group": "net",
+    "repo": "moonmedia",
+    "homepage": "https://moonbitstack.github.io/moonmedia/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmedia/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmedia/",
+        "is_egg": false
+      },
+      {
+        "label": "anatomy",
+        "url": "https://moonbitstack.github.io/moonmedia/anatomy.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonmime",
+    "group": "net",
+    "repo": "moonmime",
+    "homepage": "https://moonbitstack.github.io/moonmime/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmime/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmime/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonmime/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonnet",
+    "group": "net",
+    "repo": "moonnet",
+    "homepage": "https://moonbitstack.github.io/moonnet/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonnet/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonnet/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonnet/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonp2p",
+    "group": "net",
+    "repo": "moonp2p",
+    "homepage": "https://moonbitstack.github.io/moonp2p/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonp2p/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonp2p/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonp2p/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonquic",
+    "group": "net",
+    "repo": "moonquic",
+    "homepage": "https://moonbitstack.github.io/moonquic/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonquic/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonquic/",
+        "is_egg": false
+      },
+      {
+        "label": "capture",
+        "url": "https://moonbitstack.github.io/moonquic/capture.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonrtc",
+    "group": "net",
+    "repo": "moonrtc",
+    "homepage": "https://moonbitstack.github.io/moonrtc/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonrtc/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrtc/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonrtc/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moontls",
+    "group": "net",
+    "repo": "moontls",
+    "homepage": "https://moonbitstack.github.io/moontls/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moontls/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontls/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moontls/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "net/moonurl",
+    "group": "net",
+    "repo": "moonurl",
+    "homepage": "https://moonbitstack.github.io/moonurl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonurl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonurl/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "cluster/mooncrdt",
+    "group": "cluster",
+    "repo": "mooncrdt",
+    "homepage": "https://moonbitstack.github.io/mooncrdt/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncrdt/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncrdt/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/mooncrdt/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "cluster/moonraft",
+    "group": "cluster",
+    "repo": "moonraft",
+    "homepage": "https://moonbitstack.github.io/moonraft/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonraft/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonraft/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonraft/demo.html",
+        "is_egg": false
+      },
+      {
+        "label": "design",
+        "url": "https://moonbitstack.github.io/moonraft/design.html",
+        "is_egg": false
+      },
+      {
+        "label": "ledger",
+        "url": "https://moonbitstack.github.io/moonraft/ledger.html",
+        "is_egg": false
+      },
+      {
+        "label": "porting",
+        "url": "https://moonbitstack.github.io/moonraft/porting.html",
+        "is_egg": false
+      },
+      {
+        "label": "quickstart",
+        "url": "https://moonbitstack.github.io/moonraft/quickstart.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "cluster/moonsd",
+    "group": "cluster",
+    "repo": "moonsd",
+    "homepage": "https://moonbitstack.github.io/moonsd/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonsd/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsd/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonsd/demo.html",
+        "is_egg": false
+      },
+      {
+        "label": "consul",
+        "url": "https://moonbitstack.github.io/moonsd/consul.html",
+        "is_egg": false
+      },
+      {
+        "label": "etcd",
+        "url": "https://moonbitstack.github.io/moonsd/etcd.html",
+        "is_egg": false
+      },
+      {
+        "label": "redis",
+        "url": "https://moonbitstack.github.io/moonsd/redis.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonapi",
+    "group": "backend",
+    "repo": "moonapi",
+    "homepage": "https://moonbitstack.github.io/moonapi/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonapi/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonapi/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonapi/showcase.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moonapi/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonasgi",
+    "group": "backend",
+    "repo": "moonasgi",
+    "homepage": "https://moonbitstack.github.io/moonasgi/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonasgi/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "mark",
+        "path": "assets/mark.svg",
+        "url": "https://moonbitstack.github.io/moonasgi/assets/mark.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonasgi/",
+        "is_egg": false
+      },
+      {
+        "label": "events",
+        "url": "https://moonbitstack.github.io/moonasgi/events.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/mooncat",
+    "group": "backend",
+    "repo": "mooncat",
+    "homepage": "https://moonbitstack.github.io/mooncat/",
+    "has_site": true,
+    "kind": "png",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncat/assets/logo/mark-light.png",
+    "main_path": "assets/logo/mark-light.png",
+    "variants": [
+      {
+        "label": "egg-dark",
+        "path": "assets/logo/egg-dark.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/egg-dark.png",
+        "is_egg": true
+      },
+      {
+        "label": "egg-light",
+        "path": "assets/logo/egg-light.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/egg-light.png",
+        "is_egg": true
+      },
+      {
+        "label": "en-dark",
+        "path": "assets/logo/en-dark.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/en-dark.png",
+        "is_egg": false
+      },
+      {
+        "label": "en-light",
+        "path": "assets/logo/en-light.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/en-light.png",
+        "is_egg": false
+      },
+      {
+        "label": "mark-dark",
+        "path": "assets/logo/mark-dark.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/mark-dark.png",
+        "is_egg": false
+      },
+      {
+        "label": "zh-dark",
+        "path": "assets/logo/zh-dark.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/zh-dark.png",
+        "is_egg": false
+      },
+      {
+        "label": "zh-light",
+        "path": "assets/logo/zh-light.png",
+        "url": "https://moonbitstack.github.io/mooncat/assets/logo/zh-light.png",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncat/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/mooncat/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonctl",
+    "group": "backend",
+    "repo": "moonctl",
+    "homepage": "https://moonbitstack.github.io/moonctl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonctl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonctl/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonctl/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moondb",
+    "group": "backend",
+    "repo": "moondb",
+    "homepage": "https://moonbitstack.github.io/moondb/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moondb/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondb/",
+        "is_egg": false
+      },
+      {
+        "label": "chdb",
+        "url": "https://moonbitstack.github.io/moondb/chdb.html",
+        "is_egg": false
+      },
+      {
+        "label": "mysql",
+        "url": "https://moonbitstack.github.io/moondb/mysql.html",
+        "is_egg": false
+      },
+      {
+        "label": "postgres",
+        "url": "https://moonbitstack.github.io/moondb/postgres.html",
+        "is_egg": false
+      },
+      {
+        "label": "sqlite",
+        "url": "https://moonbitstack.github.io/moondb/sqlite.html",
+        "is_egg": false
+      },
+      {
+        "label": "sqls",
+        "url": "https://moonbitstack.github.io/moondb/sqls.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moongql",
+    "group": "backend",
+    "repo": "moongql",
+    "homepage": "https://moonbitstack.github.io/moongql/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moongql/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-alt",
+        "path": "assets/logo-alt.svg",
+        "url": "https://moonbitstack.github.io/moongql/assets/logo-alt.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-day",
+        "path": "assets/logo-day.svg",
+        "url": "https://moonbitstack.github.io/moongql/assets/logo-day.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongql/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moongql/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonmcp",
+    "group": "backend",
+    "repo": "moonmcp",
+    "homepage": "https://moonbitstack.github.io/moonmcp/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmcp/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmcp/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonmcp/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonorm",
+    "group": "backend",
+    "repo": "moonorm",
+    "homepage": "https://moonbitstack.github.io/moonorm/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonorm/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonorm/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonorm/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonp8s",
+    "group": "backend",
+    "repo": "moonp8s",
+    "homepage": "https://moonbitstack.github.io/moonp8s/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonp8s/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonp8s/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonp8s/showcase.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moonp8s/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonrpc",
+    "group": "backend",
+    "repo": "moonrpc",
+    "homepage": "https://moonbitstack.github.io/moonrpc/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonrpc/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrpc/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonrpc/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moontask",
+    "group": "backend",
+    "repo": "moontask",
+    "homepage": "https://moonbitstack.github.io/moontask/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moontask/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontask/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moontask/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moontel",
+    "group": "backend",
+    "repo": "moontel",
+    "homepage": "https://moonbitstack.github.io/moontel/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moontel/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontel/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moontel/showcase.html",
+        "is_egg": false
+      },
+      {
+        "label": "examples",
+        "url": "https://moonbitstack.github.io/moontel/examples.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "backend/moonzero",
+    "group": "backend",
+    "repo": "moonzero",
+    "homepage": "https://moonbitstack.github.io/moonzero/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonzero/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonzero/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moonzero/lab.html",
+        "is_egg": false
+      },
+      {
+        "label": "reference",
+        "url": "https://moonbitstack.github.io/moonzero/reference.html",
+        "is_egg": false
+      },
+      {
+        "label": "skill",
+        "url": "https://moonbitstack.github.io/moonzero/skill.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moon3d",
+    "group": "gfx",
+    "repo": "moon3d",
+    "homepage": "https://moonbitstack.github.io/moon3d/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moon3d/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moon3d/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moon3d/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonfont",
+    "group": "gfx",
+    "repo": "moonfont",
+    "homepage": "https://moonbitstack.github.io/moonfont/",
+    "has_site": true,
+    "kind": "favicon",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonfont/favicon.svg",
+    "main_path": "favicon.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonfont/",
+        "is_egg": false
+      },
+      {
+        "label": "difftest",
+        "url": "https://moonbitstack.github.io/moonfont/difftest.html",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonfont/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moongfx",
+    "group": "gfx",
+    "repo": "moongfx",
+    "homepage": "https://moonbitstack.github.io/moongfx/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moongfx/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongfx/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonimage",
+    "group": "gfx",
+    "repo": "moonimage",
+    "homepage": "https://moonbitstack.github.io/moonimage/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonimage/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonimage/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonimage/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonmath",
+    "group": "gfx",
+    "repo": "moonmath",
+    "homepage": "https://moonbitstack.github.io/moonmath/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmath/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmath/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonmath/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonnaga",
+    "group": "gfx",
+    "repo": "moonnaga",
+    "homepage": "https://moonbitstack.github.io/moonnaga/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonnaga/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonnaga/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonrgba",
+    "group": "gfx",
+    "repo": "moonrgba",
+    "homepage": "https://moonbitstack.github.io/moonrgba/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonrgba/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrgba/",
+        "is_egg": false
+      },
+      {
+        "label": "gamut",
+        "url": "https://moonbitstack.github.io/moonrgba/gamut.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "gfx/moonwgpu",
+    "group": "gfx",
+    "repo": "moonwgpu",
+    "homepage": "https://moonbitstack.github.io/moonwgpu/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonwgpu/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-chiselled",
+        "path": "assets/logo-chiselled.svg",
+        "url": "https://moonbitstack.github.io/moonwgpu/assets/logo-chiselled.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonwgpu/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonapp",
+    "group": "ui",
+    "repo": "moonapp",
+    "homepage": "https://moonbitstack.github.io/moonapp/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonapp/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonapp/",
+        "is_egg": false
+      },
+      {
+        "label": "docs",
+        "url": "https://moonbitstack.github.io/moonapp/docs.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moondash",
+    "group": "ui",
+    "repo": "moondash",
+    "homepage": "https://moonbitstack.github.io/moondash/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moondash/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-annual-night",
+        "path": "assets/logo-annual-night.svg",
+        "url": "https://moonbitstack.github.io/moondash/assets/logo-annual-night.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-annual",
+        "path": "assets/logo-annual.svg",
+        "url": "https://moonbitstack.github.io/moondash/assets/logo-annual.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-board-night",
+        "path": "assets/logo-board-night.svg",
+        "url": "https://moonbitstack.github.io/moondash/assets/logo-board-night.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-board",
+        "path": "assets/logo-board.svg",
+        "url": "https://moonbitstack.github.io/moondash/assets/logo-board.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-night",
+        "path": "assets/logo-night.svg",
+        "url": "https://moonbitstack.github.io/moondash/assets/logo-night.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "board-briefing",
+        "url": "https://moonbitstack.github.io/moondash/board-briefing.html"
+      },
+      {
+        "label": "annual-edition",
+        "url": "https://moonbitstack.github.io/moondash/annual-edition.html"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondash/",
+        "is_egg": false
+      },
+      {
+        "label": "board-briefing",
+        "url": "https://moonbitstack.github.io/moondash/board-briefing.html",
+        "is_egg": true
+      },
+      {
+        "label": "annual-edition",
+        "url": "https://moonbitstack.github.io/moondash/annual-edition.html",
+        "is_egg": true
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moondash/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonegui",
+    "group": "ui",
+    "repo": "moonegui",
+    "homepage": "https://moonbitstack.github.io/moonegui/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonegui/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonegui/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonegui/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonetui",
+    "group": "ui",
+    "repo": "moonetui",
+    "homepage": "https://moonbitstack.github.io/moonetui/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonetui/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonetui/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonpane",
+    "group": "ui",
+    "repo": "moonpane",
+    "homepage": "https://moonbitstack.github.io/moonpane/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonpane/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpane/",
+        "is_egg": false
+      },
+      {
+        "label": "vitrine-frame",
+        "url": "https://moonbitstack.github.io/moonpane/vitrine-frame.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonsurf",
+    "group": "ui",
+    "repo": "moonsurf",
+    "homepage": "https://moonbitstack.github.io/moonsurf/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonsurf/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsurf/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ui/moonvite",
+    "group": "ui",
+    "repo": "moonvite",
+    "homepage": "https://moonbitstack.github.io/moonvite/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonvite/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonvite/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonvite/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonaudio",
+    "group": "game",
+    "repo": "moonaudio",
+    "homepage": "https://moonbitstack.github.io/moonaudio/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonaudio/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-day",
+        "path": "assets/logo-day.svg",
+        "url": "https://moonbitstack.github.io/moonaudio/assets/logo-day.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "daw.html",
+        "url": "https://moonbitstack.github.io/moonaudio/daw.html"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonaudio/",
+        "is_egg": false
+      },
+      {
+        "label": "daw.html",
+        "url": "https://moonbitstack.github.io/moonaudio/daw.html",
+        "is_egg": true
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonaudio/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonecs",
+    "group": "game",
+    "repo": "moonecs",
+    "homepage": "https://moonbitstack.github.io/moonecs/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonecs/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonecs/",
+        "is_egg": false
+      },
+      {
+        "label": "bench",
+        "url": "https://moonbitstack.github.io/moonecs/bench.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moongame",
+    "group": "game",
+    "repo": "moongame",
+    "homepage": "https://moonbitstack.github.io/moongame/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moongame/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "rabbit",
+        "path": "assets/rabbit.svg",
+        "url": "https://moonbitstack.github.io/moongame/assets/rabbit.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongame/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moongame/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moongltf",
+    "group": "game",
+    "repo": "moongltf",
+    "homepage": "https://moonbitstack.github.io/moongltf/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moongltf/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-a2-dark",
+        "path": "assets/logo-a2-dark.svg",
+        "url": "https://moonbitstack.github.io/moongltf/assets/logo-a2-dark.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-a2",
+        "path": "assets/logo-a2.svg",
+        "url": "https://moonbitstack.github.io/moongltf/assets/logo-a2.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-c0-dark",
+        "path": "assets/logo-c0-dark.svg",
+        "url": "https://moonbitstack.github.io/moongltf/assets/logo-c0-dark.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-c0",
+        "path": "assets/logo-c0.svg",
+        "url": "https://moonbitstack.github.io/moongltf/assets/logo-c0.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-dark",
+        "path": "assets/logo-dark.svg",
+        "url": "https://moonbitstack.github.io/moongltf/assets/logo-dark.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?mark=a2",
+        "url": "https://moonbitstack.github.io/moongltf/?mark=a2"
+      },
+      {
+        "label": "?mark=c0",
+        "url": "https://moonbitstack.github.io/moongltf/?mark=c0"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongltf/",
+        "is_egg": false
+      },
+      {
+        "label": "?mark=a2",
+        "url": "https://moonbitstack.github.io/moongltf/?mark=a2",
+        "is_egg": true
+      },
+      {
+        "label": "?mark=c0",
+        "url": "https://moonbitstack.github.io/moongltf/?mark=c0",
+        "is_egg": true
+      },
+      {
+        "label": "inspector",
+        "url": "https://moonbitstack.github.io/moongltf/inspector.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonmind",
+    "group": "game",
+    "repo": "moonmind",
+    "homepage": "https://moonbitstack.github.io/moonmind/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmind/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmind/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonmind/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonpath",
+    "group": "game",
+    "repo": "moonpath",
+    "homepage": "https://moonbitstack.github.io/moonpath/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonpath/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonpath/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonpath/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonphys",
+    "group": "game",
+    "repo": "moonphys",
+    "homepage": "https://moonbitstack.github.io/moonphys/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonphys/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonphys/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonphys/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonroll",
+    "group": "game",
+    "repo": "moonroll",
+    "homepage": "https://moonbitstack.github.io/moonroll/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonroll/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-light",
+        "path": "assets/logo-light.svg",
+        "url": "https://moonbitstack.github.io/moonroll/assets/logo-light.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?egg=1",
+        "url": "https://moonbitstack.github.io/moonroll/?egg=1"
+      },
+      {
+        "label": "escapement",
+        "url": "https://moonbitstack.github.io/moonroll/escapement.html"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonroll/",
+        "is_egg": false
+      },
+      {
+        "label": "?egg=1",
+        "url": "https://moonbitstack.github.io/moonroll/?egg=1",
+        "is_egg": true
+      },
+      {
+        "label": "escapement",
+        "url": "https://moonbitstack.github.io/moonroll/escapement.html",
+        "is_egg": true
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonroll/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "game/moonskel",
+    "group": "game",
+    "repo": "moonskel",
+    "homepage": "https://moonbitstack.github.io/moonskel/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonskel/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-chain",
+        "path": "assets/logo-chain.svg",
+        "url": "https://moonbitstack.github.io/moonskel/assets/logo-chain.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?mark=chain",
+        "url": "https://moonbitstack.github.io/moonskel/?mark=chain"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonskel/",
+        "is_egg": false
+      },
+      {
+        "label": "?mark=chain",
+        "url": "https://moonbitstack.github.io/moonskel/?mark=chain",
+        "is_egg": true
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonskel/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/mooncv",
+    "group": "sci",
+    "repo": "mooncv",
+    "homepage": "https://moonbitstack.github.io/mooncv/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooncv/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-light",
+        "path": "assets/logo-light.svg",
+        "url": "https://moonbitstack.github.io/mooncv/assets/logo-light.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooncv/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/mooncv/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moondask",
+    "group": "sci",
+    "repo": "moondask",
+    "homepage": "https://moonbitstack.github.io/moondask/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moondask/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondask/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moondask/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moondata",
+    "group": "sci",
+    "repo": "moondata",
+    "homepage": "https://moonbitstack.github.io/moondata/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moondata/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-dark",
+        "path": "assets/logo-dark.svg",
+        "url": "https://moonbitstack.github.io/moondata/assets/logo-dark.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-light",
+        "path": "assets/logo-light.svg",
+        "url": "https://moonbitstack.github.io/moondata/assets/logo-light.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-matrix-dark",
+        "path": "assets/logo-matrix-dark.svg",
+        "url": "https://moonbitstack.github.io/moondata/assets/logo-matrix-dark.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-matrix-light",
+        "path": "assets/logo-matrix-light.svg",
+        "url": "https://moonbitstack.github.io/moondata/assets/logo-matrix-light.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-matrix",
+        "path": "assets/logo-matrix.svg",
+        "url": "https://moonbitstack.github.io/moondata/assets/logo-matrix.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?logo=matrix",
+        "url": "https://moonbitstack.github.io/moondata/?logo=matrix"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondata/",
+        "is_egg": false
+      },
+      {
+        "label": "?logo=matrix",
+        "url": "https://moonbitstack.github.io/moondata/?logo=matrix",
+        "is_egg": true
+      }
+    ]
+  },
+  {
+    "key": "sci/moondsp",
+    "group": "sci",
+    "repo": "moondsp",
+    "homepage": "https://moonbitstack.github.io/moondsp/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moondsp/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-alt",
+        "path": "assets/logo-alt.svg",
+        "url": "https://moonbitstack.github.io/moondsp/assets/logo-alt.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?logo=scope",
+        "url": "https://moonbitstack.github.io/moondsp/?logo=scope"
+      },
+      {
+        "label": "?logo=wave",
+        "url": "https://moonbitstack.github.io/moondsp/?logo=wave"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondsp/",
+        "is_egg": false
+      },
+      {
+        "label": "?logo=scope",
+        "url": "https://moonbitstack.github.io/moondsp/?logo=scope",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=wave",
+        "url": "https://moonbitstack.github.io/moondsp/?logo=wave",
+        "is_egg": true
+      },
+      {
+        "label": "analyzer",
+        "url": "https://moonbitstack.github.io/moondsp/analyzer.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonfly",
+    "group": "sci",
+    "repo": "moonfly",
+    "homepage": "https://moonbitstack.github.io/moonfly/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonfly/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-crosswind",
+        "path": "assets/logo-crosswind.svg",
+        "url": "https://moonbitstack.github.io/moonfly/assets/logo-crosswind.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-swift",
+        "path": "assets/logo-swift.svg",
+        "url": "https://moonbitstack.github.io/moonfly/assets/logo-swift.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonfly/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moonfly/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonmcl",
+    "group": "sci",
+    "repo": "moonmcl",
+    "homepage": "https://moonbitstack.github.io/moonmcl/",
+    "has_site": true,
+    "kind": "favicon",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmcl/favicon.svg",
+    "main_path": "favicon.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmcl/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moonmcl/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonopt",
+    "group": "sci",
+    "repo": "moonopt",
+    "homepage": "https://moonbitstack.github.io/moonopt/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonopt/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-dark",
+        "path": "assets/logo-dark.svg",
+        "url": "https://moonbitstack.github.io/moonopt/assets/logo-dark.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonopt/",
+        "is_egg": false
+      },
+      {
+        "label": "workbench",
+        "url": "https://moonbitstack.github.io/moonopt/workbench.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonplot",
+    "group": "sci",
+    "repo": "moonplot",
+    "homepage": "https://moonbitstack.github.io/moonplot/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonplot/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonplot/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonsmt",
+    "group": "sci",
+    "repo": "moonsmt",
+    "homepage": "https://moonbitstack.github.io/moonsmt/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonsmt/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsmt/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonsmt/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonstat",
+    "group": "sci",
+    "repo": "moonstat",
+    "homepage": "https://moonbitstack.github.io/moonstat/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonstat/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonstat/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moonstat/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonsym",
+    "group": "sci",
+    "repo": "moonsym",
+    "homepage": "https://moonbitstack.github.io/moonsym/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonsym/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonsym/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonsym/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moontile",
+    "group": "sci",
+    "repo": "moontile",
+    "homepage": "https://moonbitstack.github.io/moontile/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moontile/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontile/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moontile/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "sci/moonvec",
+    "group": "sci",
+    "repo": "moonvec",
+    "homepage": "https://moonbitstack.github.io/moonvec/",
+    "has_site": true,
+    "kind": "favicon",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonvec/favicon.svg",
+    "main_path": "favicon.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonvec/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonvec/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moona2a",
+    "group": "ai",
+    "repo": "moona2a",
+    "homepage": "https://moonbitstack.github.io/moona2a/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moona2a/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moona2a/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moona2a/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonacp",
+    "group": "ai",
+    "repo": "moonacp",
+    "homepage": "https://moonbitstack.github.io/moonacp/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonacp/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonacp/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonacp/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moondl",
+    "group": "ai",
+    "repo": "moondl",
+    "homepage": "https://moonbitstack.github.io/moondl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moondl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moondl/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/moondl/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/mooneval",
+    "group": "ai",
+    "repo": "mooneval",
+    "homepage": "https://moonbitstack.github.io/mooneval/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooneval/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooneval/",
+        "is_egg": false
+      },
+      {
+        "label": "bench",
+        "url": "https://moonbitstack.github.io/mooneval/bench.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonft",
+    "group": "ai",
+    "repo": "moonft",
+    "homepage": "https://moonbitstack.github.io/moonft/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonft/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonft/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonggml",
+    "group": "ai",
+    "repo": "moonggml",
+    "homepage": "https://moonbitstack.github.io/moonggml/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonggml/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonggml/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moongguf",
+    "group": "ai",
+    "repo": "moongguf",
+    "homepage": "https://moonbitstack.github.io/moongguf/",
+    "has_site": true,
+    "kind": "favicon",
+    "path_std": false,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moongguf/assets/favicon.svg",
+    "main_path": "assets/favicon.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongguf/",
+        "is_egg": false
+      },
+      {
+        "label": "anatomy",
+        "url": "https://moonbitstack.github.io/moongguf/anatomy.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moongl",
+    "group": "ai",
+    "repo": "moongl",
+    "homepage": "https://moonbitstack.github.io/moongl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moongl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-light",
+        "path": "assets/logo-light.svg",
+        "url": "https://moonbitstack.github.io/moongl/assets/logo-light.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moongl/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moongl/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/mooninfer",
+    "group": "ai",
+    "repo": "mooninfer",
+    "homepage": "https://moonbitstack.github.io/mooninfer/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/mooninfer/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/mooninfer/",
+        "is_egg": false
+      },
+      {
+        "label": "showcase",
+        "url": "https://moonbitstack.github.io/mooninfer/showcase.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonjax",
+    "group": "ai",
+    "repo": "moonjax",
+    "homepage": "https://moonbitstack.github.io/moonjax/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonjax/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-egg-ink",
+        "path": "assets/logo-egg-ink.svg",
+        "url": "https://moonbitstack.github.io/moonjax/assets/logo-egg-ink.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-egg-slab",
+        "path": "assets/logo-egg-slab.svg",
+        "url": "https://moonbitstack.github.io/moonjax/assets/logo-egg-slab.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonjax/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moonjax/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonkoog",
+    "group": "ai",
+    "repo": "moonkoog",
+    "homepage": "https://moonbitstack.github.io/moonkoog/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonkoog/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonkoog/",
+        "is_egg": false
+      },
+      {
+        "label": "tour",
+        "url": "https://moonbitstack.github.io/moonkoog/tour.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonlens",
+    "group": "ai",
+    "repo": "moonlens",
+    "homepage": "https://moonbitstack.github.io/moonlens/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonlens/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-b",
+        "path": "assets/logo-b.svg",
+        "url": "https://moonbitstack.github.io/moonlens/assets/logo-b.svg",
+        "is_egg": false
+      },
+      {
+        "label": "logo-c",
+        "path": "assets/logo-c.svg",
+        "url": "https://moonbitstack.github.io/moonlens/assets/logo-c.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "?logo=a",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=a"
+      },
+      {
+        "label": "?logo=b",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=b"
+      },
+      {
+        "label": "?logo=c",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=c"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonlens/",
+        "is_egg": false
+      },
+      {
+        "label": "?logo=a",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=a",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=b",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=b",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=c",
+        "url": "https://moonbitstack.github.io/moonlens/?logo=c",
+        "is_egg": true
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonlens/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonml",
+    "group": "ai",
+    "repo": "moonml",
+    "homepage": "https://moonbitstack.github.io/moonml/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonml/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-boundary",
+        "path": "assets/logo-boundary.svg",
+        "url": "https://moonbitstack.github.io/moonml/assets/logo-boundary.svg",
+        "is_egg": true
+      },
+      {
+        "label": "logo-graph",
+        "path": "assets/logo-graph.svg",
+        "url": "https://moonbitstack.github.io/moonml/assets/logo-graph.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonml/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonml/playground.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonmuse",
+    "group": "ai",
+    "repo": "moonmuse",
+    "homepage": "https://moonbitstack.github.io/moonmuse/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonmuse/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [
+      {
+        "label": "?alt=sse",
+        "url": "https://moonbitstack.github.io/moonmuse/?alt=sse"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonmuse/",
+        "is_egg": false
+      },
+      {
+        "label": "?alt=sse",
+        "url": "https://moonbitstack.github.io/moonmuse/?alt=sse",
+        "is_egg": true
+      },
+      {
+        "label": "formats",
+        "url": "https://moonbitstack.github.io/moonmuse/formats.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moononnx",
+    "group": "ai",
+    "repo": "moononnx",
+    "homepage": "https://moonbitstack.github.io/moononnx/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moononnx/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-egg",
+        "path": "assets/logo-egg.svg",
+        "url": "https://moonbitstack.github.io/moononnx/assets/logo-egg.svg",
+        "is_egg": true
+      },
+      {
+        "label": "moonggml-logo",
+        "path": "assets/moonggml-logo.svg",
+        "url": "https://moonbitstack.github.io/moononnx/assets/moonggml-logo.svg",
+        "is_egg": false
+      },
+      {
+        "label": "moongguf-logo",
+        "path": "assets/moongguf-logo.svg",
+        "url": "https://moonbitstack.github.io/moononnx/assets/moongguf-logo.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moononnx/",
+        "is_egg": false
+      },
+      {
+        "label": "calibre",
+        "url": "https://moonbitstack.github.io/moononnx/calibre.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonrag",
+    "group": "ai",
+    "repo": "moonrag",
+    "homepage": "https://moonbitstack.github.io/moonrag/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonrag/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrag/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonrag/demo.html",
+        "is_egg": false
+      },
+      {
+        "label": "chroma",
+        "url": "https://moonbitstack.github.io/moonrag/chroma.html",
+        "is_egg": false
+      },
+      {
+        "label": "milvus",
+        "url": "https://moonbitstack.github.io/moonrag/milvus.html",
+        "is_egg": false
+      },
+      {
+        "label": "qdrant",
+        "url": "https://moonbitstack.github.io/moonrag/qdrant.html",
+        "is_egg": false
+      },
+      {
+        "label": "weavte",
+        "url": "https://moonbitstack.github.io/moonrag/weavte.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonrl",
+    "group": "ai",
+    "repo": "moonrl",
+    "homepage": "https://moonbitstack.github.io/moonrl/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonrl/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonrl/",
+        "is_egg": false
+      },
+      {
+        "label": "demo",
+        "url": "https://moonbitstack.github.io/moonrl/demo.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonskill",
+    "group": "ai",
+    "repo": "moonskill",
+    "homepage": "https://moonbitstack.github.io/moonskill/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonskill/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonskill/",
+        "is_egg": false
+      },
+      {
+        "label": "screening",
+        "url": "https://moonbitstack.github.io/moonskill/screening.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonstate",
+    "group": "ai",
+    "repo": "moonstate",
+    "homepage": "https://moonbitstack.github.io/moonstate/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonstate/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonstate/",
+        "is_egg": false
+      },
+      {
+        "label": "playground",
+        "url": "https://moonbitstack.github.io/moonstate/playground.html",
+        "is_egg": false
+      },
+      {
+        "label": "conformance",
+        "url": "https://moonbitstack.github.io/moonstate/conformance.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moontoken",
+    "group": "ai",
+    "repo": "moontoken",
+    "homepage": "https://moonbitstack.github.io/moontoken/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moontoken/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moontoken/",
+        "is_egg": false
+      },
+      {
+        "label": "play",
+        "url": "https://moonbitstack.github.io/moontoken/play.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "ai/moonwnpu",
+    "group": "ai",
+    "repo": "moonwnpu",
+    "homepage": "https://moonbitstack.github.io/moonwnpu/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonwnpu/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [
+      {
+        "label": "logo-etched",
+        "path": "assets/logo-etched.svg",
+        "url": "https://moonbitstack.github.io/moonwnpu/assets/logo-etched.svg",
+        "is_egg": false
+      }
+    ],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonwnpu/",
+        "is_egg": false
+      },
+      {
+        "label": "lab",
+        "url": "https://moonbitstack.github.io/moonwnpu/lab.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "org/dotgithub",
+    "group": "org",
+    "repo": "dotgithub",
+    "homepage": "https://github.com/moonbitstack/dotgithub",
+    "has_site": false,
+    "kind": "none",
+    "path_std": false,
+    "has_inline_svg": false,
+    "main_logo": null,
+    "main_path": null,
+    "variants": [],
+    "egg_links": [],
+    "page_variants": []
+  },
+  {
+    "key": "org/moonhelo",
+    "group": "org",
+    "repo": "moonhelo",
+    "homepage": "https://moonbitstack.github.io/moonhelo/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/moonhelo/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonhelo/",
+        "is_egg": false
+      },
+      {
+        "label": "ch01-service",
+        "url": "https://moonbitstack.github.io/moonhelo/ch01-service.html",
+        "is_egg": false
+      },
+      {
+        "label": "ch02-spec",
+        "url": "https://moonbitstack.github.io/moonhelo/ch02-spec.html",
+        "is_egg": false
+      },
+      {
+        "label": "ch03-rows",
+        "url": "https://moonbitstack.github.io/moonhelo/ch03-rows.html",
+        "is_egg": false
+      },
+      {
+        "label": "ch04-surfaces",
+        "url": "https://moonbitstack.github.io/moonhelo/ch04-surfaces.html",
+        "is_egg": false
+      },
+      {
+        "label": "ch05-rpc",
+        "url": "https://moonbitstack.github.io/moonhelo/ch05-rpc.html",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "org/moonkit",
+    "group": "org",
+    "repo": "moonkit",
+    "homepage": "https://moonbitstack.github.io/moonkit/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": false,
+    "main_logo": "https://moonbitstack.github.io/moonkit/assets/logo.svg",
+    "main_path": "assets/logo.svg",
+    "variants": [],
+    "egg_links": [],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/moonkit/",
+        "is_egg": false
+      }
+    ]
+  },
+  {
+    "key": "org/site",
+    "group": "org",
+    "repo": "site",
+    "homepage": "https://moonbitstack.github.io/",
+    "has_site": true,
+    "kind": "svg",
+    "path_std": true,
+    "has_inline_svg": true,
+    "main_logo": "https://moonbitstack.github.io/crescent.svg",
+    "main_path": "crescent.svg",
+    "variants": [
+      {
+        "label": "moonkits",
+        "path": "moonkits.png",
+        "url": "https://moonbitstack.github.io/moonkits.png",
+        "is_egg": true
+      },
+      {
+        "label": "moonkits",
+        "path": "moonkits.svg",
+        "url": "https://moonbitstack.github.io/moonkits.svg",
+        "is_egg": true
+      }
+    ],
+    "egg_links": [
+      {
+        "label": "gallery",
+        "url": "https://moonbitstack.github.io/?skin=gallery"
+      },
+      {
+        "label": "vinyl",
+        "url": "https://moonbitstack.github.io/?skin=vinyl"
+      },
+      {
+        "label": "?logo=rabbit",
+        "url": "https://moonbitstack.github.io/?logo=rabbit"
+      },
+      {
+        "label": "arch",
+        "url": "https://moonbitstack.github.io/arch/"
+      }
+    ],
+    "page_variants": [
+      {
+        "label": "Main",
+        "url": "https://moonbitstack.github.io/",
+        "is_egg": false
+      },
+      {
+        "label": "gallery",
+        "url": "https://moonbitstack.github.io/?skin=gallery",
+        "is_egg": true
+      },
+      {
+        "label": "vinyl",
+        "url": "https://moonbitstack.github.io/?skin=vinyl",
+        "is_egg": true
+      },
+      {
+        "label": "?logo=rabbit",
+        "url": "https://moonbitstack.github.io/?logo=rabbit",
+        "is_egg": true
+      },
+      {
+        "label": "arch",
+        "url": "https://moonbitstack.github.io/arch/",
+        "is_egg": true
+      }
+    ]
+  }
+]
